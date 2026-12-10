@@ -1,0 +1,55 @@
+# Decision Log & Changelog
+
+## 2026-12-10 — Project Initialization & Canonical Tier Verification
+
+### Decision 1: Project Directory Location
+- Created standalone project at `/Users/alexk/Documents/DataScience/global-ai-pricing-audit/` in compliance with workspace rules.
+
+### Decision 2: Live Plan Name Confirmation (December 2026)
+Verified via web search before launching Phase 1/2 research agents:
+- **Google:** `Google AI Pro` ($19.99/mo), `Google AI Ultra (5x)` ($99.99/mo), `Google AI Ultra (20x)` ($199.99/mo). Entry tier: `Google AI Plus` ($4.99/mo).
+- **OpenAI:** `ChatGPT Plus` ($20/mo), `ChatGPT Pro 100` ($100/mo), `ChatGPT Pro 200` ($200/mo), plus `ChatGPT Pro 500` ($500/mo, recorded as `Pro_500_Appendix`). Entry tier: `ChatGPT Go` ($8/mo).
+- **Anthropic:** `Claude Pro` ($20/mo or $17/mo billed annually at $200/yr), `Claude Max` (5x, $100/mo), `Claude Ultra` (formerly Max 20x, $200/mo).
+
+### Decision 3: Annual Price Normalization Convention
+- In `global_ai_pricing.csv` and `global_ai_pricing.json`, `local_price` stores the exact billed amount for the given `billing_cycle` (total annual fee when `billing_cycle == "annual"`, monthly fee when `billing_cycle == "monthly"`), while `eur_equivalent` and `usd_equivalent` normalize to **effective monthly cost** (`annual_total / 12` when `billing_cycle == "annual"`) so cross-cycle and cross-provider comparisons are apples-to-apples. The full annual charge is also preserved in `local_price` and `notes`.
+
+### Decision 4: Billing Currency vs. Country Local Currency
+- Where OpenAI, Anthropic, or Google bills a country in **USD** or **EUR** rather than the local national currency (common across Latin America, Africa, Middle East, and parts of Eastern Europe/Asia), `local_currency` reflects the **actual billed ISO-4217 currency** (e.g., `USD` or `EUR`) and `notes` explicitly records `"Billed in USD (local currency is XXX)"` so FX conversions are mathematically exact.
+
+### Decision 5: Interactive HTML Dashboard Primary Deliverable & EUR-Only / Revolut Ultra FX Presentation (User Update)
+- **Primary Deliverable:** `reports/dashboard.html` — a fully self-contained interactive HTML dashboard with filters, sortable rankings, interactive family-split calculator, channel arbitrage explorer, and 7-dimension subscription modalities guide.
+- **EUR-Only Reporting & UI:** All report tables (`reports/global_comparison.md`, `reports/subscription_modalities.md`, `reports/audit_log.md`) and the interactive HTML dashboard (`reports/dashboard.html`) display converted prices strictly in **EUR** (no USD columns in reports/UI). Original local billing currency/price is retained alongside EUR equivalents for transparency. (`data/global_ai_pricing.csv` and `.json` retain the requested 18-column schema for downstream data science interoperability.)
+- **FX Assumption — Revolut Ultra Terms:** EUR conversions assume payment via **Revolut Ultra** (0% FX conversion fee with unlimited weekday volume, 0% weekend markup), using live mid-market FX rates as a proxy. Reports and dashboard include an explicit methodology note that Revolut's live execution rate can carry minor spreads (typically ~0.1–0.5% on minor currencies and wider on illiquid/exotic currencies such as ARS, NGN, EGP, TRY, PKR, or UAH) relative to pure interbank mid-market rates.
+
+### Decision 6: Exclude Google Play Channel (User Update)
+- Excluded all `google_play` records from the normalized dataset (`data/global_ai_pricing.csv` / `.json`), quantitative rankings, channel-arbitrage comparisons, and interactive HTML dashboard.
+- All comparisons and channel-arbitrage analysis evaluate **Web (`web`) vs. Apple App Store (`ios_app_store`)** exclusively. (Raw regional files under `data/raw/` remain untouched as audit trail; the exact count of excluded `google_play` raw rows is logged in `data/analysis_summary.json` and `reports/audit_log.md`.)
+
+### Decision 7: Skip Phase 5 Second-Source Verification (User Update)
+- Per user instruction ("No need for second source verification"), Phase 5 second-source re-verification workflow was terminated and skipped. All automated Phase 3 sanity flags (`>40%` deviations from US baseline, tier inversions, and Web vs. iOS channel gaps `>10%`) remain transparently documented in `reports/audit_log.md` and flagged inside the interactive dashboard so the reader can inspect caveats (such as Bolivia official vs. parallel BOB FX rate, Anthropic pre-VAT EU display prices vs. VAT-inclusive iOS prices, and OpenAI Pro 100 vs. Pro 200 FX-vintage spreads) directly.
+
+### Decision 8: GitHub Pages Publishing
+- Published the repository publicly to `https://github.com/OzymandiasK/global-ai-pricing-audit` with `reports/dashboard.html` mirrored to root `index.html` and `.nojekyll` enabled for static GitHub Pages hosting at `https://ozymandiask.github.io/global-ai-pricing-audit/`.
+
+
+
+
+
+---
+
+## 2026-12-10 — Phase 1 Reconciliation Summary (`data/countries.json`)
+
+### Coverage Reconciliation Across Providers
+Consolidated `scope_google.json`, `scope_openai.json`, and `scope_anthropic.json` into **`data/countries.json`** covering **219** unique supported countries/territories across all 5 regions and 8 subregions (`Europe`: 51 [20 west/north, 31 south/east]; `North America`: 6; `Latin America`: 42; `Asia-Pacific`: 50 [17 east/SE, 33 south/Oceania]; `Middle East & Africa`: 70 [13 middle_east, 57 africa]), plus **22** `excluded_reference` entries (universally excluded jurisdictions such as `CN`, `RU`, `BY`, `IR`, `KP`, `SY`, `CU`, `XK`, `EH`, `AQ`, `UA-OCCUPIED`, and non-standalone dependent territories omitted by Google/OpenAI):
+- **All 3 providers supported:** **157** countries/territories.
+- **Google:** **169** supported (**152** full `available`, **9** `partial_tiers` [Plus+Pro without Ultra, or Pro-only for `BQ`], **8** `entry_only` [Google AI Plus only]), **50** `not_available` in union. Exclusive to Google among the 3 providers: `HK`, `MO`, `VE`.
+- **OpenAI:** **208** supported (`available` across Go, Plus, and Pro 100/200/500), **11** `not_available` in union (`AS`, `BQ`, `GI`, `GU`, `HK`, `MO`, `MP`, `PR`, `VE`, `VG`, `VI`). Exclusive to OpenAI among the 3 providers: `AF`, `MM`.
+- **Anthropic:** **185** explicitly enumerated entries in `scope_anthropic.json` plus **28** dependent territories covered via listed parent countries (`US`, `FR`, `GB`, `DK`, `FI`, `NO`, `NL`) under Anthropic's Supported Regions Policy = **213** covered in the 219-country manifest; **6** explicitly `not_available` (`AF`, `HK`, `MM`, `MO`, `VE`, `YE`).
+
+### Key Billing-Currency & Policy Patterns
+- **Priority Localized Markets (`priority_localized: true`):** **129** countries have localized web currency billing on at least one provider, while **90** rely exclusively on non-local USD/EUR/GBP web billing.
+- **Google (61 web billing currencies):** Uses Google Play / Google Payments buyer currency across 109 local-currency markets (13 USD-native incl. `PA`, 32 EUR-native, 64 other national currencies) and 60 non-local markets (48 USD, 11 EUR incl. 8 West/Central African & Icelandic USD/EUR display markets + 3 French Pacific `XPF` territories, and `GI` in `GBP`). Includes Bulgaria's transition from `BGN` to `EUR` (effective `2026-01-01`) and `AR`/`AZ`/`UZ` local-currency rollout for new subscribers (`2026-09-29`). `Google AI Plus` and `Pro` offer monthly and annual billing; `Ultra` (5x/20x) is monthly-only.
+- **OpenAI (67 web billing currencies):** Supports 94 localized markets (65 non-US national currencies, US `USD`, and 28 EEA/EU-outermost `EUR` jurisdictions, plus `LI` billed in `EUR` despite `CHF` local currency) and defaults to `USD` across the remaining 114 markets. Flagged for Phase 2 check: OpenAI's Dec 2026 multi-currency table still lists `BGN` for Bulgaria despite Bulgaria's Jan 2026 Eurozone adoption. All individual consumer ChatGPT plans are strictly monthly-only.
+- **Anthropic (6 confirmed web billing currencies):** Explicitly confirms web localization in `USD` (US + 182 international/territory markets incl. Japan with 10% JCT added in USD), `EUR` (26 Eurozone/EUR-using European states), `GBP` (`GB`), `CAD` (`CA`), `BRL` (`BR`), and `INR` (`IN`, added July 2026, GST-inclusive); iOS/Android app stores bill in local storefront currencies with platform markups. `Claude Pro` offers monthly and annual billing; `Max` and `Ultra` are monthly-only.
+- **Bulgaria ISO-4217 Standardization:** Standardized `BG.local_currency` to `EUR` (following Jan 1, 2026 Eurozone accession) while preserving `web_billing_currencies.openai = "BGN"` for live verification in Phase 2.

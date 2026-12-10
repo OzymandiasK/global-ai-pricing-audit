@@ -1,0 +1,231 @@
+{
+  "company": "OpenAI",
+  "retrieved_date": "2026-12-10",
+  "dimensions": {
+    "billing_channels_and_markup": {
+      "summary": "OpenAI sells consumer ChatGPT plans (ChatGPT Go, Plus, Pro 100, Pro 200, and Pro 500) strictly on a monthly-only basis across three siloed billing channels: direct Web checkout (chatgpt.com via Stripe), Apple App Store (iOS IAP), and Google Play Billing (Android IAP). While prices are near parity in major localized markets (US, EU, UK, India, Brazil, Japan), Apple App Store IAPs frequently carry +14.9% to +25.0% markups over OpenAI's USD Web baseline in USD-default emerging markets and tax-added storefronts. Paid Pro tiers (Pro 100/200/500) include matching monthly OpenAI API credit grants across Web, iOS, and Google Play after a 7-day active waiting period, though mobile-billed accounts experience higher UI sync friction and gift card/wallet exclusions.",
+      "details": [
+        "Consumer Tier Lineup (Dec 2026): OpenAI offers five individual consumer tiers: ChatGPT Go (~$8/mo USD baseline, rolled out worldwide Jan 2026), ChatGPT Plus ($20/mo), ChatGPT Pro 100 ($100/mo, no Ultrafast mode), ChatGPT Pro 200 ($200/mo, Ultrafast mode restricted to GPT-6.2 Sol in Codex), and ChatGPT Pro 500 ($500/mo, highest Work/Codex allowances plus full Ultrafast access for frontier models such as GPT-6 Astra and GPT-6.1 Sol).",
+        "Three Siloed Billing Channels: Consumers can subscribe directly on the Web (chatgpt.com, processed via Stripe) or via in-app purchases in the Apple App Store (iOS/iPadOS) and Google Play Store (Android). Each channel is strictly the merchant/billing authority for subscriptions initiated there; OpenAI cannot directly modify or refund Apple-billed subscriptions.",
+        "Pro 500 Channel Rollout: OpenAI release notes initially specified that Pro 500 was 'available through ChatGPT on the web at launch,' but as of Dec 2026 Pro 100, Pro 200, and Pro 500 IAP SKUs are also live on the Apple App Store (e.g., $100 / $200 / $500 US storefront) and Google Play ($5.00–$500.00 US IAP range).",
+        "Zero Annual Consumer Plans: Neither OpenAI Web, Apple App Store, nor Google Play offers annual or multi-month prepaid billing for any individual consumer tier (Go, Plus, Pro 100, Pro 200, Pro 500). All consumer plans are strictly monthly recurring on the original calendar subscription date. Annual billing (20% discount) is exclusive to ChatGPT Business, Enterprise, and Edu.",
+        "Channel Pricing Parity vs. App Store Markups: In major localized markets, Web and mobile channels sit at near-exact parity (US Plus: $20.00 Web/Google Play vs. $19.99 iOS; Eurozone Plus: EUR 23.00 Web vs. EUR 22.99 iOS; UK Plus: GBP 20.00 Web vs. GBP 19.99 iOS; India Plus/Pro 100/200/500: INR 1,999 / 10,699 / 19,900 / 52,900 identical on Web and iOS; Brazil Plus/Pro 200: BRL 99.90 / 999.90 matching). Conversely, in USD-default and tax-inclusive App Store markets audited in Dec 2026, Apple App Store prices exceed Web USD prices by +14.9% to +25.0% (e.g., Kenya, Uganda, Ghana, Barbados, Zambia, and Zimbabwe Pro 200 at $250.00 iOS vs. $200.00 Web [+25.0%] and Plus at $22.99 iOS vs. $20.00 Web [+14.9%]; Uruguay Pro 100/500 at $121.99/$609.99 iOS vs. $100/$500 Web [+22.0%]; Mexico Pro 500 at MXN 9,899 iOS tax-inclusive vs. MXN 8,500 Web tax-exclusive [+16.5%]). In a handful of localized APAC markets, Apple/Play can be slightly below Web (e.g., Philippines Plus PHP 999 iOS vs. PHP 1,100 Web; Vietnam Plus VND 499,000 iOS/Play vs. VND 522,500 Web; Australia Plus A$29.99 iOS GST-inclusive vs. A$29.99 Web ex-GST).",
+        "API Credits Perk & Channel Eligibility: ChatGPT Pro 100 ($100/mo), Pro 200 ($200/mo), and Pro 500 ($500/mo) include an equivalent monthly OpenAI API credit grant for a linked API organization owned by the exact same email address (ChatGPT Go, Plus, free trials, Enterprise, and Edu are excluded; ChatGPT Business grants $20/Standard seat or $100/Premium seat capped at $500/workspace/mo). Per Help Center article 20001626, Apple App Store and Google Play Pro subscriptions are officially eligible once active for at least 7 consecutive days, though external mobile receipt verification can delay the claim prompt in Settings -> Billing compared to instant Web tracking, and unused API credits expire at cycle end with zero rollover.",
+        "Channel Feature Parity Exclusions: OpenAI digital gift cards and ChatGPT Wallet balances (US-only, USD-only) work strictly on chatgpt.com Web subscriptions and cannot fund Apple App Store, Google Play, or API credit purchases. Web-only promotional discounts (e.g., student offers) are typically incompatible with active Apple/Google subscriptions until canceled and expired."
+      ],
+      "friction_rating": "Medium",
+      "source_urls": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+        "https://developers.openai.com/api/docs/guides/chatgpt-api-credits",
+        "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+        "https://help.openai.com/en/articles/20001508-using-your-chatgpt-balance",
+        "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "https://play.google.com/store/apps/details?id=com.openai.chatgpt&gl=US&hl=en"
+      ]
+    },
+    "payment_methods_and_geo_validation": {
+      "summary": "Web checkout on chatgpt.com runs on Stripe and accepts global credit/debit cards alongside a narrow set of localized payment rails (Stripe Link in UK/EEA, Pix in Brazil, UPI for Go/Plus only in India, GoPay in Indonesia, GCash in the Philippines, MoMo in Vietnam, and Kakao Pay/Naver Pay in South Korea), plus US-only ChatGPT Wallet/gift cards. Direct PayPal, Apple Pay, Google Pay, and standalone SEPA transfers are absent on standard consumer Web checkout, and Stripe Radar enforces strict BIN-country, AVS, CVC, and 3DS checks.",
+      "details": [
+        "Global Baseline Web Payment Rails (Stripe): Credit and debit cards (Visa, Mastercard, American Express, etc.) are accepted across all 208 supported countries/territories on chatgpt.com, subject to Stripe fraud/risk verification and issuer 3D Secure (3DS/OTP/SCA) authentication.",
+        "Verified Regional Web Payment Methods (Article 10421635): OpenAI supports local payment methods on chatgpt.com in select markets: Link bank debit in the UK and EEA; Pix in Brazil (Go, Plus, and Pro); UPI in India (strictly restricted to ChatGPT Go and Plus—excluded from Pro 100/200/500 and ChatGPT Business); GoPay in Indonesia (Go, Plus, Pro); GCash in the Philippines (Go, Plus, Pro); MoMo in Vietnam (Go, Plus, Pro); and Kakao Pay, Naver Pay, and local cards in South Korea.",
+        "Missing Native Web Rails (PayPal, Apple Pay, Google Pay, Manual SEPA): Standard consumer checkout on chatgpt.com does not natively offer PayPal, Apple Pay, Google Pay, or manual SEPA bank transfers (European bank debits are handled via Stripe Link where supported). Users wishing to pay via Apple Pay, Google Pay, PayPal, or local mobile carrier billing must subscribe inside the iOS App Store or Google Play Store where those ecosystems support them.",
+        "US-Only OpenAI Gift Cards & ChatGPT Wallet: OpenAI digital gift cards and USD ChatGPT Wallet balances are restricted exclusively to US-based accounts denominated in USD on chatgpt.com (Help Center articles 20001491 and 20001508). They cannot be redeemed outside the US, cannot pay for Apple/Google mobile subscriptions, and cannot fund API platform credits.",
+        "Prepaid, Virtual & Fintech Card Restrictions: OpenAI officially documents that prepaid cards face strict restrictions (e.g., prepaid cards cannot purchase API credits per Help Center article 7232916), and Stripe Radar frequently declines virtual/prepaid cards on recurring consumer subscriptions when recurring billing authorization or issuer verification fails.",
+        "BIN Country, AVS, 3DS & Regional Banking Friction: Both the user and the card-issuing financial institution must reside in OpenAI's 208 supported countries. Stripe enforces exact billing address/ZIP (AVS), CVC, and 3DS/OTP checks; closing 3DS pop-ups or using script blockers triggers authentication failures. In India, RBI recurring e-mandate regulations frequently block international/local cards for Pro tiers (which lack UPI). In Turkey, Nigeria, and Brazil, local issuers routinely block recurring foreign SaaS charges unless international e-commerce and recurring billing are explicitly enabled. Repeated failed card retries trigger temporary Stripe Radar velocity locks.",
+        "App Store & Google Play Regional Gift Cards: Apple App Store and Google Play gift cards are strictly locked to the storefront country of purchase and cannot be transferred across regions; however, where local cards fail Stripe on Web, mobile store gift cards/balances remain a supported channel workaround within the user's true country storefront."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+        "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined",
+        "https://help.openai.com/en/articles/20001491-buying-and-redeeming-openai-gift-cards",
+        "https://help.openai.com/en/articles/20001508-using-your-chatgpt-balance",
+        "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+      ]
+    },
+    "account_and_region_locks": {
+      "summary": "On Web, OpenAI determines billing currency automatically from IP/location and billing address across 67 currency entries (94 localized markets and 114 USD-default markets) with no manual currency switcher. While OpenAI Web does not publish a fixed country-switch cooldown, Google Play enforces a strict 12-month country-change lock and Apple enforces zero-balance plus active-subscription cancellation before changing storefronts. Phone/SMS verification (carrier-only, VoIP blocked) remains enforced for API keys, Codex, and high-risk signups.",
+      "details": [
+        "Web Currency & Country Determination: Under OpenAI's Multi-currency billing rules (article 10421635), chatgpt.com sets your currency automatically from your IP geolocation and billing address across 67 currency entries (covering 94 localized markets including EEA EUR, plus 114 supported markets defaulting to USD). OpenAI provides no manual currency toggle and explicitly warns: 'Do not rely on a currency-switch option being available or use a different country or billing address to try to bypass eligibility requirements.'",
+        "Web Billing Profile & Country-Change Rules: OpenAI does not document a fixed cooldown timer (like 12 months) for updating a web billing address on chatgpt.com; however, Tax/VAT ID and billing address changes apply only to future invoices (never retroactively), and OpenAI forbids changing country/address to circumvent eligibility or pricing rules.",
+        "Apple App Store Country-Switch Lock: Switching an Apple Account's country/region (Apple Support 118283) requires spending any Apple Account balance down to zero, canceling all active subscriptions (including ChatGPT) and waiting for the billing period to expire, clearing pending orders/refunds, leaving any Apple Family Sharing group, and registering a valid payment method from the new country.",
+        "Google Play 12-Month Country-Switch Cooldown: Switching a Google Play country/payments profile (Google Play Help 7431675) requires physical presence in the target country and a local payment method, blocks users currently in a Google family group, strands old-country Google Play balances/gift cards, and imposes a hard 12-month cooldown ('once per year') before another country change is permitted.",
+        "Phone / SMS Verification Requirements (Article 8983040): Basic ChatGPT consumer web chat/signup does not always prompt for SMS verification across all regions, but phone verification IS strictly required to generate initial OpenAI API keys (platform.openai.com), use developer tools such as Codex in the ChatGPT desktop app/CLI, and pass flagged signup checks. OpenAI requires a valid physical mobile carrier number in a supported country—landlines, VoIP numbers, Google Voice, and premium numbers are blocked. In 11 supported countries (Egypt, India, Indonesia, Israel, Malaysia, Pakistan, Saudi Arabia, Turkey, Ukraine, UAE, and Vietnam), WhatsApp verification is supported in place of SMS.",
+        "Account-Region Mismatch & Travel Behavior: Accessing an active account while physically traveling in an unsupported jurisdiction triggers HTTP 403 unsupported_country blocks; stale browser cookies/tokens can trigger lingering location blocks even after returning to a supported country (requiring cookie clearing or incognito login). Subscribing via iOS/Android in one region allows cross-platform access on Web via the same OpenAI login, while keeping billing bound to the originating storefront."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+        "https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like",
+        "https://help.openai.com/en/articles/9131992-chatgpt-and-api-services-in-unsupported-countries-and-territories",
+        "https://help.openai.com/en/articles/9038389-updating-billing-information-tax-id-and-vat-id",
+        "https://support.apple.com/en-us/118283",
+        "https://support.google.com/googleplay/answer/7431675"
+      ]
+    },
+    "vpn_geofencing_and_enforcement": {
+      "summary": "OpenAI enforces one of the strictest network and geo-compliance postures in consumer AI, combining Cloudflare Error 1020 firewall blocks on VPN/proxy/Tor IPs, HTTP 403 unsupported-country enforcement outside its 208-country allowlist, Stripe Radar IP-vs-BIN mismatch declines at checkout, and explicit Terms of Use authority to suspend or permanently terminate accounts for bypassing regional restrictions or safeguards.",
+      "details": [
+        "Unified 208-Country Allowlist & Excluded Jurisdictions: OpenAI restricts ChatGPT and API services to 208 officially listed countries and territories (article 7947663); any unlisted jurisdiction (including China Mainland, Hong Kong, Macau, Russia, Belarus, Iran, North Korea, Syria, Cuba, Venezuela, Russian-occupied regions of Ukraine, and omitted US/UK/Caribbean territories such as PR, GU, VI, AS, GI, VG, BQ) is unsupported.",
+        "Cloudflare WAF & VPN/Proxy Blocking (Error 1020): OpenAI protects chatgpt.com and platform.openai.com behind Cloudflare WAF, routinely blocking shared commercial VPN exit nodes, datacenter IPs, corporate proxies, and Tor traffic with 'Access Denied (Error 1020)' or HTTP 403 unsupported_country responses. Official troubleshooting requires disconnecting VPNs/proxies and clearing site cookies.",
+        "Checkout Geo-Validation & IP-vs-BIN Enforcement: During Stripe checkout on chatgpt.com, VPN routing that creates a mismatch between the browser's IP geolocation and the payment card's BIN issuing country—or use of high-risk/shared VPN IPs—triggers immediate Stripe Radar payment declines and temporary anti-fraud cooldowns.",
+        "Terms of Use & Policy Restrictions on Circumvention: OpenAI's Rest of World and EEA Terms of Use prohibit using services in or for embargoed/sanctioned jurisdictions, require compliance with trade and export laws, forbid sharing credentials, and state under Usage Policies that 'breaking or circumventing our rules and safeguards may mean you lose access to our systems or experience other penalties.' Multi-currency billing rules (10421635) explicitly ban entering false country or billing address details to bypass eligibility.",
+        "Documented Enforcement Mechanisms: OpenAI documents blocking or suspending accounts accessed from unsupported countries/territories via VPNs, proxies, or routing tools (article 9131992), revoking discretionary 7-day refund eligibility whenever abuse or policy circumvention is confirmed (article 7232895), and terminating accounts under Terms of Use for compliance/risk violations. OpenAI does not document 'involuntary tier downgrades' as a geo-arbitrage sanction—enforcement takes the form of checkout declines, Cloudflare/403 blocks, and account suspension or termination."
+      ],
+      "friction_rating": "Very High",
+      "source_urls": [
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+        "https://help.openai.com/en/articles/9131992-chatgpt-and-api-services-in-unsupported-countries-and-territories",
+        "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+        "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription",
+        "https://openai.com/policies/row-terms-of-use/",
+        "https://openai.com/policies/eu-terms-of-use/",
+        "https://openai.com/policies/usage-policies/",
+        "https://community.openai.com/t/access-denied-error-1020/38758"
+      ]
+    },
+    "taxes_and_cross_border_fees": {
+      "summary": "Tax handling on ChatGPT varies sharply by jurisdiction and billing channel: OpenAI Ireland Ltd bills the EEA/Switzerland and OpenAI OpCo, LLC bills the US/RoW. Web prices are tax-inclusive in EU/UK, India (18% GST), Brazil, Japan (10% JCT), South Korea, Philippines, and Vietnam, but tax-exclusive in the US (varies by state), Canada (GST/HST/PST/QST), Australia (10% GST), and USD-billed VAT markets (e.g., Kenya 16% VAT). Brazil local BRL/Pix billing avoids Brazil's 3.5% international card IOF, whereas the 114 USD-default markets incur 1%–3.5% bank FX/cross-border fees.",
+      "details": [
+        "Contracting & Billing Entities: Users in the European Economic Area (EEA) and Switzerland contract with OpenAI Ireland Ltd (Dublin, Ireland) under the European Terms of Use; users in the United States and Rest of World (including UK, Japan, and global RoW markets) contract with OpenAI OpCo, LLC (Delaware/San Francisco, USA).",
+        "Channel Tax Presentation Differences: Apple App Store and Google Play typically act as merchant of record / tax collector outside the US and display tax-inclusive local IAP prices (including VAT/GST/DST). On Web (chatgpt.com), OpenAI's Multi-currency billing article (10421635) does not publish a single global tax-inclusive/exclusive rule; in practice, Web pricing is tax-inclusive in many localized VAT/GST regimes and tax-exclusive where taxes vary sub-nationally or settle in USD.",
+        "United States Sales Tax: Tax-exclusive ('varies_by_state') across Web, Apple App Store, and Google Play. Applicable state and local sales tax is added at checkout based on the billing address unless a valid US sales tax exemption certificate is submitted and approved via OpenAI Support (article 7232908).",
+        "Canada GST / HST / PST / QST: Tax-exclusive across Web, iOS App Store, and Google Play; federal GST (5%) plus provincial HST, PST (BC/MB/SK), or QST (QC) apply according to the subscriber's province/territory. Business buyers can enter a GST/HST/QST registration number in billing settings prior to renewal (article 9038389).",
+        "EU & UK VAT & B2B Reverse Charge: Consumer Web and mobile IAP prices in EUR, GBP, and European national currencies are VAT-inclusive (e.g., Eurozone Plus EUR 23.00 Web / EUR 22.99 iOS; UK Plus GBP 20.00 Web / GBP 19.99 iOS). Entering a valid VAT ID under Settings -> Billing *before* checkout or renewal exempts qualifying EU/UK business transactions under the reverse-charge mechanism; OpenAI explicitly disallows retroactive Tax/VAT ID edits on already-issued invoices (article 9038389).",
+        "India 18% GST & RBI Compliance: Localized INR consumer prices across Web and Apple App Store (Go INR 399, Plus INR 1,999, Pro 100 INR 10,699, Pro 200 INR 19,900, Pro 500 INR 52,900) are inclusive of 18% GST. Businesses may enter a GSTIN in billing settings for future invoices (no retroactive adjustments); official help docs do not detail automated TDS withholding adjustments on self-serve consumer card checkouts.",
+        "Brazil BRL/Pix vs. 3.5% International IOF: Web checkout in Brazil settles in BRL (Plus BRL 99.90, Pro 100 BRL 525, Pro 200 BRL 999.90, Pro 500 BRL 2,600, tax-inclusive) with Pix and local cards supported. Local BRL settlement via Pix avoids Brazil's federal IOF tax on international foreign-currency card/FX operations, which mid-2025 federal decrees (Decrees 12,466 / 12,467 / 12,499) standardized at 3.5% (replacing the prior 3.38% downward schedule). Any charge processed cross-border in USD (such as OpenAI API credits, which are strictly USD-billed) incurs the 3.5% IOF plus typical 2%–4% Brazilian issuer FX spreads. OpenAI's consumer help documentation does not publicly itemize internal Brazilian ISS/PIS/COFINS/ICMS tax breakdowns.",
+        "Japan JCT, Taiwan eGUI & Australia GST: Effective Jan 1, 2025, OpenAI OpCo, LLC collects 10% Japanese Consumption Tax (JCT) on direct consumer services (JPY 3,000 Plus / 16,800 Pro 100 / 30,000 Pro 200 are JCT-inclusive; negotiated Enterprise agreements use reverse charge, article 10242647). In Taiwan, OpenAI emails separate eGUI invoices from noreply@tax.openai.com (article 11173733). In Australia, Plus on Web displays A$29.99 ex-GST (+10% GST added at checkout), whereas Apple App Store displays A$29.99 GST-inclusive.",
+        "Bank FX & Cross-Border Card Fees: Across the 114 supported countries where chatgpt.com defaults to USD (and globally for USD-billed API credits), subscribers using local-currency bank cards incur issuer foreign-transaction fees and FX conversion spreads (typically 1%–3.5%, plus 3.5% IOF in Brazil), and several USD-default jurisdictions (e.g., Kenya 16% VAT) add local VAT on top of USD at Web checkout."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://openai.com/policies/eu-terms-of-use/",
+        "https://openai.com/policies/row-terms-of-use/",
+        "https://help.openai.com/en/articles/9038389-updating-billing-information-tax-id-and-vat-id",
+        "https://help.openai.com/en/articles/7232908-requesting-a-us-sales-tax-exemption",
+        "https://help.openai.com/en/articles/10242647-the-japanese-consumption-tax-on-your-openai-invoices",
+        "https://help.openai.com/en/articles/11173733-taiwan-vat-and-egui",
+        "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+        "https://www.mattosfilho.com.br/en/unico/iof-overview-changes/",
+        "https://tozzinifreire.com.br/en/publicacoes/boletins/Federal-government-changes-IOF-rules./"
+      ]
+    },
+    "family_sharing_and_multi_seat": {
+      "summary": "OpenAI offers zero native family sharing on any consumer ChatGPT plan (Go, Plus, Pro 100, Pro 200, or Pro 500) across Web, Apple Family Sharing, or Google Play Family Library, and strictly prohibits credential sharing in its Terms of Use. Households or groups seeking legitimate multi-user access must purchase separate individual plans or migrate to ChatGPT Business (formerly Team, renamed Aug 2025) starting at $20–$25/user/month (annual vs. monthly) for Standard seats and $100–$125/user/month for Premium seats.",
+      "details": [
+        "No Native Family Sharing (All Channels): Neither ChatGPT Go, Plus, Pro 100, Pro 200, nor Pro 500 supports family or household seat sharing on chatgpt.com. Furthermore, OpenAI does not opt ChatGPT into Apple Family Sharing (iOS App Store) or Google Play Family Library (Android), so mobile IAP subscriptions cannot be shared with family group members.",
+        "Credential-Sharing Prohibition: OpenAI's Terms of Use explicitly forbid account sharing: 'You may not share your account credentials or make your account available to anyone else and are responsible for all activities that occur under your account.'",
+        "Zero Quota Pooling Across Individual Plans: All consumer quotas—including message caps, Deep Research, image generation, Codex allowances, memory, and Pro monthly API credit grants—are strictly bound to a single individual OpenAI account with no pooled household storage or compute credits.",
+        "Official Multi-Seat Alternative — ChatGPT Business (Renamed from Team in Aug 2025): Self-serve workspaces support up to 200 paid seats (articles 8792828, 8542115, 8792536, 20001624). Standard seat pricing is $25/user/month (billed monthly) or $20/user/month (billed annually); Premium seat pricing (higher Work/Codex allowances and no 5-hour limit) is $125/user/month (billed monthly) or $100/user/month (billed annually). Standard and Premium seats can be mixed within one workspace.",
+        "ChatGPT Business Seat Minimums: The standard minimum for self-serve ChatGPT Business is 2 paid seats; however, OpenAI has rolled out a 1-seat configuration option for eligible customers creating new workspaces (article 20001624—not guaranteed for all accounts). Business includes centralized billing, admin controls, shared workspace projects/GPTs, and zero training on workspace data by default, plus pooled API credit grants ($20/Standard seat/mo or $100/Premium seat/mo, capped at $500/workspace/month or $6,000 upfront on annual billing).",
+        "Enterprise, Edu & Teachers Alternatives: Organizations exceeding 200 seats or requiring custom security/SSO/SCIM require sales-led ChatGPT Enterprise or ChatGPT Edu contracts with custom pricing and negotiated seat commitments (no public self-serve seat minimum). Enterprise and Edu operate on contract-level shared flexible credit pools without hard default per-seat caps (article 11487671) and are excluded from the free API credits grant (article 20001626). ChatGPT for Teachers (article 12844995) provides a free verified workspace for U.S. K–12 educators/staff only."
+      ],
+      "friction_rating": "Very High",
+      "source_urls": [
+        "https://openai.com/policies/row-terms-of-use/",
+        "https://openai.com/policies/eu-terms-of-use/",
+        "https://support.apple.com/en-us/105062",
+        "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+        "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+        "https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business",
+        "https://help.openai.com/en/articles/20001624-chatgpt-business-single-seat-configuration",
+        "https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans",
+        "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+        "https://help.openai.com/en/articles/12844995-chatgpt-for-teachers"
+      ]
+    },
+    "cancellation_upgrades_and_proration": {
+      "summary": "All individual ChatGPT subscriptions are strictly monthly and non-refundable by default, subject to a 7-day discretionary refund window for unused Web/Google Play subscriptions and a statutory 14-day prorated refund right for EU, UK, and Turkey residents. Mid-cycle upgrades take effect immediately with prorated credit/cycle reset (resetting the 7-day API credit wait), whereas mid-cycle downgrades defer until period end with zero prorated refund. Switching platforms without canceling and letting the cycle expire creates concurrent double-billing.",
+      "details": [
+        "Channel-Locked Cancellation Rules (Article 7232927): Subscriptions must be canceled on the exact platform of purchase—chatgpt.com (Settings -> Billing -> Cancel plan), Apple ID Settings -> Subscriptions, or Google Play -> Payments & subscriptions. Deleting the ChatGPT app or deleting your OpenAI account does NOT stop recurring charges. Access remains active until the end of the paid monthly period.",
+        "General Refund Policy & 7-Day Discretionary Window (Article 7232895): Consumer monthly subscriptions and self-serve ChatGPT Business plans (monthly and annual) are generally non-refundable. However, OpenAI may grant a discretionary refund for unused individual Web or Google Play purchases requested within 7 days of the charge via the Help Center chat widget, provided there is no substantial usage, no active payment dispute/chargeback, no confirmed ToS abuse, and no repeat-refund flag.",
+        "EU, UK & Turkey 14-Day Statutory Withdrawal Rights (Article 7232895 & EEA Terms): Subscribers residing in the European Union, United Kingdom, or Turkey are legally entitled to cancel and request a prorated refund (covering the remainder of the paid billing cycle from the cancellation request date) within 14 days of purchase by contacting OpenAI Support via help.openai.com (for Web and Google Play purchases).",
+        "Apple App Store Refund Isolation: OpenAI cannot issue refunds—including 7-day discretionary or 14-day statutory EU/UK/Turkey refunds—for subscriptions billed via the Apple App Store. All iOS refund requests must be filed directly through Apple (reportaproblem.apple.com) under Apple Media Services rules.",
+        "Mid-Cycle Upgrades (Go -> Plus -> Pro 100 / Pro 200 / Pro 500): Upgrading takes effect immediately. On Web (Stripe), unused value from the active billing period can be applied as a prorated credit toward the upgrade checkout; however, changing between eligible Pro tiers (e.g., Pro 100 to Pro 200 or Pro 500) establishes a new subscription cycle with the billing provider and issues a prorated initial API credit grant for the remaining cycle while resetting the mandatory 7-day active waiting period (article 20001626). On Apple App Store, in-group upgrades grant immediate access, bill the full higher-tier price, and Apple refunds the unused portion of the prior tier while resetting the renewal date. Note: Google Play's exact internal proration calculation across all ChatGPT Pro tier jumps is governed by Google Play Billing settings and is not itemized line-by-line in OpenAI's public help docs.",
+        "Mid-Cycle Downgrades (Pro -> Plus / Go): Downgrades never trigger automatic prorated refunds or account credits for unused days. Instead, the subscriber retains full higher-tier access until the current billing cycle expires, and the lower plan rate takes effect on the next scheduled renewal date.",
+        "Double-Billing Pitfalls (Article 20001043): Because Web (Stripe), Apple App Store, and Google Play operate independent billing ledgers, subscribing on a second channel does NOT cancel an active subscription on the first channel, resulting in concurrent double charges. To switch channels safely (e.g., iOS to Web), OpenAI instructs users to cancel on the current platform, wait until the paid period fully expires and the account reverts to Free, and only then subscribe on the new channel. Secondary pitfall: logging in via different auth providers (e.g., 'Sign in with Apple' using Hide My Email vs. email/password or Google SSO) creates separate ChatGPT accounts that bill independently."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+        "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription",
+        "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+        "https://help.openai.com/en/articles/7905739-chatgpt-ios-app-upgrading-to-a-paid-subscription",
+        "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+        "https://help.openai.com/en/articles/8156167-invoice-dates-for-chatgpt-and-api-billing",
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+        "https://openai.com/policies/eu-terms-of-use/",
+        "https://community.openai.com/t/is-this-refund-handling-reasonable-after-upgrading-from-pro-5x-to-pro-20x/1381720"
+      ]
+    }
+  },
+  "quick_comparison_metrics": {
+    "supported_countries_count": "208 countries & territories (unified allowlist)",
+    "consumer_tiers": "ChatGPT Go (~$8/mo), Plus ($20/mo), Pro 100 ($100/mo), Pro 200 ($200/mo), Pro 500 ($500/mo)",
+    "billing_channels": "Web (chatgpt.com via Stripe), Apple App Store (iOS), Google Play (Android)",
+    "annual_consumer_plan": "No (all consumer plans strictly monthly; annual only on ChatGPT Business/Enterprise/Edu)",
+    "app_store_markup_range": "Near-parity in US/EU/UK/IN/BR/JP; +14.9% to +25.0% on iOS in USD-default & tax-added markets (e.g., KE, UG, BB, UY, MX)",
+    "bundled_perks_and_api_credits": "Matching monthly API credits on Pro 100/200/500 ($100/$200/$500) & Business ($20/$100 per seat, $500/mo cap) after 7-day wait; Go/Plus/Enterprise/Edu excluded; iOS/Play eligible with potential sync delays",
+    "localized_web_currencies": "67 currency entries (94 localized markets incl. EEA EUR; 114 USD-default markets)",
+    "local_payment_methods_web": "Cards globally (Stripe); Link (UK/EEA); Pix (BR); UPI (IN Go/Plus only); GoPay (ID); GCash (PH); MoMo (VN); Kakao/Naver Pay (KR); ChatGPT Wallet/Gift Cards (US only); no PayPal/Apple Pay/Google Pay on Web",
+    "bin_avs_geo_validation": "Strict Stripe Radar (BIN country, AVS/postal, CVC, 3DS/OTP); prepaid cards blocked for API credits and often declined on recurring subs",
+    "region_switch_cooldown": "Web: none published (IP/address locked, no currency toggle); Google Play: 12 months; Apple: zero balance + sub cancellation",
+    "phone_sms_verification": "Required for API keys, Codex, and high-risk signups; carrier SMS only (VoIP/Google Voice/landlines blocked); WhatsApp in 11 countries",
+    "vpn_enforcement": "Very High (Cloudflare Error 1020, HTTP 403 unsupported_country, Stripe IP-vs-BIN declines, account suspension/termination)",
+    "tax_handling_web": "Mixed: inclusive in EU/UK/IN/BR/JP/KR/PH/VN; tax-exclusive in US (varies by state), CA (GST/HST/PST/QST), AU (10% GST), and USD-VAT markets (e.g., KE 16%); B2B reverse charge pre-billing only",
+    "native_family_sharing": "None (not supported on Web, Apple Family Sharing, or Google Play Family Library; credential sharing banned)",
+    "multi_seat_alternative": "ChatGPT Business (Standard $25/mo monthly or $20/mo annual; Premium $125/mo monthly or $100/mo annual; standard 2-seat min [1-seat pilot for eligible new workspaces], max 200 seats); Enterprise/Edu custom",
+    "refund_and_withdrawal_policy": "Non-refundable baseline; 7-day discretionary refund for unused Web/Play subs; 14-day statutory prorated refund in EU/UK/Turkey; iOS refunds via Apple only",
+    "mid_cycle_upgrade_downgrade": "Upgrades immediate with prorated credit/cycle reset (resets 7-day API credit wait); downgrades take effect at period end with zero prorated refund",
+    "overall_friction_rating": "High"
+  },
+  "all_source_urls": [
+    "https://apps.apple.com/us/app/chatgpt/id6448311069",
+    "https://community.openai.com/t/access-denied-error-1020/38758",
+    "https://community.openai.com/t/is-this-refund-handling-reasonable-after-upgrading-from-pro-5x-to-pro-20x/1381720",
+    "https://developers.openai.com/api/docs/guides/chatgpt-api-credits",
+    "https://help.openai.com/en/articles/10242647-the-japanese-consumption-tax-on-your-openai-invoices",
+    "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+    "https://help.openai.com/en/articles/11173733-taiwan-vat-and-egui",
+    "https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans",
+    "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+    "https://help.openai.com/en/articles/12844995-chatgpt-for-teachers",
+    "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+    "https://help.openai.com/en/articles/20001491-buying-and-redeeming-openai-gift-cards",
+    "https://help.openai.com/en/articles/20001508-using-your-chatgpt-balance",
+    "https://help.openai.com/en/articles/20001624-chatgpt-business-single-seat-configuration",
+    "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription",
+    "https://help.openai.com/en/articles/7232908-requesting-a-us-sales-tax-exemption",
+    "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined",
+    "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+    "https://help.openai.com/en/articles/7905739-chatgpt-ios-app-upgrading-to-a-paid-subscription",
+    "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+    "https://help.openai.com/en/articles/8156167-invoice-dates-for-chatgpt-and-api-billing",
+    "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+    "https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business",
+    "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+    "https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like",
+    "https://help.openai.com/en/articles/9038389-updating-billing-information-tax-id-and-vat-id",
+    "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+    "https://help.openai.com/en/articles/9131992-chatgpt-and-api-services-in-unsupported-countries-and-territories",
+    "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+    "https://openai.com/policies/eu-terms-of-use/",
+    "https://openai.com/policies/row-terms-of-use/",
+    "https://openai.com/policies/usage-policies/",
+    "https://play.google.com/store/apps/details?id=com.openai.chatgpt&gl=US&hl=en",
+    "https://support.apple.com/en-us/105062",
+    "https://support.apple.com/en-us/118283",
+    "https://support.google.com/googleplay/answer/7431675",
+    "https://tozzinifreire.com.br/en/publicacoes/boletins/Federal-government-changes-IOF-rules./",
+    "https://www.mattosfilho.com.br/en/unico/iof-overview-changes/"
+  ]
+}

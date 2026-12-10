@@ -1,0 +1,202 @@
+{
+  "company": "Anthropic",
+  "retrieved_date": "2026-12-10",
+  "dimensions": {
+    "billing_channels_and_markup": {
+      "summary": "Anthropic distributes consumer Claude plans (Pro, Max, and Ultra—renamed from Max 5x and Max 20x on October 30, 2026) across Direct Web (Stripe), Apple App Store (iOS IAP), and Google Play Billing (Android IAP). While core product features and monthly Console API credits are preserved across channels, mobile app stores apply up to ~7.5%–25% markups in the US (and steeper local-currency spreads abroad) on Pro Annual, Max, and Ultra, restrict Max/Ultra to monthly-only billing, disable web-based plan edits/auto-reload, and lock billing management strictly to the originating store.",
+      "details": [
+        "Three Billing Channels & Tier Structure: Paid consumer tiers comprise Claude Pro ($20/mo or $200/yr upfront on Web), Claude Max ($100/mo, ~5x Pro usage, renamed from Max 5x on 2026-10-30), and Claude Ultra ($200/mo, ~10x Pro weekly usage with the rolling 5-hour session cap removed for verified accounts—renamed from Max 20x on 2026-10-30; new/unverified Ultra accounts retain a temporary 5-hour limit until automated anti-fraud checks clear). Available via Direct Web (claude.ai via Stripe), Apple App Store (Claude by Anthropic), and Google Play (com.anthropic.claude).",
+        "App Store & Google Play Markups: On US Apple App Store, Claude Pro monthly matches Web at $20.00/mo, while Claude Pro Annual is $214.99/yr (+7.5% markup vs. $200 Web), Claude Max is $124.99/mo (+25% vs. $100 Web), and Claude Ultra is $249.99/mo (+25% vs. $200 Web). US Google Play similarly lists IAP starting at $20.00/mo for Pro and marks up Max ($124.99/mo) and Ultra ($249.99/mo) within an IAP item range of $20.00–$700.00. International app-store markups are often wider (e.g., Germany iOS Pro €22/mo & €249.99/yr, Max €149.99/mo, Ultra €299.99/mo vs. €18/€90/€180 excl. VAT Web; UK iOS Max £119.99/mo, Ultra £249.99/mo vs. £90/£180 Web).",
+        "Annual Plan Availability: Annual billing is available ONLY for Claude Pro (Web $200/yr [~$16.67/mo], India Web ₹24,000/yr, US iOS $214.99/yr, and Google Play where offered at signup). Claude Max and Claude Ultra are strictly monthly-only across Web, iOS, and Google Play.",
+        "Web Currency Localization vs. Storefront Currencies: Anthropic confirms only 6 Web billing currencies—USD (US + ~182 international/territory markets as default, including Japan with 10% JCT), EUR (€18/€90/€180 excl. VAT across 26 Eurozone/EUR-using European jurisdictions), GBP (£18/£90/£180), CAD (CA$28 Pro + tax), BRL (R$110 Pro), and INR (added July 2026: ₹2,399/mo or ₹24,000/yr Pro, ₹11,999 Max, ₹23,999 Ultra, GST-inclusive)—whereas Apple App Store and Google Play bill in local storefront currencies across supported countries.",
+        "Feature & Perk Parity (Chat, Claude Code, Cowork & Monthly API Credits): Core consumer surfaces (Web, Desktop, iOS, Android, Claude Code, Cowork, Projects, Connectors, Fable on Max/Ultra) have full parity across Web, iOS, and Android subscriptions. Max ($100/mo) and Ultra ($200/mo) also bundle equivalent monthly developer API credits ($100/mo and $200/mo respectively) for the Claude API, Console Playground, Managed Agents, and Agent SDK (usable after 7+ days active; expires monthly with no rollover; spent before prepaid balances; cannot cover interactive Claude Code or consumer chat overages). iOS and Android Max/Ultra subscribers ARE eligible, but must log into claude.ai on a web browser (Settings > Billing) to link their Claude Console organization.",
+        "Usage Credits (Extra Usage) Channel Parity: Pay-as-you-go overage Usage Credits (formerly 'Extra Usage', billed at standard API rates when plan quotas exhaust; purchased credits expire after 12 months) can be bought and capped on mobile apps where IAP is supported, but auto-reload is restricted strictly to the Web interface.",
+        "Channel Lock-In & Invoicing Limits: Billing changes, payment-method updates, and cancellations must occur on the exact platform where the subscription originated ('where you pay is where you manage'). Mobile IAP subscriptions lock out Web plan upgrades/edits and only generate Apple/Google consumer receipts rather than Anthropic PDF invoices with editable corporate Tax/VAT IDs."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://claude.com/pricing",
+        "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+        "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+        "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+        "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+        "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+        "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+        "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+        "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "https://play.google.com/store/apps/details?id=com.anthropic.claude&gl=US&hl=en"
+      ]
+    },
+    "payment_methods_and_geo_validation": {
+      "summary": "Anthropic's direct web checkout (Stripe) is unusually restrictive: it accepts major credit and debit cards only, excluding PayPal, Venmo, Apple Pay, Google Pay, SEPA Direct Debit, UPI, and PIX. Strict AVS, 3D Secure, prepaid/virtual-card rejections, RBI e-mandate blocks in India, and BIN/issuing-country matching frequently push international users toward Apple App Store or Google Play billing to unlock local wallets and regional gift cards.",
+      "details": [
+        "Web Checkout (Stripe) Accepted Methods: Direct web billing on claude.ai for Pro, Max, and Ultra accepts major credit and debit cards ONLY (Visa, Mastercard, American Express, etc.). Anthropic explicitly does NOT accept PayPal, Venmo, Apple Pay (web), Google Pay (web), SEPA Direct Debit, PIX, Boleto, or UPI on consumer web subscriptions. (ACH bank transfers are only available for self-serve Enterprise and monthly-invoiced API accounts; Link by Stripe is integrated for agentic shopping inside US Claude Duet rather than general global subscription checkout).",
+        "India Localization Without UPI & RBI E-Mandate Friction: Despite launching localized INR pricing in July 2026 (Pro ₹2,399/mo, Ultra ₹23,999/mo), Anthropic still does NOT support UPI on claude.ai web checkout—unlike OpenAI—requiring eligible credit/debit cards. Indian cards frequently fail recurring renewals due to Reserve Bank of India (RBI) e-mandate / Additional Factor of Authentication (AFA) rules (especially above the ₹15,000 threshold affecting Ultra ₹23,999/mo and Pro Annual ₹24,000/yr) and default-disabled international e-commerce permissions.",
+        "Prepaid & Virtual Card Restrictions: Anonymous/generic prepaid cards and low-trust virtual credit cards (VCCs) are routinely declined by Stripe/Anthropic fraud filters on consumer plans because they fail recurring-billing and KYC verification checks (Team docs note conditional prepaid card acceptance, whereas Pro/Max/Ultra billing FAQs specify standard credit or debit cards).",
+        "BIN Country & Currency Authorization Checks: The card's issuing country and billing address must belong to an officially supported Anthropic billing region; cards issued in unsupported jurisdictions are declined. Existing currency-locked web subscriptions also reject cards failing currency matching ('Your saved payment method is authorized for a different currency').",
+        "AVS & 3D Secure (3DS) Enforcement: Checkout runs strict Address Verification System (AVS) matching—minor street abbreviations, postal/ZIP discrepancies, or accent mismatches trigger automatic declines—alongside mandatory 3DS/SCA prompts (Verified by Visa, Mastercard Identity Check, bank OTPs) that fail if popups or ad-blockers interfere.",
+        "Mobile App Store Payment Rails & Regional Gift Cards: Subscribing via Apple App Store or Google Play bypasses Stripe's cards-only restriction and unlocks storefront-supported methods: Apple Pay, PayPal (select regions), carrier billing, and country-locked Apple Gift Cards on iOS; PIX (Brazil), UPI/UPI AutoPay (India), SEPA/PayPal (EU), carrier billing, and country-locked Google Play Gift Cards on Android (subject to Google's IP/GPS gift-card redemption locks)."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://support.claude.com/",
+        "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+        "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+        "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+        "https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/",
+        "https://www.anthropic.com/supported-countries"
+      ]
+    },
+    "account_and_region_locks": {
+      "summary": "Anthropic enforces one of the strictest geographic and identity onboarding gates in consumer AI: access is confined to 185 explicitly listed countries/regions (plus listed dependencies) under its November 12, 2026 Supported Regions Policy, paired with mandatory non-VoIP SMS verification permanently bound to an account (max 3 accounts per number), no self-serve web currency switching, and Apple/Google storefront region-change locks.",
+      "details": [
+        "Supported Regions Policy (Effective Nov 12, 2026): Anthropic restricts Claude.ai, Claude Code, Cowork, mobile apps, and the API to 185 explicitly enumerated countries/regions and their covered territories/dependencies (covering 213 of 219 union jurisdictions in this audit). Unsupported jurisdictions—explicitly including China Mainland, Hong Kong SAR, Macau SAR, Russia, Belarus, Iran, North Korea, Syria, Cuba, Venezuela, Myanmar, Afghanistan, and Yemen—are banned across three vectors: physical location (even for travelers employed by supported organizations), entity incorporation/headquarters, and majority ownership/control.",
+        "Mandatory SMS Phone Verification (Non-Skippable): All new consumer accounts must pass SMS verification using a standard, SMS-capable mobile phone number from an officially supported country. VoIP services (including Google Voice), landlines, and virtual/app-generated numbers are automatically blocked.",
+        "Permanent Number Binding & 3-Account Cap: A single mobile number can verify a maximum of 3 Claude accounts total (hitting the limit triggers an overuse error requiring deletion of an old linked account or support unlinking). Once verified, a phone number is permanently attached to the account and CANNOT be changed or unlinked via self-service.",
+        "Web Billing Profile & Lack of Currency Switcher: On claude.ai, billing country and tax jurisdiction are derived from initial setup and the active payment card's billing address (Settings > Billing). There is no self-serve currency switcher for an active subscription; moving to another currency/region generally requires canceling, waiting out the active cycle, and resubscribing with a local card (forfeiting any grandfathered pricing).",
+        "Apple App Store Country-Switch Rules (HT201389): Switching an Apple Account's country/region to access localized Claude IAP requires canceling all active subscriptions and waiting until their billing periods fully expire, spending/zeroing remaining Apple Account balance, resolving Family Sharing ties if applicable, and adding a valid payment method from the new country (no fixed post-expiry calendar cooldown).",
+        "Google Play Country-Switch Lock (answer/7431675): Switching a Google Play country is hard-capped to once per year (12 months), requires waiting at least 90 days after initial country setup, and requires physical presence plus a local payment method. Existing Play subscriptions stay tied to the old payment profile or cancel automatically if unsupported in the new country.",
+        "Region Mismatch Handling: Connecting from an unsupported region IP—or presenting a card/billing profile inconsistent with supported locations—blocks checkout or triggers immediate account restrictions regardless of whether the underlying phone number or original signup was in a supported country."
+      ],
+      "friction_rating": "Very High",
+      "source_urls": [
+        "https://www.anthropic.com/supported-countries",
+        "https://support.claude.com/en/articles/8461763-where-can-i-access-claude",
+        "https://support.claude.com/",
+        "https://www.anthropic.com/legal/consumer-terms",
+        "https://support.apple.com/HT201389",
+        "https://support.google.com/googleplay/answer/7431675"
+      ]
+    },
+    "vpn_geofencing_and_enforcement": {
+      "summary": "Anthropic actively enforces continuous IP, Cloudflare, and payment geo-fencing—not merely at signup—and aggressively suspends accounts showing VPN/datacenter routing or unsupported-region metadata. Under Consumer Terms, accounts terminated for policy or Supported Regions violations forfeit remaining subscription time and prepaid credits with zero refund.",
+      "details": [
+        "Continuous VPN & Datacenter IP Blocking: Claude.ai sits behind Cloudflare and proprietary risk-scoring layers that continuously inspect connection fingerprints during login, checkout, and ongoing sessions. Commercial VPNs, proxies, Tor exit nodes, datacenter IPs, and occasionally misrouting privacy relays (e.g., iCloud Private Relay) trigger Cloudflare challenge loops, blocks, or Safeguards risk flags.",
+        "Legal Prohibitions in ToS & Supported Regions Policy: Anthropic's Consumer Terms of Service and Supported Regions Policy prohibit accessing Claude from unsupported jurisdictions (including temporary physical travel), obfuscating location, or circumventing regional availability and pricing controls.",
+        "Automated Suspension Waves & Account Disabling: Anthropic conducts documented enforcement waves—particularly targeting VPN traffic originating from Hong Kong, mainland China, and other restricted regions, as well as cross-border billing/IP anomalies—resulting in immediate 'Your account has been disabled' lockouts citing suspicious signals or policy violations.",
+        "Zero-Refund Forfeiture on Termination: Under the Consumer Terms of Service, if Anthropic terminates or suspends an account for breaching Terms, Usage Policy, or Supported Regions rules, paid Pro/Max/Ultra subscriptions and prepaid Usage Credits are forfeited without refund.",
+        "Restricted-Account Appeals & Data Export: Users locked out by automated false positives (e.g., travel, corporate VPNs) can still authenticate into claude.ai/restricted to submit an official Safeguards appeal form and execute a self-serve data export or account deletion while awaiting review (creating a fresh account over another VPN triggers cascading secondary bans).",
+        "Payment-Level Enforcement: Even before an account ban occurs, Stripe Radar and issuing-bank mismatch checks block checkouts when VPN exit IP, card BIN country, and billing address diverge."
+      ],
+      "friction_rating": "Very High",
+      "source_urls": [
+        "https://www.anthropic.com/supported-countries",
+        "https://www.anthropic.com/legal/consumer-terms",
+        "https://www.anthropic.com/legal",
+        "https://support.claude.com/en/articles/8461763-where-can-i-access-claude",
+        "https://support.claude.com/"
+      ]
+    },
+    "taxes_and_cross_border_fees": {
+      "summary": "Tax treatment on Anthropic Web varies sharply by region: US, Canada, EU Eurozone, and Japan (10% JCT added since April 2026) are tax-exclusive, India (July 2026) is 18% GST-inclusive, UK launched as VAT-exclusive (£18 + VAT) though recent oct-2026 pricing checks observe VAT-inclusive £18 display, and Brazil web charges route cross-border via Stripe—triggering federal IOF and FX spreads on top of nominal BRL pricing. App Store and Google Play act as Merchant of Record with mostly tax-inclusive pricing outside US/Canada.",
+      "details": [
+        "Billing Address & Contracting Entity Rules: Tax jurisdiction on self-serve plans is determined by the payment method's billing address (Settings > Billing). Users in the EEA, UK, and Switzerland contract with Anthropic Ireland, Limited; all other supported users contract with Anthropic, PBC. Updating a billing address or Tax/VAT ID applies strictly to future renewals—issued invoices cannot be edited or reissued retroactively.",
+        "United States & Canada (Tax-Exclusive): US Web prices ($20 Pro, $100 Max, $200 Ultra) are tax-exclusive; state and local sales tax is added dynamically by billing ZIP/state where SaaS is taxable. Canada Web Pro (CA$28/mo) is also tax-exclusive, with federal GST and provincial HST/PST/QST added at checkout by province.",
+        "EU & UK VAT Rules: Eurozone Web prices (€18/mo Pro, €90 Max, €180 Ultra) are tax-exclusive, adding local national VAT at checkout (e.g., €21.42 in Germany at 19% VAT, €21.60 in France at 20% VAT). UK launched in May 2024 at £18 + 20% VAT (£21.60 total, tax-exclusive), though Oct 2026 claude.com/pricing audits recorded £18/mo as inclusive of 20% UK VAT for consumer display; adding a valid EU/UK VAT ID in Settings > Billing adjusts future B2B invoicing.",
+        "Japan 10% JCT (Effective April 1, 2026): Japan Web remains denominated in USD, but Anthropic adds a separate 10% Japanese Consumption Tax (JCT) on top ($22/mo Pro, $110/mo Max, $220/mo Ultra). Anthropic is registered as Qualified Invoice Issuer T7700150134388 and issues Tax Qualified Invoices (itemizing JCT in JPY) usable by taxable businesses for input tax credits (individuals cannot claim credits).",
+        "India 18% GST-Inclusive (Effective July 2026): Localized INR Web pricing (₹2,399/mo or ₹24,000/yr Pro; ₹11,999/mo Max; ₹23,999/mo Ultra) explicitly includes 18% GST for Indian consumers, replacing prior cross-border USD billing plus 18% OIDAR surcharge. B2B GSTIN entry is supported for future billing cycles.",
+        "Brazil Cross-Border Stripe Processing & IOF: Although Anthropic markets localized BRL pricing (R$ 110/mo Pro), Web transactions are processed cross-border via Stripe rather than a domestic Brazilian entity. Brazilian credit cards therefore classify Web charges as international transactions, tacking on federal IOF tax plus card-issuer FX conversion spreads above R$ 110.",
+        "Rest-of-World USD Billing & Bank FX Fees: Across ~182 non-localized markets (including Australia, Singapore, Switzerland, Norway, South Korea, Latin America, and Africa), Web bills in USD ($20/$100/$200) before applicable local GST/VAT where Anthropic collects tax (e.g., 10% AU GST, 9% SG GST, 8.1% CH VAT, 25% NO MVA based on billing address), and cardholders frequently incur 1%–3.5% bank foreign-transaction/FX fees unless using a zero-FX card. Corporate accounts whose tax residency differs from card country must submit a VAT certificate to Support to fix the billing address.",
+        "App Store & Google Play Tax Treatment: Apple and Google act as Merchant of Record, bundling VAT/GST into local storefront prices outside the US and Canada (tax-inclusive), while adding state/provincial taxes at checkout in the US and Canada (tax-exclusive). Mobile store receipts lack customizable B2B Tax/VAT ID fields."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+        "https://support.claude.com/en/articles/14051822-notice-regarding-consumption-tax-jct-for-japanese-customers",
+        "https://support.claude.com/",
+        "https://www.anthropic.com/news/claude-europe",
+        "https://www.anthropic.com/news/introducing-claude-to-canada",
+        "https://www.anthropic.com/news/claude-brazil",
+        "https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/",
+        "https://claude.com/pricing",
+        "https://www.anthropic.com/legal/consumer-terms"
+      ]
+    },
+    "family_sharing_and_multi_seat": {
+      "summary": "Anthropic offers NO native family plan and disables Apple Family Sharing and Google Play Family Library across all Claude consumer subscriptions. Individual seats are strictly single-user under Consumer Terms; the official multi-seat alternatives are Claude Team (2–150 seats, Standard/Premium tiers with non-pooled individual quotas) and Claude Enterprise (20-seat self-serve / 50-seat sales-assisted minimums).",
+      "details": [
+        "No Consumer Family Sharing: Anthropic does not offer any household or family subscription plan. Individual Pro, Max, and Ultra plans cannot pool usage quotas, API credits, or chat workspaces across family members.",
+        "App Store & Google Play Family Sharing Disabled: Claude by Anthropic in-app subscriptions do NOT support Apple Family Sharing or Google Play Family Library sharing across family group accounts.",
+        "Strict Single-User Legal Rule: Consumer Terms of Service assign each subscription to one named individual; sharing login credentials, API tokens, or seats among multiple users is prohibited and risks account termination without refund.",
+        "Official Alternative — Claude Team (2 to 150 Seats): Requires a minimum of 2 members and caps at 150 seats. Supports mixing and matching Standard seats ($25/mo monthly or $20/seat/mo billed annually) and Premium seats ($125/mo monthly or $100/seat/mo billed annually, offering ~5x Standard capacity). Includes shared Projects, workplace connectors (Google Drive, Slack, GitHub, Microsoft 365), Claude Code, Cowork, SSO, centralized billing/admin, Usage Credits spending caps, and default training opt-out.",
+        "Non-Pooled Team Quotas vs. Pooled API Credits: Team message/compute quotas are strictly per-seat and CANNOT be transferred or pooled across team members. However, Team plans include pooled monthly Console API credits ($20 per Standard seat + $100 per Premium seat, capped at a $500/month organization pool) claimable by linking a Console organization.",
+        "Official Alternative — Claude Enterprise (20+ / 50+ Seats): Requires a 20-seat minimum for self-serve online purchase or 50-seat minimum for sales-assisted contracts (no upper seat cap). Uses a $20/seat/mo (billed annually) base platform-access fee covering Claude web/desktop/mobile, Claude Code, and Cowork, with all token consumption billed separately at standard API rates (no fixed per-seat rate caps, and not eligible for monthly promotional API credit bundles). Adds SCIM, audit logs, Compliance/Analytics APIs, custom data retention, CMEK, and US-only inference."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://claude.com/pricing",
+        "https://support.claude.com/",
+        "https://www.anthropic.com/legal/consumer-terms",
+        "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+        "https://play.google.com/store/apps/details?id=com.anthropic.claude&gl=US&hl=en"
+      ]
+    },
+    "cancellation_upgrades_and_proration": {
+      "summary": "On Web, upgrades (Pro to Max/Ultra or Monthly to Annual Pro) execute immediately with prorated credit and cycle resets, whereas downgrades take effect at cycle end without mid-cycle refunds. Globally, payments and prepaid credits are non-refundable except under statutory 14-day (EEA/UK/CH) or 7-day (BR/MX/KR/TW) prorated withdrawal rights, and cross-channel lock-in creates frequent double-billing traps between mobile stores and Web.",
+      "details": [
+        "Cancellation Timing & Access Retention: Web plans cancel via Settings > Billing > Cancel; iOS and Google Play plans MUST be canceled via Apple ID Subscriptions or Google Play Subscriptions (deleting the app or using Web does not stop mobile renewals). Must cancel at least 24 hours before renewal; paid features remain active until the end of the current paid period, after which the account reverts to Free with chat history and projects preserved.",
+        "Mid-Cycle Upgrades & Proration Math (Web): Upgrading Pro -> Max, Pro -> Ultra, or Max -> Ultra takes effect immediately, resets usage limits right away, and shifts the billing anchor date to the upgrade day—charging one full cycle of the new tier minus a prorated credit for unused days on the prior plan. Switching Pro Monthly -> Pro Annual (Settings > Billing > Adjust plan > Get Pro annual plan) similarly applies immediately with unused monthly time deducted as a line-item credit on the annual invoice.",
+        "Annual Pro -> Monthly Max/Ultra Credit Carryover: When upgrading from an Annual Pro subscription to a monthly Max or Ultra plan, if the remaining prorated balance on the annual Pro plan exceeds the new monthly plan's price, the excess balance stays as an account credit automatically applied toward subsequent monthly invoices.",
+        "Downgrades & Legacy Pricing Loss: Downgrading (Ultra -> Max -> Pro, or Annual -> Monthly) does NOT trigger an immediate partial refund; the change is scheduled for the end of the current paid billing cycle. Completely canceling and resubscribing (or requesting an immediate support cancellation) forfeits any grandfathered or legacy localized pricing, resetting the account to current public rates plus applicable taxes.",
+        "Refund Baseline & Statutory Withdrawal Rights: Under Consumer Terms, subscriptions and prepaid Usage Credits (which expire 12 months after purchase) are non-refundable globally, except where legally mandated or in fraud/duplicate-charge cases. EEA, UK, and Swiss consumers hold a statutory 14-day cancellation/withdrawal right (prorated for usage consumed); Brazil, Mexico, South Korea, and Taiwan consumers hold a statutory 7-day cooling-off right (Anthropic retains a proportional share for usage). Requesting an immediate refund via Anthropic Support (Get help -> Send us a message -> Claude Refund Request) generally revokes plan access immediately upon approval. Mobile store purchases must be refunded exclusively via Apple (reportaproblem.apple.com) or Google Play.",
+        "Double-Billing & Cross-Channel Lock-In Pitfalls: Accounts subscribed via Apple App Store or Google Play are blocked on claude.ai from upgrading or editing plans ('Subscribed through the Android/iOS app') until canceled in the mobile store and fully expired. Attempting to upgrade on Web, another device, or a secondary account before mobile expiry results in parallel active subscriptions and double billing across Stripe and Apple/Google."
+      ],
+      "friction_rating": "High",
+      "source_urls": [
+        "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+        "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+        "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+        "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+        "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+        "https://www.anthropic.com/legal/consumer-terms",
+        "https://support.claude.com/"
+      ]
+    }
+  },
+  "quick_comparison_metrics": {
+    "consumer_tiers": "Free ($0), Pro ($20/mo or $200/yr), Max ($100/mo, 5x), Ultra ($200/mo, 10x weekly, no 5-hr cap for verified accounts; renamed Oct 30, 2026)",
+    "web_payment_processor": "Stripe (Anthropic Ireland, Limited for EEA/UK/CH; Anthropic, PBC elsewhere)",
+    "web_accepted_payment_methods": "Credit & debit cards only (no PayPal, Apple Pay, Google Pay, SEPA, UPI, or PIX; ACH for Enterprise/invoiced API only)",
+    "app_store_markup_us": "Pro monthly $20 (0%); Pro annual iOS $214.99 (+7.5%); Max $124.99 (+25%); Ultra $249.99 (+25%)",
+    "annual_plan_availability": "Pro only (Web $200/yr, iOS $214.99/yr); Max & Ultra are monthly-only across all channels",
+    "bundled_perks_and_api_credits": "Max includes $100/mo & Ultra includes $200/mo Console API credits (no rollover, excludes interactive Claude Code/chat overage; iOS/Android eligible via web linking)",
+    "localized_web_currencies": "6 confirmed (USD [default + JP], EUR, GBP, CAD, BRL, INR); ~182 markets billed in USD",
+    "supported_jurisdictions": "185 explicitly listed countries + listed dependencies (Nov 12, 2026 policy; excludes CN, HK, MO, RU, BY, VE, etc.)",
+    "sms_phone_verification": "Mandatory non-VoIP mobile SMS from supported country; max 3 accounts/number; permanent (cannot self-unlink/change)",
+    "vpn_and_geofencing": "Strict; Cloudflare/continuous IP & VPN flagging; ban waves + zero-refund ToS forfeiture; appeals via claude.ai/restricted",
+    "country_switch_lock": "Web: no self-serve currency switch (cancel & resubscribe). Apple: expire active subs + $0 balance. Google Play: max once/12 mo (90-day min wait)",
+    "tax_handling_web": "Tax-exclusive in US/CA/EU/JP (+10% JCT Apr 2026)/RoW USD; GST-inclusive in India (Jul 2026); UK launched VAT-excl. (Oct 2026 display VAT-incl.); Brazil triggers IOF via cross-border Stripe",
+    "family_sharing_eligible": "No (disabled on Web, Apple Family Sharing, and Google Play Family Library; single-user ToS)",
+    "multi_seat_alternative": "Claude Team (2–150 seats: Standard $20/$25, Premium $100/$125; non-pooled quotas); Enterprise (20 self-serve / 50 sales-assisted min, $20/seat/mo + API usage)",
+    "refund_and_withdrawal_policy": "Non-refundable globally; 14-day prorated (EEA/UK/CH); 7-day proportional (BR/MX/KR/TW); Apple/Google handle IAP refunds",
+    "upgrade_downgrade_proration": "Web upgrades immediate with prorated credit (excess Annual Pro carries over as credit); downgrades at cycle end; mobile lock-in risks double billing",
+    "overall_friction_rating": "Very High"
+  },
+  "all_source_urls": [
+    "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+    "https://claude.com/pricing",
+    "https://play.google.com/store/apps/details?id=com.anthropic.claude&gl=US&hl=en",
+    "https://support.apple.com/HT201389",
+    "https://support.claude.com/",
+    "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+    "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+    "https://support.claude.com/en/articles/14051822-notice-regarding-consumption-tax-jct-for-japanese-customers",
+    "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+    "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+    "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+    "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+    "https://support.claude.com/en/articles/8461763-where-can-i-access-claude",
+    "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+    "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+    "https://support.google.com/googleplay/answer/7431675",
+    "https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/",
+    "https://www.anthropic.com/legal",
+    "https://www.anthropic.com/legal/consumer-terms",
+    "https://www.anthropic.com/news/claude-brazil",
+    "https://www.anthropic.com/news/claude-europe",
+    "https://www.anthropic.com/news/introducing-claude-to-canada",
+    "https://www.anthropic.com/supported-countries"
+  ]
+}

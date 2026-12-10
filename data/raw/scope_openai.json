@@ -1,0 +1,2515 @@
+{
+  "company": "OpenAI",
+  "retrieved_date": "2026-12-10",
+  "source_urls": [
+    "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+    "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+    "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+    "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+    "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+    "https://openai.com/index/introducing-chatgpt-go/",
+    "https://openai.com/index/our-approach-to-advertising-and-expanding-access/"
+  ],
+  "billing_policy_summary": "OpenAI officially supports 208 countries and territories in its unified ChatGPT & API allowlist (Help Center article 7947663) and does not publish a separate blacklist; any unlisted country or territory is unsupported. Following ChatGPT Go's worldwide rollout in January 2026 (~$8/mo USD baseline), all consumer tiers—ChatGPT Go (~$8/mo), ChatGPT Plus (~$20/mo), ChatGPT Pro 100 ($100/mo), ChatGPT Pro 200 ($200/mo), and ChatGPT Pro 500 ($500/mo)—are available across all 208 supported countries/territories (no entry-tier-only countries remain, though Ukraine has geographic exceptions for occupied regions and India restricts UPI to Go/Plus while supporting cards for Pro). On web (chatgpt.com), OpenAI's Multi-currency billing table (article 10421635) lists 67 currency entries: 66 named country/territory currencies (including USD for the US) plus EUR for the EEA. 94 supported countries/territories have localized web billing (65 non-US single-country currencies, 1 US USD, and 28 EEA/EU-outermost jurisdictions under EUR), while the remaining 114 supported countries/territories default to USD on web. Key uncertainties noted from primary docs: (1) OpenAI's table still lists BGN for Bulgaria despite Bulgaria's Jan 2026 Eurozone accession; (2) 9 EEA states (BG, CZ, DK, HU, IS, NO, PL, RO, SE) have explicit national-currency rows alongside the EEA->EUR rule; (3) Liechtenstein (LI) uses CHF locally but falls under EEA->EUR because OpenAI maps CHF only to Switzerland; and (4) non-EEA EUR microstates/territories (AD, MC, ME, SM, VA, BL, PM, TF) and non-EEA Danish/French/Norwegian territories (FO, GL, PF, NC, WF, SJ) are omitted from the multi-currency table and may default to USD at web checkout unless geo-mapped. Subscriptions via Apple App Store (iOS) or Google Play (Android) are billed by Apple or Google in the user's local app store currency. API credit purchases are strictly in USD.",
+  "annual_billing_policy": "Annual billing and multi-month advance payments are NOT offered for any individual consumer ChatGPT tier (ChatGPT Go, ChatGPT Plus, ChatGPT Pro 100, ChatGPT Pro 200, or ChatGPT Pro 500) on Web (chatgpt.com), iOS (Apple App Store), or Android (Google Play). All consumer plans are strictly monthly recurring subscriptions. Annual billing is only available on ChatGPT Business / Enterprise plans.",
+  "localized_web_currencies": [
+    {
+      "currency": "AED",
+      "countries_iso2": [
+        "AE"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "ALL",
+      "countries_iso2": [
+        "AL"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "AMD",
+      "countries_iso2": [
+        "AM"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "AUD",
+      "countries_iso2": [
+        "AU"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "AWG",
+      "countries_iso2": [
+        "AW"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "AZN",
+      "countries_iso2": [
+        "AZ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "BAM",
+      "countries_iso2": [
+        "BA"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "BDT",
+      "countries_iso2": [
+        "BD"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "BGN",
+      "countries_iso2": [
+        "BG"
+      ],
+      "notes": "Explicitly listed as 'BGN (лв) — Bulgaria' in OpenAI's Multi-currency billing table (updated Dec 2026), despite Bulgaria's Jan 2026 Eurozone accession; verify live checkout currency."
+    },
+    {
+      "currency": "BHD",
+      "countries_iso2": [
+        "BH"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "BMD",
+      "countries_iso2": [
+        "BM"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "BRL",
+      "countries_iso2": [
+        "BR"
+      ],
+      "notes": "Brazil web billing in BRL; Pix supported for Go, Plus, and Pro."
+    },
+    {
+      "currency": "BSD",
+      "countries_iso2": [
+        "BS"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "CAD",
+      "countries_iso2": [
+        "CA"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "CHF",
+      "countries_iso2": [
+        "CH"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "CLP",
+      "countries_iso2": [
+        "CL"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "COP",
+      "countries_iso2": [
+        "CO"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "CRC",
+      "countries_iso2": [
+        "CR"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "CZK",
+      "countries_iso2": [
+        "CZ"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (CZK) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "DKK",
+      "countries_iso2": [
+        "DK"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (DKK) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "EGP",
+      "countries_iso2": [
+        "EG"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "EUR",
+      "countries_iso2": [
+        "AT",
+        "AX",
+        "BE",
+        "CY",
+        "DE",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GF",
+        "GP",
+        "GR",
+        "HR",
+        "IE",
+        "IT",
+        "LI",
+        "LT",
+        "LU",
+        "LV",
+        "MF",
+        "MQ",
+        "MT",
+        "NL",
+        "PT",
+        "RE",
+        "SI",
+        "SK",
+        "YT"
+      ],
+      "notes": "Listed as 'EUR (€) — EEA' in OpenAI's Multi-currency billing table. Covers the 20 Eurozone EEA member states plus Liechtenstein (LI), plus EU/EEA outermost regions and Åland (AX, GF, GP, MQ, YT, RE, MF). Nine EEA members have separate national currency entries in OpenAI's table (BGN, CZK, DKK, HUF, ISK, NOK, PLN, RON, SEK) and are grouped under those currencies. Non-EEA EUR microstates/territories (AD, MC, ME, SM, VA, BL, PM, TF) are not formally EEA members and may default to USD unless geo-mapped."
+    },
+    {
+      "currency": "FJD",
+      "countries_iso2": [
+        "FJ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "GBP",
+      "countries_iso2": [
+        "GB"
+      ],
+      "notes": "United Kingdom web billing in GBP; Link bank debit supported where available."
+    },
+    {
+      "currency": "GEL",
+      "countries_iso2": [
+        "GE"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "HUF",
+      "countries_iso2": [
+        "HU"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (HUF) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "IDR",
+      "countries_iso2": [
+        "ID"
+      ],
+      "notes": "Indonesia web billing in IDR; GoPay supported for Go, Plus, and Pro."
+    },
+    {
+      "currency": "ILS",
+      "countries_iso2": [
+        "IL"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "INR",
+      "countries_iso2": [
+        "IN"
+      ],
+      "notes": "India web billing in INR; UPI is available for Go and Plus plans only (not Pro or Business)."
+    },
+    {
+      "currency": "IQD",
+      "countries_iso2": [
+        "IQ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "ISK",
+      "countries_iso2": [
+        "IS"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (ISK) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "JMD",
+      "countries_iso2": [
+        "JM"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "JOD",
+      "countries_iso2": [
+        "JO"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "JPY",
+      "countries_iso2": [
+        "JP"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "KRW",
+      "countries_iso2": [
+        "KR"
+      ],
+      "notes": "South Korea web billing in KRW; Kakao Pay, Naver Pay, and local cards supported."
+    },
+    {
+      "currency": "KWD",
+      "countries_iso2": [
+        "KW"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "KYD",
+      "countries_iso2": [
+        "KY"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "KZT",
+      "countries_iso2": [
+        "KZ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "LBP",
+      "countries_iso2": [
+        "LB"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "LKR",
+      "countries_iso2": [
+        "LK"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "MDL",
+      "countries_iso2": [
+        "MD"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "MKD",
+      "countries_iso2": [
+        "MK"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "MMK",
+      "countries_iso2": [
+        "MM"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "MXN",
+      "countries_iso2": [
+        "MX"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "MYR",
+      "countries_iso2": [
+        "MY"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "NGN",
+      "countries_iso2": [
+        "NG"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "NOK",
+      "countries_iso2": [
+        "NO"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (NOK) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "NZD",
+      "countries_iso2": [
+        "NZ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "OMR",
+      "countries_iso2": [
+        "OM"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "PEN",
+      "countries_iso2": [
+        "PE"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "PHP",
+      "countries_iso2": [
+        "PH"
+      ],
+      "notes": "Philippines web billing in PHP; GCash supported for Go, Plus, and Pro."
+    },
+    {
+      "currency": "PKR",
+      "countries_iso2": [
+        "PK"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "PLN",
+      "countries_iso2": [
+        "PL"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (PLN) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "QAR",
+      "countries_iso2": [
+        "QA"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "RON",
+      "countries_iso2": [
+        "RO"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (RON) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "RSD",
+      "countries_iso2": [
+        "RS"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "SAR",
+      "countries_iso2": [
+        "SA"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "SEK",
+      "countries_iso2": [
+        "SE"
+      ],
+      "notes": "EEA member state explicitly listed with its national currency (SEK) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "currency": "SGD",
+      "countries_iso2": [
+        "SG"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "THB",
+      "countries_iso2": [
+        "TH"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "TRY",
+      "countries_iso2": [
+        "TR"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "TWD",
+      "countries_iso2": [
+        "TW"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "TZS",
+      "countries_iso2": [
+        "TZ"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "UAH",
+      "countries_iso2": [
+        "UA"
+      ],
+      "notes": ""
+    },
+    {
+      "currency": "USD",
+      "countries_iso2": [
+        "US"
+      ],
+      "notes": "Listed as 'USD ($) — United States' in OpenAI's Multi-currency billing table; also serves as the default fallback web currency for all supported countries without localized web billing."
+    },
+    {
+      "currency": "VND",
+      "countries_iso2": [
+        "VN"
+      ],
+      "notes": "Vietnam web billing in VND; MoMo supported for Go, Plus, and Pro."
+    },
+    {
+      "currency": "ZAR",
+      "countries_iso2": [
+        "ZA"
+      ],
+      "notes": ""
+    }
+  ],
+  "default_international_web_currency": "USD",
+  "excluded_countries": [
+    {
+      "country_name": "China",
+      "iso2": "CN",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; regulatory/network restrictions and unsupported payment rails."
+    },
+    {
+      "country_name": "Hong Kong",
+      "iso2": "HK",
+      "reason": "Omitted from OpenAI's official supported countries allowlist."
+    },
+    {
+      "country_name": "Macau",
+      "iso2": "MO",
+      "reason": "Omitted from OpenAI's official supported countries allowlist."
+    },
+    {
+      "country_name": "Russia",
+      "iso2": "RU",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; sanctions, regulatory restrictions, and payment network blocks."
+    },
+    {
+      "country_name": "Belarus",
+      "iso2": "BY",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; regional sanctions and compliance restrictions."
+    },
+    {
+      "country_name": "Iran",
+      "iso2": "IR",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; comprehensive U.S. sanctions and trade embargo."
+    },
+    {
+      "country_name": "North Korea",
+      "iso2": "KP",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; comprehensive U.S./international sanctions and trade embargo."
+    },
+    {
+      "country_name": "Syria",
+      "iso2": "SY",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; sanctions and export control restrictions."
+    },
+    {
+      "country_name": "Cuba",
+      "iso2": "CU",
+      "reason": "Omitted from OpenAI's official supported countries allowlist; U.S. trade embargo."
+    },
+    {
+      "country_name": "Venezuela",
+      "iso2": "VE",
+      "reason": "Omitted from OpenAI's official supported countries allowlist."
+    },
+    {
+      "country_name": "Kosovo",
+      "iso2": "XK",
+      "reason": "Omitted from OpenAI's official supported countries allowlist."
+    },
+    {
+      "country_name": "Occupied regions of Ukraine (Crimea, Donetsk, Luhansk, etc.)",
+      "iso2": "UA",
+      "reason": "OpenAI's allowlist specifies 'Ukraine (with certain exceptions)' reflecting sanctions/embargoes on Russian-occupied territories."
+    },
+    {
+      "country_name": "Puerto Rico",
+      "iso2": "PR",
+      "reason": "Not listed separately on OpenAI's official supported countries/territories allowlist (unlike US states)."
+    },
+    {
+      "country_name": "Guam",
+      "iso2": "GU",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "U.S. Virgin Islands",
+      "iso2": "VI",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "American Samoa",
+      "iso2": "AS",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Northern Mariana Islands",
+      "iso2": "MP",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Gibraltar",
+      "iso2": "GI",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Falkland Islands",
+      "iso2": "FK",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Guernsey / Jersey / Isle of Man",
+      "iso2": "GG",
+      "reason": "Crown Dependencies (GG, JE, IM) are omitted as standalone entries from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Curaçao / Sint Maarten / Bonaire, Sint Eustatius and Saba",
+      "iso2": "CW",
+      "reason": "Dutch Caribbean territories CW, SX, and BQ are omitted from OpenAI's official allowlist (only Aruba AW is listed)."
+    },
+    {
+      "country_name": "Anguilla / British Virgin Islands / Montserrat",
+      "iso2": "AI",
+      "reason": "British Overseas Territories AI, VG, MS are omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Cook Islands / Niue / Tokelau",
+      "iso2": "CK",
+      "reason": "Pacific territories CK, NU, TK are omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Western Sahara",
+      "iso2": "EH",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    },
+    {
+      "country_name": "Antarctica",
+      "iso2": "AQ",
+      "reason": "Omitted from OpenAI's official supported countries/territories allowlist."
+    }
+  ],
+  "supported_countries": [
+    {
+      "country_name": "Albania",
+      "iso2": "AL",
+      "local_currency": "ALL",
+      "status": "available",
+      "web_billing_currency": "ALL",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Algeria",
+      "iso2": "DZ",
+      "local_currency": "DZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is DZD)."
+    },
+    {
+      "country_name": "Afghanistan",
+      "iso2": "AF",
+      "local_currency": "AFN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is AFN)."
+    },
+    {
+      "country_name": "Åland Islands",
+      "iso2": "AX",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Autonomous region of Finland (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Andorra",
+      "iso2": "AD",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). Non-EEA European microstate using EUR locally; not formally in EEA so web checkout may default to USD."
+    },
+    {
+      "country_name": "Angola",
+      "iso2": "AO",
+      "local_currency": "AOA",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is AOA)."
+    },
+    {
+      "country_name": "Antigua and Barbuda",
+      "iso2": "AG",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Argentina",
+      "iso2": "AR",
+      "local_currency": "ARS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ARS)."
+    },
+    {
+      "country_name": "Armenia",
+      "iso2": "AM",
+      "local_currency": "AMD",
+      "status": "available",
+      "web_billing_currency": "AMD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Aruba",
+      "iso2": "AW",
+      "local_currency": "AWG",
+      "status": "available",
+      "web_billing_currency": "AWG",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Australia",
+      "iso2": "AU",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "AUD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Austria",
+      "iso2": "AT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Azerbaijan",
+      "iso2": "AZ",
+      "local_currency": "AZN",
+      "status": "available",
+      "web_billing_currency": "AZN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Bahamas",
+      "iso2": "BS",
+      "local_currency": "BSD",
+      "status": "available",
+      "web_billing_currency": "BSD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Bahrain",
+      "iso2": "BH",
+      "local_currency": "BHD",
+      "status": "available",
+      "web_billing_currency": "BHD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Bangladesh",
+      "iso2": "BD",
+      "local_currency": "BDT",
+      "status": "available",
+      "web_billing_currency": "BDT",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Barbados",
+      "iso2": "BB",
+      "local_currency": "BBD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BBD)."
+    },
+    {
+      "country_name": "Belgium",
+      "iso2": "BE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Belize",
+      "iso2": "BZ",
+      "local_currency": "BZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BZD)."
+    },
+    {
+      "country_name": "Bermuda",
+      "iso2": "BM",
+      "local_currency": "BMD",
+      "status": "available",
+      "web_billing_currency": "BMD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Benin",
+      "iso2": "BJ",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Bhutan",
+      "iso2": "BT",
+      "local_currency": "BTN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BTN)."
+    },
+    {
+      "country_name": "Bolivia",
+      "iso2": "BO",
+      "local_currency": "BOB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BOB)."
+    },
+    {
+      "country_name": "Bosnia and Herzegovina",
+      "iso2": "BA",
+      "local_currency": "BAM",
+      "status": "available",
+      "web_billing_currency": "BAM",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Botswana",
+      "iso2": "BW",
+      "local_currency": "BWP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BWP)."
+    },
+    {
+      "country_name": "Brazil",
+      "iso2": "BR",
+      "local_currency": "BRL",
+      "status": "available",
+      "web_billing_currency": "BRL",
+      "has_localized_pricing": true,
+      "notes": "Pix supported for Go, Plus, and Pro on chatgpt.com."
+    },
+    {
+      "country_name": "Brunei",
+      "iso2": "BN",
+      "local_currency": "BND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BND)."
+    },
+    {
+      "country_name": "Bulgaria",
+      "iso2": "BG",
+      "local_currency": "BGN",
+      "status": "available",
+      "web_billing_currency": "BGN",
+      "has_localized_pricing": true,
+      "notes": "EEA member; Bulgaria adopted EUR in Jan 2026, yet OpenAI's Multi-currency billing page (updated Dec 2026) still explicitly lists BGN (лв) for Bulgaria. Check checkout currency."
+    },
+    {
+      "country_name": "Burkina Faso",
+      "iso2": "BF",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Burundi",
+      "iso2": "BI",
+      "local_currency": "BIF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is BIF)."
+    },
+    {
+      "country_name": "Cabo Verde",
+      "iso2": "CV",
+      "local_currency": "CVE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is CVE)."
+    },
+    {
+      "country_name": "Cambodia",
+      "iso2": "KH",
+      "local_currency": "KHR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is KHR)."
+    },
+    {
+      "country_name": "Cameroon",
+      "iso2": "CM",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Canada",
+      "iso2": "CA",
+      "local_currency": "CAD",
+      "status": "available",
+      "web_billing_currency": "CAD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Cayman Islands",
+      "iso2": "KY",
+      "local_currency": "KYD",
+      "status": "available",
+      "web_billing_currency": "KYD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Central African Republic",
+      "iso2": "CF",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Chad",
+      "iso2": "TD",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Chile",
+      "iso2": "CL",
+      "local_currency": "CLP",
+      "status": "available",
+      "web_billing_currency": "CLP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Colombia",
+      "iso2": "CO",
+      "local_currency": "COP",
+      "status": "available",
+      "web_billing_currency": "COP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Comoros",
+      "iso2": "KM",
+      "local_currency": "KMF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is KMF)."
+    },
+    {
+      "country_name": "Congo (Brazzaville)",
+      "iso2": "CG",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Congo (DRC)",
+      "iso2": "CD",
+      "local_currency": "CDF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is CDF)."
+    },
+    {
+      "country_name": "Costa Rica",
+      "iso2": "CR",
+      "local_currency": "CRC",
+      "status": "available",
+      "web_billing_currency": "CRC",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Côte d'Ivoire",
+      "iso2": "CI",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Croatia",
+      "iso2": "HR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Cyprus",
+      "iso2": "CY",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Czechia",
+      "iso2": "CZ",
+      "local_currency": "CZK",
+      "status": "available",
+      "web_billing_currency": "CZK",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with CZK (Kč) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Denmark",
+      "iso2": "DK",
+      "local_currency": "DKK",
+      "status": "available",
+      "web_billing_currency": "DKK",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with DKK (kr) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Djibouti",
+      "iso2": "DJ",
+      "local_currency": "DJF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is DJF)."
+    },
+    {
+      "country_name": "Dominica",
+      "iso2": "DM",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Dominican Republic",
+      "iso2": "DO",
+      "local_currency": "DOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is DOP)."
+    },
+    {
+      "country_name": "Ecuador",
+      "iso2": "EC",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Egypt",
+      "iso2": "EG",
+      "local_currency": "EGP",
+      "status": "available",
+      "web_billing_currency": "EGP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "El Salvador",
+      "iso2": "SV",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Equatorial Guinea",
+      "iso2": "GQ",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Eritrea",
+      "iso2": "ER",
+      "local_currency": "ERN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ERN)."
+    },
+    {
+      "country_name": "Estonia",
+      "iso2": "EE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Eswatini",
+      "iso2": "SZ",
+      "local_currency": "SZL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SZL)."
+    },
+    {
+      "country_name": "Ethiopia",
+      "iso2": "ET",
+      "local_currency": "ETB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ETB)."
+    },
+    {
+      "country_name": "Faroe Islands",
+      "iso2": "FO",
+      "local_currency": "DKK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is DKK). Non-EEA Danish territory; not listed individually in OpenAI's multi-currency table so web billing defaults to USD."
+    },
+    {
+      "country_name": "Fiji",
+      "iso2": "FJ",
+      "local_currency": "FJD",
+      "status": "available",
+      "web_billing_currency": "FJD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Finland",
+      "iso2": "FI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "France",
+      "iso2": "FR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "French Guiana",
+      "iso2": "GF",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "French Polynesia",
+      "iso2": "PF",
+      "local_currency": "XPF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XPF). French overseas collectivity (non-EU/EEA); XPF is not in OpenAI's multi-currency table so web billing defaults to USD."
+    },
+    {
+      "country_name": "French Southern Territories",
+      "iso2": "TF",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). French overseas territory outside EU/EEA; web billing defaults to USD."
+    },
+    {
+      "country_name": "Gabon",
+      "iso2": "GA",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XAF)."
+    },
+    {
+      "country_name": "Gambia",
+      "iso2": "GM",
+      "local_currency": "GMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is GMD)."
+    },
+    {
+      "country_name": "Georgia",
+      "iso2": "GE",
+      "local_currency": "GEL",
+      "status": "available",
+      "web_billing_currency": "GEL",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Germany",
+      "iso2": "DE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Ghana",
+      "iso2": "GH",
+      "local_currency": "GHS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is GHS)."
+    },
+    {
+      "country_name": "Greece",
+      "iso2": "GR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Grenada",
+      "iso2": "GD",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Greenland",
+      "iso2": "GL",
+      "local_currency": "DKK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is DKK). Non-EEA Danish territory; not listed individually in OpenAI's multi-currency table so web billing defaults to USD."
+    },
+    {
+      "country_name": "Guatemala",
+      "iso2": "GT",
+      "local_currency": "GTQ",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is GTQ)."
+    },
+    {
+      "country_name": "Guadeloupe",
+      "iso2": "GP",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Guinea",
+      "iso2": "GN",
+      "local_currency": "GNF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is GNF)."
+    },
+    {
+      "country_name": "Guinea-Bissau",
+      "iso2": "GW",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Guyana",
+      "iso2": "GY",
+      "local_currency": "GYD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is GYD)."
+    },
+    {
+      "country_name": "Haiti",
+      "iso2": "HT",
+      "local_currency": "HTG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is HTG)."
+    },
+    {
+      "country_name": "Holy See (Vatican City)",
+      "iso2": "VA",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). Non-EEA European microstate using EUR locally; not formally in EEA so web checkout may default to USD."
+    },
+    {
+      "country_name": "Honduras",
+      "iso2": "HN",
+      "local_currency": "HNL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is HNL)."
+    },
+    {
+      "country_name": "Hungary",
+      "iso2": "HU",
+      "local_currency": "HUF",
+      "status": "available",
+      "web_billing_currency": "HUF",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with HUF (Ft) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Iceland",
+      "iso2": "IS",
+      "local_currency": "ISK",
+      "status": "available",
+      "web_billing_currency": "ISK",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with ISK (kr) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "India",
+      "iso2": "IN",
+      "local_currency": "INR",
+      "status": "available",
+      "web_billing_currency": "INR",
+      "has_localized_pricing": true,
+      "notes": "UPI is supported for Go and Plus only (not Pro or Business); cards support all tiers including Pro."
+    },
+    {
+      "country_name": "Indonesia",
+      "iso2": "ID",
+      "local_currency": "IDR",
+      "status": "available",
+      "web_billing_currency": "IDR",
+      "has_localized_pricing": true,
+      "notes": "GoPay supported for Go, Plus, and Pro on chatgpt.com."
+    },
+    {
+      "country_name": "Iraq",
+      "iso2": "IQ",
+      "local_currency": "IQD",
+      "status": "available",
+      "web_billing_currency": "IQD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Ireland",
+      "iso2": "IE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Israel",
+      "iso2": "IL",
+      "local_currency": "ILS",
+      "status": "available",
+      "web_billing_currency": "ILS",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Italy",
+      "iso2": "IT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Jamaica",
+      "iso2": "JM",
+      "local_currency": "JMD",
+      "status": "available",
+      "web_billing_currency": "JMD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Japan",
+      "iso2": "JP",
+      "local_currency": "JPY",
+      "status": "available",
+      "web_billing_currency": "JPY",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Jordan",
+      "iso2": "JO",
+      "local_currency": "JOD",
+      "status": "available",
+      "web_billing_currency": "JOD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kazakhstan",
+      "iso2": "KZ",
+      "local_currency": "KZT",
+      "status": "available",
+      "web_billing_currency": "KZT",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kenya",
+      "iso2": "KE",
+      "local_currency": "KES",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is KES)."
+    },
+    {
+      "country_name": "Kiribati",
+      "iso2": "KI",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is AUD). Not listed individually in OpenAI's multi-currency table; web billing defaults to USD."
+    },
+    {
+      "country_name": "Kuwait",
+      "iso2": "KW",
+      "local_currency": "KWD",
+      "status": "available",
+      "web_billing_currency": "KWD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kyrgyzstan",
+      "iso2": "KG",
+      "local_currency": "KGS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is KGS)."
+    },
+    {
+      "country_name": "Laos",
+      "iso2": "LA",
+      "local_currency": "LAK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is LAK)."
+    },
+    {
+      "country_name": "Latvia",
+      "iso2": "LV",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Lebanon",
+      "iso2": "LB",
+      "local_currency": "LBP",
+      "status": "available",
+      "web_billing_currency": "LBP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Lesotho",
+      "iso2": "LS",
+      "local_currency": "LSL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is LSL)."
+    },
+    {
+      "country_name": "Liberia",
+      "iso2": "LR",
+      "local_currency": "LRD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is LRD)."
+    },
+    {
+      "country_name": "Libya",
+      "iso2": "LY",
+      "local_currency": "LYD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is LYD)."
+    },
+    {
+      "country_name": "Liechtenstein",
+      "iso2": "LI",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "EEA member; local currency is CHF, but OpenAI maps CHF only to Switzerland, so LI falls under EEA EUR billing on web."
+    },
+    {
+      "country_name": "Lithuania",
+      "iso2": "LT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Luxembourg",
+      "iso2": "LU",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Madagascar",
+      "iso2": "MG",
+      "local_currency": "MGA",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MGA)."
+    },
+    {
+      "country_name": "Malawi",
+      "iso2": "MW",
+      "local_currency": "MWK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MWK)."
+    },
+    {
+      "country_name": "Malaysia",
+      "iso2": "MY",
+      "local_currency": "MYR",
+      "status": "available",
+      "web_billing_currency": "MYR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Maldives",
+      "iso2": "MV",
+      "local_currency": "MVR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MVR)."
+    },
+    {
+      "country_name": "Mali",
+      "iso2": "ML",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Malta",
+      "iso2": "MT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Marshall Islands",
+      "iso2": "MH",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Martinique",
+      "iso2": "MQ",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Mauritania",
+      "iso2": "MR",
+      "local_currency": "MRU",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MRU)."
+    },
+    {
+      "country_name": "Mauritius",
+      "iso2": "MU",
+      "local_currency": "MUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MUR)."
+    },
+    {
+      "country_name": "Mayotte",
+      "iso2": "YT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Mexico",
+      "iso2": "MX",
+      "local_currency": "MXN",
+      "status": "available",
+      "web_billing_currency": "MXN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Micronesia",
+      "iso2": "FM",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Moldova",
+      "iso2": "MD",
+      "local_currency": "MDL",
+      "status": "available",
+      "web_billing_currency": "MDL",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Monaco",
+      "iso2": "MC",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). Non-EEA European microstate using EUR locally; not formally in EEA so web checkout may default to USD."
+    },
+    {
+      "country_name": "Mongolia",
+      "iso2": "MN",
+      "local_currency": "MNT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MNT)."
+    },
+    {
+      "country_name": "Montenegro",
+      "iso2": "ME",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). Non-EEA European country using EUR locally; not in EEA so web checkout defaults to USD."
+    },
+    {
+      "country_name": "Morocco",
+      "iso2": "MA",
+      "local_currency": "MAD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MAD)."
+    },
+    {
+      "country_name": "Mozambique",
+      "iso2": "MZ",
+      "local_currency": "MZN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is MZN)."
+    },
+    {
+      "country_name": "Myanmar",
+      "iso2": "MM",
+      "local_currency": "MMK",
+      "status": "available",
+      "web_billing_currency": "MMK",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Namibia",
+      "iso2": "NA",
+      "local_currency": "NAD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is NAD)."
+    },
+    {
+      "country_name": "Nauru",
+      "iso2": "NR",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is AUD). Not listed individually in OpenAI's multi-currency table; web billing defaults to USD."
+    },
+    {
+      "country_name": "Nepal",
+      "iso2": "NP",
+      "local_currency": "NPR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is NPR)."
+    },
+    {
+      "country_name": "Netherlands",
+      "iso2": "NL",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "New Caledonia",
+      "iso2": "NC",
+      "local_currency": "XPF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XPF). French overseas territory (non-EU/EEA); XPF is not in OpenAI's multi-currency table so web billing defaults to USD."
+    },
+    {
+      "country_name": "New Zealand",
+      "iso2": "NZ",
+      "local_currency": "NZD",
+      "status": "available",
+      "web_billing_currency": "NZD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Nicaragua",
+      "iso2": "NI",
+      "local_currency": "NIO",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is NIO)."
+    },
+    {
+      "country_name": "Niger",
+      "iso2": "NE",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Nigeria",
+      "iso2": "NG",
+      "local_currency": "NGN",
+      "status": "available",
+      "web_billing_currency": "NGN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "North Macedonia",
+      "iso2": "MK",
+      "local_currency": "MKD",
+      "status": "available",
+      "web_billing_currency": "MKD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Norway",
+      "iso2": "NO",
+      "local_currency": "NOK",
+      "status": "available",
+      "web_billing_currency": "NOK",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with NOK (kr) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Oman",
+      "iso2": "OM",
+      "local_currency": "OMR",
+      "status": "available",
+      "web_billing_currency": "OMR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Pakistan",
+      "iso2": "PK",
+      "local_currency": "PKR",
+      "status": "available",
+      "web_billing_currency": "PKR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Palau",
+      "iso2": "PW",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Palestine",
+      "iso2": "PS",
+      "local_currency": "ILS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ILS). Not listed individually in OpenAI's multi-currency table; web billing defaults to USD."
+    },
+    {
+      "country_name": "Panama",
+      "iso2": "PA",
+      "local_currency": "PAB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is PAB)."
+    },
+    {
+      "country_name": "Papua New Guinea",
+      "iso2": "PG",
+      "local_currency": "PGK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is PGK)."
+    },
+    {
+      "country_name": "Paraguay",
+      "iso2": "PY",
+      "local_currency": "PYG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is PYG)."
+    },
+    {
+      "country_name": "Peru",
+      "iso2": "PE",
+      "local_currency": "PEN",
+      "status": "available",
+      "web_billing_currency": "PEN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Philippines",
+      "iso2": "PH",
+      "local_currency": "PHP",
+      "status": "available",
+      "web_billing_currency": "PHP",
+      "has_localized_pricing": true,
+      "notes": "GCash supported for Go, Plus, and Pro on chatgpt.com."
+    },
+    {
+      "country_name": "Poland",
+      "iso2": "PL",
+      "local_currency": "PLN",
+      "status": "available",
+      "web_billing_currency": "PLN",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with PLN (zł) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Portugal",
+      "iso2": "PT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Qatar",
+      "iso2": "QA",
+      "local_currency": "QAR",
+      "status": "available",
+      "web_billing_currency": "QAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Réunion",
+      "iso2": "RE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Romania",
+      "iso2": "RO",
+      "local_currency": "RON",
+      "status": "available",
+      "web_billing_currency": "RON",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with RON (lei) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Rwanda",
+      "iso2": "RW",
+      "local_currency": "RWF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is RWF)."
+    },
+    {
+      "country_name": "Saint Barthélemy",
+      "iso2": "BL",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). French overseas collectivity (non-EU/EEA OCT); uses EUR locally, web billing may default to USD."
+    },
+    {
+      "country_name": "Saint Helena",
+      "iso2": "SH",
+      "local_currency": "SHP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SHP)."
+    },
+    {
+      "country_name": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Saint Lucia",
+      "iso2": "LC",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Saint Martin (French part)",
+      "iso2": "MF",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "French outermost region (EU/EEA); expected EUR web billing under EEA."
+    },
+    {
+      "country_name": "Saint Pierre and Miquelon",
+      "iso2": "PM",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). French overseas collectivity (non-EU/EEA OCT); uses EUR locally, web billing may default to USD."
+    },
+    {
+      "country_name": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XCD)."
+    },
+    {
+      "country_name": "Samoa",
+      "iso2": "WS",
+      "local_currency": "WST",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is WST)."
+    },
+    {
+      "country_name": "San Marino",
+      "iso2": "SM",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is EUR). Non-EEA European microstate using EUR locally; not formally in EEA so web checkout may default to USD."
+    },
+    {
+      "country_name": "São Tomé and Príncipe",
+      "iso2": "ST",
+      "local_currency": "STN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is STN)."
+    },
+    {
+      "country_name": "Saudi Arabia",
+      "iso2": "SA",
+      "local_currency": "SAR",
+      "status": "available",
+      "web_billing_currency": "SAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Senegal",
+      "iso2": "SN",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Serbia",
+      "iso2": "RS",
+      "local_currency": "RSD",
+      "status": "available",
+      "web_billing_currency": "RSD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Seychelles",
+      "iso2": "SC",
+      "local_currency": "SCR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SCR)."
+    },
+    {
+      "country_name": "Sierra Leone",
+      "iso2": "SL",
+      "local_currency": "SLE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SLE)."
+    },
+    {
+      "country_name": "Singapore",
+      "iso2": "SG",
+      "local_currency": "SGD",
+      "status": "available",
+      "web_billing_currency": "SGD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovakia",
+      "iso2": "SK",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovenia",
+      "iso2": "SI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Solomon Islands",
+      "iso2": "SB",
+      "local_currency": "SBD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SBD)."
+    },
+    {
+      "country_name": "Somalia",
+      "iso2": "SO",
+      "local_currency": "SOS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SOS)."
+    },
+    {
+      "country_name": "South Africa",
+      "iso2": "ZA",
+      "local_currency": "ZAR",
+      "status": "available",
+      "web_billing_currency": "ZAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "South Korea",
+      "iso2": "KR",
+      "local_currency": "KRW",
+      "status": "available",
+      "web_billing_currency": "KRW",
+      "has_localized_pricing": true,
+      "notes": "Kakao Pay, Naver Pay, and local cards supported on chatgpt.com."
+    },
+    {
+      "country_name": "South Sudan",
+      "iso2": "SS",
+      "local_currency": "SSP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SSP)."
+    },
+    {
+      "country_name": "Spain",
+      "iso2": "ES",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Sri Lanka",
+      "iso2": "LK",
+      "local_currency": "LKR",
+      "status": "available",
+      "web_billing_currency": "LKR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Suriname",
+      "iso2": "SR",
+      "local_currency": "SRD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SRD)."
+    },
+    {
+      "country_name": "Sweden",
+      "iso2": "SE",
+      "local_currency": "SEK",
+      "status": "available",
+      "web_billing_currency": "SEK",
+      "has_localized_pricing": true,
+      "notes": "EEA member explicitly listed with SEK (kr) in OpenAI's Multi-currency billing table."
+    },
+    {
+      "country_name": "Switzerland",
+      "iso2": "CH",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "CHF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Sudan",
+      "iso2": "SD",
+      "local_currency": "SDG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is SDG)."
+    },
+    {
+      "country_name": "Svalbard and Jan Mayen",
+      "iso2": "SJ",
+      "local_currency": "NOK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is NOK). Norwegian territory outside the EEA treaty area; web billing defaults to USD unless geo-mapped to Norway."
+    },
+    {
+      "country_name": "Taiwan",
+      "iso2": "TW",
+      "local_currency": "TWD",
+      "status": "available",
+      "web_billing_currency": "TWD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Tajikistan",
+      "iso2": "TJ",
+      "local_currency": "TJS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is TJS)."
+    },
+    {
+      "country_name": "Tanzania",
+      "iso2": "TZ",
+      "local_currency": "TZS",
+      "status": "available",
+      "web_billing_currency": "TZS",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Thailand",
+      "iso2": "TH",
+      "local_currency": "THB",
+      "status": "available",
+      "web_billing_currency": "THB",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Timor-Leste",
+      "iso2": "TL",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Official local currency is USD; receives standard international USD web billing."
+    },
+    {
+      "country_name": "Togo",
+      "iso2": "TG",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XOF)."
+    },
+    {
+      "country_name": "Tonga",
+      "iso2": "TO",
+      "local_currency": "TOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is TOP)."
+    },
+    {
+      "country_name": "Trinidad and Tobago",
+      "iso2": "TT",
+      "local_currency": "TTD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is TTD)."
+    },
+    {
+      "country_name": "Tunisia",
+      "iso2": "TN",
+      "local_currency": "TND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is TND)."
+    },
+    {
+      "country_name": "Turkey",
+      "iso2": "TR",
+      "local_currency": "TRY",
+      "status": "available",
+      "web_billing_currency": "TRY",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Turkmenistan",
+      "iso2": "TM",
+      "local_currency": "TMT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is TMT)."
+    },
+    {
+      "country_name": "Tuvalu",
+      "iso2": "TV",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is AUD). Not listed individually in OpenAI's multi-currency table; web billing defaults to USD."
+    },
+    {
+      "country_name": "Uganda",
+      "iso2": "UG",
+      "local_currency": "UGX",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is UGX)."
+    },
+    {
+      "country_name": "Ukraine",
+      "iso2": "UA",
+      "local_currency": "UAH",
+      "status": "available",
+      "web_billing_currency": "UAH",
+      "has_localized_pricing": true,
+      "notes": "Supported with geographic exceptions for Russian-occupied/sanctioned regions (e.g., Crimea, Donetsk, Luhansk)."
+    },
+    {
+      "country_name": "United Arab Emirates",
+      "iso2": "AE",
+      "local_currency": "AED",
+      "status": "available",
+      "web_billing_currency": "AED",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "United Kingdom",
+      "iso2": "GB",
+      "local_currency": "GBP",
+      "status": "available",
+      "web_billing_currency": "GBP",
+      "has_localized_pricing": true,
+      "notes": "Bank debit via Link supported where available."
+    },
+    {
+      "country_name": "United States",
+      "iso2": "US",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "Includes ChatGPT wallet balance and USD gift card support on chatgpt.com."
+    },
+    {
+      "country_name": "Uruguay",
+      "iso2": "UY",
+      "local_currency": "UYU",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is UYU)."
+    },
+    {
+      "country_name": "Uzbekistan",
+      "iso2": "UZ",
+      "local_currency": "UZS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is UZS)."
+    },
+    {
+      "country_name": "Vanuatu",
+      "iso2": "VU",
+      "local_currency": "VUV",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is VUV)."
+    },
+    {
+      "country_name": "Vietnam",
+      "iso2": "VN",
+      "local_currency": "VND",
+      "status": "available",
+      "web_billing_currency": "VND",
+      "has_localized_pricing": true,
+      "notes": "MoMo supported for Go, Plus, and Pro on chatgpt.com."
+    },
+    {
+      "country_name": "Wallis and Futuna",
+      "iso2": "WF",
+      "local_currency": "XPF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is XPF). French overseas collectivity (non-EU/EEA); XPF is not in OpenAI's multi-currency table so web billing defaults to USD."
+    },
+    {
+      "country_name": "Yemen",
+      "iso2": "YE",
+      "local_currency": "YER",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is YER)."
+    },
+    {
+      "country_name": "Zambia",
+      "iso2": "ZM",
+      "local_currency": "ZMW",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ZMW)."
+    },
+    {
+      "country_name": "Zimbabwe",
+      "iso2": "ZW",
+      "local_currency": "ZWG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Billed in USD on web (local currency is ZWG)."
+    }
+  ]
+}

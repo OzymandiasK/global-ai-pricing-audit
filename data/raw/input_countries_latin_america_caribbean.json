@@ -1,0 +1,809 @@
+{
+  "subregion": "latin_america_caribbean",
+  "country_count": 42,
+  "provider_billing_policies": {
+    "google": "Google's consumer AI subscriptions (Google AI Plus, Google AI Pro, and Google AI Ultra 5x/20x) are billed through Google One, which uses Google Play / Google Payments buyer-currency infrastructure on Web (one.google.com) and Android, and Apple App Store on iOS. Across Google's official Help Center eligibility lists as of 2026-12-10, 169 unique countries and territories are supported: 152 support all three tiers (Plus, Pro, Ultra 5x & 20x); 8 support Plus and Pro but not Ultra (FO, PF, GL, GP, MH, MQ, YT, RE); 1 lists Pro only (BQ - Caribbean Netherlands, though Saba BQ sits in Google Play Rest of the world); and 8 are entry-tier-only supporting only Google AI Plus (AX, GF, NC, BL, MF, PM, SJ, WF). Web billing currency matches the user's Google Payments / Play country across 61 currencies (59 non-USD/EUR local currencies plus USD and EUR): 109 supported countries/territories are billed in their own local currency (13 USD-native including PA with PAB, 32 EUR-native, and 64 other local-currency markets), while 60 rely on non-local billing (48 billed in USD, 11 non-Eurozone markets billed in EUR including 8 via Play USD/EUR display and 3 French Pacific XPF territories via France's EUR storefront, plus GI billed in GBP 1:1 with GIP). Recent 2026 transitions documented in Google One Help (answer/2736362): Bulgaria moved from BGN to EUR effective Jan 1, 2026, and Argentina (ARS), Azerbaijan (AZN), and Uzbekistan (UZS) transitioned to local currency for new subscribers on Sep 29, 2026 (existing renewals stay USD until plan change). Uncertainty note: Google's 23 overseas/associated territories without standalone rows on play.google.com/supported-locations (e.g., FO, GL, SJ, AX, French DOM-TOM/collectivities, US territories, MH, PW, BQ) inherit their parent country's billing currency per Google Play's associated-territory / location-override structure, and while one.google.com serves Play SKUs (com.google.android.apps.subscriptions.red), individual legacy accounts may still see USD if their payments profile predates local currency rollout. Annual billing: Google AI Plus and Google AI Pro offer both monthly and annual billing plans across Web (one.google.com), Android (Google Play), and iOS (Apple App Store) (e.g., AI Pro is $19.99/mo or $199.99/yr in the US). Google AI Ultra (both 5x at ~$99.99/mo with 20 TB and 20x at ~$199.99/mo with 30 TB) is monthly-only across Web, Android, and iOS with no annual plan option, and is not available through third-party integrated billing providers.",
+    "openai": "OpenAI officially supports 208 countries and territories in its unified ChatGPT & API allowlist (Help Center article 7947663) and does not publish a separate blacklist; any unlisted country or territory is unsupported. Following ChatGPT Go's worldwide rollout in January 2026 (~$8/mo USD baseline), all consumer tiers—ChatGPT Go (~$8/mo), ChatGPT Plus (~$20/mo), ChatGPT Pro 100 ($100/mo), ChatGPT Pro 200 ($200/mo), and ChatGPT Pro 500 ($500/mo)—are available across all 208 supported countries/territories (no entry-tier-only countries remain, though Ukraine has geographic exceptions for occupied regions and India restricts UPI to Go/Plus while supporting cards for Pro). On web (chatgpt.com), OpenAI's Multi-currency billing table (article 10421635) lists 67 currency entries: 66 named country/territory currencies (including USD for the US) plus EUR for the EEA. 94 supported countries/territories have localized web billing (65 non-US single-country currencies, 1 US USD, and 28 EEA/EU-outermost jurisdictions under EUR), while the remaining 114 supported countries/territories default to USD on web. Key uncertainties noted from primary docs: (1) OpenAI's table still lists BGN for Bulgaria despite Bulgaria's Jan 2026 Eurozone accession; (2) 9 EEA states (BG, CZ, DK, HU, IS, NO, PL, RO, SE) have explicit national-currency rows alongside the EEA->EUR rule; (3) Liechtenstein (LI) uses CHF locally but falls under EEA->EUR because OpenAI maps CHF only to Switzerland; and (4) non-EEA EUR microstates/territories (AD, MC, ME, SM, VA, BL, PM, TF) and non-EEA Danish/French/Norwegian territories (FO, GL, PF, NC, WF, SJ) are omitted from the multi-currency table and may default to USD at web checkout unless geo-mapped. Subscriptions via Apple App Store (iOS) or Google Play (Android) are billed by Apple or Google in the user's local app store currency. API credit purchases are strictly in USD. Annual billing: Annual billing and multi-month advance payments are NOT offered for any individual consumer ChatGPT tier (ChatGPT Go, ChatGPT Plus, ChatGPT Pro 100, ChatGPT Pro 200, or ChatGPT Pro 500) on Web (chatgpt.com), iOS (Apple App Store), or Android (Google Play). All consumer plans are strictly monthly recurring subscriptions. Annual billing is only available on ChatGPT Business / Enterprise plans.",
+    "anthropic": "Anthropic's Supported Regions Policy (effective Nov 12, 2026) authorizes access to Claude.ai, Claude Code, Cowork, mobile apps, and paid consumer tiers (Pro $20/mo, Max $100/mo, Ultra $200/mo—formerly Max 20x) across 185 explicitly listed countries and regions, plus their territories and dependencies (e.g., Puerto Rico, Northern Mariana Islands). Anthropic does not offer a separate entry-only paid tier (unlike Google AI Plus or ChatGPT Go); all three paid consumer tiers (Pro, Max, Ultra) are generally available across supported locations. Web checkout (claude.ai via Stripe, credit/debit cards only) confirms localized billing in USD (US), EUR (Eurozone + EUR-using European microstates), GBP (UK), CAD (Canada), BRL (Brazil), and INR (India, added July 2026, GST-inclusive, cards only without UPI). Japan web billing remains denominated in USD with 10% Japanese Consumption Tax (JCT) added effective April 1, 2026 ($22/mo Pro, $110/mo Max; JCT shown in JPY on Tax Qualified Invoices). Uncertainty note: Anthropic's Help Center states pricing is available 'in your local currency where supported' without publishing an exhaustive country-by-country web currency matrix; therefore, non-Eurozone European markets (e.g., CHF, PLN, SEK, NOK, DKK, CZK, HUF, RON) and other major markets (e.g., AUD, SGD, KRW, MXN) are conservatively recorded under the default international USD web currency unless officially announced, though Stripe Adaptive Pricing may dynamically present local currencies at checkout. Mobile subscriptions via Apple App Store and Google Play are billed directly by Apple/Google in local store currencies with platform markups (e.g., US iOS lists Max at $124.99/mo and Ultra at $249.99/mo). API/Console billing is strictly USD globally. Annual billing: Claude Pro offers annual billing on Web ($200/yr upfront, ~$16.67/mo vs $20/mo monthly), iOS App Store ($214.99/yr on US storefront), and Android/Google Play (monthly or annual options during in-app signup). Claude Max (5x) and Claude Ultra (formerly Max 20x) are available as monthly subscriptions only across Web, iOS, and Android; no annual billing option exists for Max or Ultra."
+  },
+  "countries": [
+    {
+      "country_name": "Antigua and Barbuda",
+      "iso2": "AG",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is XCD)."
+    },
+    {
+      "country_name": "Argentina",
+      "iso2": "AR",
+      "local_currency": "ARS",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "ARS",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is ARS); Google: Transitioned to local currency (ARS) for new Google One subscribers starting 2026-09-29; existing renewals remain USD until plan change."
+    },
+    {
+      "country_name": "Aruba",
+      "iso2": "AW",
+      "local_currency": "AWG",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "AWG",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Google, Anthropic (local currency is AWG); Anthropic: Covered via Netherlands under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via Netherlands (EUR) storefront."
+    },
+    {
+      "country_name": "Bahamas",
+      "iso2": "BS",
+      "local_currency": "BSD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "BSD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Google, Anthropic (local currency is BSD)."
+    },
+    {
+      "country_name": "Barbados",
+      "iso2": "BB",
+      "local_currency": "BBD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is BBD); Google not available: Listed on legacy Google One page, but in Google Play 'Rest of the world' (no paid purchases) and excluded from Google AI Plus, Pro, and Ultra."
+    },
+    {
+      "country_name": "Belize",
+      "iso2": "BZ",
+      "local_currency": "BZD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is BZD)."
+    },
+    {
+      "country_name": "Bolivia",
+      "iso2": "BO",
+      "local_currency": "BOB",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "BOB",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is BOB)."
+    },
+    {
+      "country_name": "Brazil",
+      "iso2": "BR",
+      "local_currency": "BRL",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "BRL",
+        "openai": "BRL",
+        "anthropic": "BRL"
+      },
+      "priority_localized": true,
+      "notes": "OpenAI: Pix supported for Go, Plus, and Pro on chatgpt.com; Anthropic: Anthropic launched localized BRL pricing (R$ 110/mo Pro), though some Brazilian bank cards report cross-border processing/IOF depending on payment rail."
+    },
+    {
+      "country_name": "British Virgin Islands",
+      "iso2": "VG",
+      "local_currency": "USD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "not_available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": null,
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "OpenAI not available: Omitted from OpenAI's official supported countries allowlist (listed under British Overseas Territories omissions alongside AI/MS); Anthropic: Covered via United Kingdom under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via United Kingdom (GBP) storefront."
+    },
+    {
+      "country_name": "Caribbean Netherlands",
+      "iso2": "BQ",
+      "local_currency": "USD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "partial_tiers",
+        "openai": "not_available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": null,
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Google: Partial tier support (Pro supported; Plus, Ultra not listed). Listed on Google AI Pro support page (Caribbean Netherlands) and uses USD locally; note Saba (BQ) appears in Google Play Rest of the world (no Play purchases); OpenAI not available: Omitted from OpenAI's official supported countries allowlist (listed under Dutch Caribbean omissions alongside CW/SX); Anthropic: Covered via Netherlands under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via Netherlands (EUR) storefront."
+    },
+    {
+      "country_name": "Cayman Islands",
+      "iso2": "KY",
+      "local_currency": "KYD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "KYD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Google, Anthropic (local currency is KYD); Anthropic: Covered via United Kingdom under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via United Kingdom (GBP) storefront."
+    },
+    {
+      "country_name": "Chile",
+      "iso2": "CL",
+      "local_currency": "CLP",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "CLP",
+        "openai": "CLP",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is CLP)."
+    },
+    {
+      "country_name": "Colombia",
+      "iso2": "CO",
+      "local_currency": "COP",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "COP",
+        "openai": "COP",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is COP)."
+    },
+    {
+      "country_name": "Costa Rica",
+      "iso2": "CR",
+      "local_currency": "CRC",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "CRC",
+        "openai": "CRC",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is CRC)."
+    },
+    {
+      "country_name": "Dominica",
+      "iso2": "DM",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is XCD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Dominican Republic",
+      "iso2": "DO",
+      "local_currency": "DOP",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is DOP)."
+    },
+    {
+      "country_name": "Ecuador",
+      "iso2": "EC",
+      "local_currency": "USD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": ""
+    },
+    {
+      "country_name": "El Salvador",
+      "iso2": "SV",
+      "local_currency": "USD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": ""
+    },
+    {
+      "country_name": "French Guiana",
+      "iso2": "GF",
+      "local_currency": "EUR",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "entry_only",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "EUR",
+        "openai": "EUR",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is EUR); Google: Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas department/region; uses France's EUR Google Play / Google One storefront; OpenAI: French outermost region (EU/EEA); expected EUR web billing under EEA; Anthropic: Covered via France under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via France (EUR) storefront."
+    },
+    {
+      "country_name": "Grenada",
+      "iso2": "GD",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is XCD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Guadeloupe",
+      "iso2": "GP",
+      "local_currency": "EUR",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "partial_tiers",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "EUR",
+        "openai": "EUR",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is EUR); Google: Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront; OpenAI: French outermost region (EU/EEA); expected EUR web billing under EEA; Anthropic: Covered via France under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via France (EUR) storefront."
+    },
+    {
+      "country_name": "Guatemala",
+      "iso2": "GT",
+      "local_currency": "GTQ",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is GTQ)."
+    },
+    {
+      "country_name": "Guyana",
+      "iso2": "GY",
+      "local_currency": "GYD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is GYD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Haiti",
+      "iso2": "HT",
+      "local_currency": "HTG",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is HTG)."
+    },
+    {
+      "country_name": "Honduras",
+      "iso2": "HN",
+      "local_currency": "HNL",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is HNL)."
+    },
+    {
+      "country_name": "Jamaica",
+      "iso2": "JM",
+      "local_currency": "JMD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "JMD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Google, Anthropic (local currency is JMD)."
+    },
+    {
+      "country_name": "Martinique",
+      "iso2": "MQ",
+      "local_currency": "EUR",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "partial_tiers",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "EUR",
+        "openai": "EUR",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is EUR); Google: Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront; OpenAI: French outermost region (EU/EEA); expected EUR web billing under EEA; Anthropic: Covered via France under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via France (EUR) storefront."
+    },
+    {
+      "country_name": "Mexico",
+      "iso2": "MX",
+      "local_currency": "MXN",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "MXN",
+        "openai": "MXN",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is MXN)."
+    },
+    {
+      "country_name": "Nicaragua",
+      "iso2": "NI",
+      "local_currency": "NIO",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is NIO)."
+    },
+    {
+      "country_name": "Panama",
+      "iso2": "PA",
+      "local_currency": "PAB",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Google: USD is official circulating currency alongside PAB (pegged 1:1); billed in USD."
+    },
+    {
+      "country_name": "Paraguay",
+      "iso2": "PY",
+      "local_currency": "PYG",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "PYG",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is PYG)."
+    },
+    {
+      "country_name": "Peru",
+      "iso2": "PE",
+      "local_currency": "PEN",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "PEN",
+        "openai": "PEN",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is PEN)."
+    },
+    {
+      "country_name": "Saint Barthélemy",
+      "iso2": "BL",
+      "local_currency": "EUR",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "entry_only",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "EUR",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is EUR); Google: Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; uses EUR and France's Google Play / Google One storefront; OpenAI: French overseas collectivity (non-EU/EEA OCT); uses EUR locally, web billing may default to USD; Anthropic: Covered via France under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via France (EUR) storefront."
+    },
+    {
+      "country_name": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is XCD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Saint Lucia",
+      "iso2": "LC",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is XCD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Saint Martin (French part)",
+      "iso2": "MF",
+      "local_currency": "EUR",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "entry_only",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "EUR",
+        "openai": "EUR",
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Billed in USD on web for Anthropic (local currency is EUR); Google: Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; uses EUR and France's Google Play / Google One storefront; OpenAI: French outermost region (EU/EEA); expected EUR web billing under EEA; Anthropic: Covered via France under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing conservatively defaulted to USD unless routed via France (EUR) storefront."
+    },
+    {
+      "country_name": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "local_currency": "XCD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is XCD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Suriname",
+      "iso2": "SR",
+      "local_currency": "SRD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "not_available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": null,
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for OpenAI, Anthropic (local currency is SRD); Google not available: Not listed on Google One or Google AI (Plus/Pro/Ultra) official support pages."
+    },
+    {
+      "country_name": "Trinidad and Tobago",
+      "iso2": "TT",
+      "local_currency": "TTD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is TTD)."
+    },
+    {
+      "country_name": "Uruguay",
+      "iso2": "UY",
+      "local_currency": "UYU",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": "USD",
+        "anthropic": "USD"
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google, OpenAI, Anthropic (local currency is UYU)."
+    },
+    {
+      "country_name": "US Virgin Islands",
+      "iso2": "VI",
+      "local_currency": "USD",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "not_available",
+        "anthropic": "available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": null,
+        "anthropic": "USD"
+      },
+      "priority_localized": true,
+      "notes": "Google: US territory; billed via US Google Play / Payments storefront in USD; OpenAI not available: Omitted from OpenAI's official supported countries/territories allowlist; Anthropic: Covered via United States under Supported Regions Policy (not a separate row in Anthropic's 185-entry list); web billing in USD."
+    },
+    {
+      "country_name": "Venezuela",
+      "iso2": "VE",
+      "local_currency": "VES",
+      "region": "Latin America",
+      "subregion": "latin_america_caribbean",
+      "supported_providers": {
+        "google": "available",
+        "openai": "not_available",
+        "anthropic": "not_available"
+      },
+      "web_billing_currencies": {
+        "google": "USD",
+        "openai": null,
+        "anthropic": null
+      },
+      "priority_localized": false,
+      "notes": "Billed in USD on web for Google (local currency is VES); OpenAI not available: Omitted from OpenAI's official supported countries allowlist; Anthropic not available: Not on Anthropic Supported Regions Policy."
+    }
+  ]
+}

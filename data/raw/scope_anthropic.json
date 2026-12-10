@@ -1,0 +1,1845 @@
+{
+  "company": "Anthropic",
+  "retrieved_date": "2026-12-10",
+  "source_urls": [
+    "https://www.anthropic.com/supported-countries",
+    "https://support.claude.com/en/articles/8461763-where-can-i-access-claude",
+    "https://claude.com/pricing",
+    "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+    "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
+    "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+    "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+    "https://support.claude.com/en/articles/9266495-how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios",
+    "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android",
+    "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+    "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+    "https://support.claude.com/en/articles/14051822-notice-regarding-consumption-tax-jct-for-japanese-customers",
+    "https://www.anthropic.com/news/claude-pro",
+    "https://www.anthropic.com/news/claude-europe",
+    "https://www.anthropic.com/news/introducing-claude-to-canada",
+    "https://www.anthropic.com/news/claude-brazil",
+    "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+    "https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/"
+  ],
+  "billing_policy_summary": "Anthropic's Supported Regions Policy (effective Nov 12, 2026) authorizes access to Claude.ai, Claude Code, Cowork, mobile apps, and paid consumer tiers (Pro $20/mo, Max $100/mo, Ultra $200/mo—formerly Max 20x) across 185 explicitly listed countries and regions, plus their territories and dependencies (e.g., Puerto Rico, Northern Mariana Islands). Anthropic does not offer a separate entry-only paid tier (unlike Google AI Plus or ChatGPT Go); all three paid consumer tiers (Pro, Max, Ultra) are generally available across supported locations. Web checkout (claude.ai via Stripe, credit/debit cards only) confirms localized billing in USD (US), EUR (Eurozone + EUR-using European microstates), GBP (UK), CAD (Canada), BRL (Brazil), and INR (India, added July 2026, GST-inclusive, cards only without UPI). Japan web billing remains denominated in USD with 10% Japanese Consumption Tax (JCT) added effective April 1, 2026 ($22/mo Pro, $110/mo Max; JCT shown in JPY on Tax Qualified Invoices). Uncertainty note: Anthropic's Help Center states pricing is available 'in your local currency where supported' without publishing an exhaustive country-by-country web currency matrix; therefore, non-Eurozone European markets (e.g., CHF, PLN, SEK, NOK, DKK, CZK, HUF, RON) and other major markets (e.g., AUD, SGD, KRW, MXN) are conservatively recorded under the default international USD web currency unless officially announced, though Stripe Adaptive Pricing may dynamically present local currencies at checkout. Mobile subscriptions via Apple App Store and Google Play are billed directly by Apple/Google in local store currencies with platform markups (e.g., US iOS lists Max at $124.99/mo and Ultra at $249.99/mo). API/Console billing is strictly USD globally.",
+  "annual_billing_policy": "Claude Pro offers annual billing on Web ($200/yr upfront, ~$16.67/mo vs $20/mo monthly), iOS App Store ($214.99/yr on US storefront), and Android/Google Play (monthly or annual options during in-app signup). Claude Max (5x) and Claude Ultra (formerly Max 20x) are available as monthly subscriptions only across Web, iOS, and Android; no annual billing option exists for Max or Ultra.",
+  "localized_web_currencies": [
+    {
+      "currency": "USD",
+      "countries_iso2": [
+        "US"
+      ],
+      "notes": "Native US pricing ($20/mo or $200/yr Pro; $100/mo Max; $200/mo Ultra, tax added at checkout where applicable). Also serves as the default international web billing currency, including Japan (JP) with 10% JCT."
+    },
+    {
+      "currency": "EUR",
+      "countries_iso2": [
+        "AD",
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "DE",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MC",
+        "ME",
+        "MT",
+        "NL",
+        "PT",
+        "SI",
+        "SK",
+        "SM",
+        "VA"
+      ],
+      "notes": "21 EU Eurozone member states (including Bulgaria, which adopted EUR on 2026-01-01) plus 5 non-EU EUR-using European states (AD, MC, ME, SM, VA). Announced May 2024 at EUR 18 + VAT/mo for Pro; local VAT added at checkout."
+    },
+    {
+      "currency": "GBP",
+      "countries_iso2": [
+        "GB"
+      ],
+      "notes": "United Kingdom web pricing launched at GBP 18/mo for Claude Pro; local UK VAT applies."
+    },
+    {
+      "currency": "CAD",
+      "countries_iso2": [
+        "CA"
+      ],
+      "notes": "Canada web pricing launched June 2024 at CA$28 + tax/mo for Claude Pro; provincial/federal GST/HST/PST added at checkout."
+    },
+    {
+      "currency": "BRL",
+      "countries_iso2": [
+        "BR"
+      ],
+      "notes": "Brazil web pricing launched August 2024 at R$ 110/mo for Claude Pro; some local bank cards still report cross-border FX/IOF charges depending on payment rail."
+    },
+    {
+      "currency": "INR",
+      "countries_iso2": [
+        "IN"
+      ],
+      "notes": "India localized pricing launched July 2026 (Pro INR 2,399/mo or INR 24,000/yr; Max INR 11,999/mo; Ultra INR 23,999/mo, GST-inclusive); web accepts cards only (no UPI)."
+    }
+  ],
+  "default_international_web_currency": "USD",
+  "excluded_countries": [
+    {
+      "country_name": "China (Mainland)",
+      "iso2": "CN",
+      "reason": "Not on Anthropic Supported Regions Policy; explicitly unsupported (physical location, incorporation, and majority ownership restrictions apply)."
+    },
+    {
+      "country_name": "Hong Kong SAR",
+      "iso2": "HK",
+      "reason": "Not on Anthropic Supported Regions Policy; explicitly unsupported."
+    },
+    {
+      "country_name": "Macau SAR",
+      "iso2": "MO",
+      "reason": "Not on Anthropic Supported Regions Policy; explicitly unsupported."
+    },
+    {
+      "country_name": "Russia",
+      "iso2": "RU",
+      "reason": "Not on Anthropic Supported Regions Policy; restricted due to sanctions/export controls and Anthropic policy."
+    },
+    {
+      "country_name": "Belarus",
+      "iso2": "BY",
+      "reason": "Not on Anthropic Supported Regions Policy; restricted due to sanctions/export controls and Anthropic policy."
+    },
+    {
+      "country_name": "Iran",
+      "iso2": "IR",
+      "reason": "Not on Anthropic Supported Regions Policy; US-sanctioned jurisdiction."
+    },
+    {
+      "country_name": "North Korea",
+      "iso2": "KP",
+      "reason": "Not on Anthropic Supported Regions Policy; US-sanctioned jurisdiction."
+    },
+    {
+      "country_name": "Syria",
+      "iso2": "SY",
+      "reason": "Not on Anthropic Supported Regions Policy; US-sanctioned jurisdiction."
+    },
+    {
+      "country_name": "Cuba",
+      "iso2": "CU",
+      "reason": "Not on Anthropic Supported Regions Policy; US-sanctioned jurisdiction."
+    },
+    {
+      "country_name": "Venezuela",
+      "iso2": "VE",
+      "reason": "Not on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Myanmar",
+      "iso2": "MM",
+      "reason": "Not on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Afghanistan",
+      "iso2": "AF",
+      "reason": "Not on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Yemen",
+      "iso2": "YE",
+      "reason": "Not on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Kosovo",
+      "iso2": "XK",
+      "reason": "Not listed on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Western Sahara",
+      "iso2": "EH",
+      "reason": "Not listed on Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Ukraine (Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions)",
+      "iso2": "UA-OCCUPIED",
+      "reason": "Explicitly excluded regions within Ukraine on Anthropic Supported Regions Policy."
+    }
+  ],
+  "supported_countries": [
+    {
+      "country_name": "Albania",
+      "iso2": "AL",
+      "local_currency": "ALL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Algeria",
+      "iso2": "DZ",
+      "local_currency": "DZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Andorra",
+      "iso2": "AD",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Angola",
+      "iso2": "AO",
+      "local_currency": "AOA",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Antigua and Barbuda",
+      "iso2": "AG",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Argentina",
+      "iso2": "AR",
+      "local_currency": "ARS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Armenia",
+      "iso2": "AM",
+      "local_currency": "AMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Australia",
+      "iso2": "AU",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Web billing defaults to USD (with 10% GST where applicable) unless localized via Stripe Adaptive Pricing; iOS/Android app stores bill in AUD. Includes Australian external territories under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Austria",
+      "iso2": "AT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Azerbaijan",
+      "iso2": "AZ",
+      "local_currency": "AZN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bahamas",
+      "iso2": "BS",
+      "local_currency": "BSD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bahrain",
+      "iso2": "BH",
+      "local_currency": "BHD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bangladesh",
+      "iso2": "BD",
+      "local_currency": "BDT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Barbados",
+      "iso2": "BB",
+      "local_currency": "BBD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Belgium",
+      "iso2": "BE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Belize",
+      "iso2": "BZ",
+      "local_currency": "BZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Benin",
+      "iso2": "BJ",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bhutan",
+      "iso2": "BT",
+      "local_currency": "BTN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bolivia",
+      "iso2": "BO",
+      "local_currency": "BOB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bosnia and Herzegovina",
+      "iso2": "BA",
+      "local_currency": "BAM",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Botswana",
+      "iso2": "BW",
+      "local_currency": "BWP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Brazil",
+      "iso2": "BR",
+      "local_currency": "BRL",
+      "status": "available",
+      "web_billing_currency": "BRL",
+      "has_localized_pricing": true,
+      "notes": "Anthropic launched localized BRL pricing (R$ 110/mo Pro), though some Brazilian bank cards report cross-border processing/IOF depending on payment rail."
+    },
+    {
+      "country_name": "Brunei",
+      "iso2": "BN",
+      "local_currency": "BND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bulgaria",
+      "iso2": "BG",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Bulgaria adopted EUR as national currency on 2026-01-01."
+    },
+    {
+      "country_name": "Burkina Faso",
+      "iso2": "BF",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Burundi",
+      "iso2": "BI",
+      "local_currency": "BIF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Cabo Verde",
+      "iso2": "CV",
+      "local_currency": "CVE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Cambodia",
+      "iso2": "KH",
+      "local_currency": "KHR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Cameroon",
+      "iso2": "CM",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Canada",
+      "iso2": "CA",
+      "local_currency": "CAD",
+      "status": "available",
+      "web_billing_currency": "CAD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Central African Republic",
+      "iso2": "CF",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Chad",
+      "iso2": "TD",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Chile",
+      "iso2": "CL",
+      "local_currency": "CLP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Colombia",
+      "iso2": "CO",
+      "local_currency": "COP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Comoros",
+      "iso2": "KM",
+      "local_currency": "KMF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Congo (Brazzaville)",
+      "iso2": "CG",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Congo, Democratic Republic of (DRC)",
+      "iso2": "CD",
+      "local_currency": "CDF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Costa Rica",
+      "iso2": "CR",
+      "local_currency": "CRC",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Côte d'Ivoire",
+      "iso2": "CI",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Croatia",
+      "iso2": "HR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Cyprus",
+      "iso2": "CY",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Czechia (Czech Republic)",
+      "iso2": "CZ",
+      "local_currency": "CZK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Denmark",
+      "iso2": "DK",
+      "local_currency": "DKK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency. Includes Greenland and the Faroe Islands under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Djibouti",
+      "iso2": "DJ",
+      "local_currency": "DJF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Dominica",
+      "iso2": "DM",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Dominican Republic",
+      "iso2": "DO",
+      "local_currency": "DOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Ecuador",
+      "iso2": "EC",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Egypt",
+      "iso2": "EG",
+      "local_currency": "EGP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "El Salvador",
+      "iso2": "SV",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Equatorial Guinea",
+      "iso2": "GQ",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Eritrea",
+      "iso2": "ER",
+      "local_currency": "ERN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Estonia",
+      "iso2": "EE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Eswatini",
+      "iso2": "SZ",
+      "local_currency": "SZL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Ethiopia",
+      "iso2": "ET",
+      "local_currency": "ETB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Fiji",
+      "iso2": "FJ",
+      "local_currency": "FJD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Finland",
+      "iso2": "FI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "France",
+      "iso2": "FR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Includes French overseas departments and territories under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Gabon",
+      "iso2": "GA",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Gambia",
+      "iso2": "GM",
+      "local_currency": "GMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Georgia",
+      "iso2": "GE",
+      "local_currency": "GEL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Germany",
+      "iso2": "DE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Ghana",
+      "iso2": "GH",
+      "local_currency": "GHS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Greece",
+      "iso2": "GR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Grenada",
+      "iso2": "GD",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Guatemala",
+      "iso2": "GT",
+      "local_currency": "GTQ",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Guinea",
+      "iso2": "GN",
+      "local_currency": "GNF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Guinea-Bissau",
+      "iso2": "GW",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Guyana",
+      "iso2": "GY",
+      "local_currency": "GYD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Haiti",
+      "iso2": "HT",
+      "local_currency": "HTG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Honduras",
+      "iso2": "HN",
+      "local_currency": "HNL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Hungary",
+      "iso2": "HU",
+      "local_currency": "HUF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Iceland",
+      "iso2": "IS",
+      "local_currency": "ISK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "India",
+      "iso2": "IN",
+      "local_currency": "INR",
+      "status": "available",
+      "web_billing_currency": "INR",
+      "has_localized_pricing": true,
+      "notes": "Localized INR pricing launched July 2026 (Pro ₹2,399/mo or ₹24,000/yr; Max ₹11,999/mo; Ultra ₹23,999/mo, GST-inclusive); web accepts cards only (no UPI)."
+    },
+    {
+      "country_name": "Indonesia",
+      "iso2": "ID",
+      "local_currency": "IDR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Iraq",
+      "iso2": "IQ",
+      "local_currency": "IQD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Ireland",
+      "iso2": "IE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Israel",
+      "iso2": "IL",
+      "local_currency": "ILS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Italy",
+      "iso2": "IT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Jamaica",
+      "iso2": "JM",
+      "local_currency": "JMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Japan",
+      "iso2": "JP",
+      "local_currency": "JPY",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Web billing remains in USD ($22/mo Pro, $110/mo Max) with 10% JCT added effective 2026-04-01 (JCT amount shown in JPY on Tax Qualified Invoice); iOS/Android app stores bill in JPY."
+    },
+    {
+      "country_name": "Jordan",
+      "iso2": "JO",
+      "local_currency": "JOD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kazakhstan",
+      "iso2": "KZ",
+      "local_currency": "KZT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kenya",
+      "iso2": "KE",
+      "local_currency": "KES",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kiribati",
+      "iso2": "KI",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kuwait",
+      "iso2": "KW",
+      "local_currency": "KWD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kyrgyzstan",
+      "iso2": "KG",
+      "local_currency": "KGS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Laos",
+      "iso2": "LA",
+      "local_currency": "LAK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Latvia",
+      "iso2": "LV",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Lebanon",
+      "iso2": "LB",
+      "local_currency": "LBP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Lesotho",
+      "iso2": "LS",
+      "local_currency": "LSL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Liberia",
+      "iso2": "LR",
+      "local_currency": "LRD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Libya",
+      "iso2": "LY",
+      "local_currency": "LYD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Liechtenstein",
+      "iso2": "LI",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Lithuania",
+      "iso2": "LT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Luxembourg",
+      "iso2": "LU",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Madagascar",
+      "iso2": "MG",
+      "local_currency": "MGA",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Malawi",
+      "iso2": "MW",
+      "local_currency": "MWK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Malaysia",
+      "iso2": "MY",
+      "local_currency": "MYR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Maldives",
+      "iso2": "MV",
+      "local_currency": "MVR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Mali",
+      "iso2": "ML",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Malta",
+      "iso2": "MT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Marshall Islands",
+      "iso2": "MH",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Mauritania",
+      "iso2": "MR",
+      "local_currency": "MRU",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Mauritius",
+      "iso2": "MU",
+      "local_currency": "MUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Mexico",
+      "iso2": "MX",
+      "local_currency": "MXN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Micronesia",
+      "iso2": "FM",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Moldova",
+      "iso2": "MD",
+      "local_currency": "MDL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Monaco",
+      "iso2": "MC",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Mongolia",
+      "iso2": "MN",
+      "local_currency": "MNT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Montenegro",
+      "iso2": "ME",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Morocco",
+      "iso2": "MA",
+      "local_currency": "MAD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Mozambique",
+      "iso2": "MZ",
+      "local_currency": "MZN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Namibia",
+      "iso2": "NA",
+      "local_currency": "NAD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Nauru",
+      "iso2": "NR",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Nepal",
+      "iso2": "NP",
+      "local_currency": "NPR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Netherlands",
+      "iso2": "NL",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Includes constituent countries and special municipalities of the Kingdom of the Netherlands under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "New Zealand",
+      "iso2": "NZ",
+      "local_currency": "NZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Includes Cook Islands, Niue, and Tokelau under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "Nicaragua",
+      "iso2": "NI",
+      "local_currency": "NIO",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Niger",
+      "iso2": "NE",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Nigeria",
+      "iso2": "NG",
+      "local_currency": "NGN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "North Macedonia",
+      "iso2": "MK",
+      "local_currency": "MKD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Norway",
+      "iso2": "NO",
+      "local_currency": "NOK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Oman",
+      "iso2": "OM",
+      "local_currency": "OMR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Pakistan",
+      "iso2": "PK",
+      "local_currency": "PKR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Palau",
+      "iso2": "PW",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Palestine",
+      "iso2": "PS",
+      "local_currency": "ILS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Panama",
+      "iso2": "PA",
+      "local_currency": "PAB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Papua New Guinea",
+      "iso2": "PG",
+      "local_currency": "PGK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Paraguay",
+      "iso2": "PY",
+      "local_currency": "PYG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Peru",
+      "iso2": "PE",
+      "local_currency": "PEN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Philippines",
+      "iso2": "PH",
+      "local_currency": "PHP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Poland",
+      "iso2": "PL",
+      "local_currency": "PLN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Portugal",
+      "iso2": "PT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Qatar",
+      "iso2": "QA",
+      "local_currency": "QAR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Romania",
+      "iso2": "RO",
+      "local_currency": "RON",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Rwanda",
+      "iso2": "RW",
+      "local_currency": "RWF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Saint Lucia",
+      "iso2": "LC",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Samoa",
+      "iso2": "WS",
+      "local_currency": "WST",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "San Marino",
+      "iso2": "SM",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "São Tomé and Príncipe",
+      "iso2": "ST",
+      "local_currency": "STN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Saudi Arabia",
+      "iso2": "SA",
+      "local_currency": "SAR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Senegal",
+      "iso2": "SN",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Serbia",
+      "iso2": "RS",
+      "local_currency": "RSD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Seychelles",
+      "iso2": "SC",
+      "local_currency": "SCR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Sierra Leone",
+      "iso2": "SL",
+      "local_currency": "SLE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Singapore",
+      "iso2": "SG",
+      "local_currency": "SGD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovakia",
+      "iso2": "SK",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovenia",
+      "iso2": "SI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Somalia",
+      "iso2": "SO",
+      "local_currency": "SOS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Solomon Islands",
+      "iso2": "SB",
+      "local_currency": "SBD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "South Africa",
+      "iso2": "ZA",
+      "local_currency": "ZAR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "South Korea",
+      "iso2": "KR",
+      "local_currency": "KRW",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "South Sudan",
+      "iso2": "SS",
+      "local_currency": "SSP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Spain",
+      "iso2": "ES",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Sri Lanka",
+      "iso2": "LK",
+      "local_currency": "LKR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Sudan",
+      "iso2": "SD",
+      "local_currency": "SDG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Suriname",
+      "iso2": "SR",
+      "local_currency": "SRD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Sweden",
+      "iso2": "SE",
+      "local_currency": "SEK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Switzerland",
+      "iso2": "CH",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Non-Eurozone European country; Anthropic does not publish a per-country checkout currency table—web checkout may bill in USD, EUR, or local currency via Stripe Adaptive Pricing, while iOS/Android bill in local currency."
+    },
+    {
+      "country_name": "Taiwan",
+      "iso2": "TW",
+      "local_currency": "TWD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Tajikistan",
+      "iso2": "TJ",
+      "local_currency": "TJS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Tanzania",
+      "iso2": "TZ",
+      "local_currency": "TZS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Thailand",
+      "iso2": "TH",
+      "local_currency": "THB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Timor-Leste",
+      "iso2": "TL",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Togo",
+      "iso2": "TG",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Tonga",
+      "iso2": "TO",
+      "local_currency": "TOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Trinidad and Tobago",
+      "iso2": "TT",
+      "local_currency": "TTD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Tunisia",
+      "iso2": "TN",
+      "local_currency": "TND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Türkiye (Turkey)",
+      "iso2": "TR",
+      "local_currency": "TRY",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Turkmenistan",
+      "iso2": "TM",
+      "local_currency": "TMT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Tuvalu",
+      "iso2": "TV",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Uganda",
+      "iso2": "UG",
+      "local_currency": "UGX",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Ukraine",
+      "iso2": "UA",
+      "local_currency": "UAH",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Supported except Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions."
+    },
+    {
+      "country_name": "United Arab Emirates",
+      "iso2": "AE",
+      "local_currency": "AED",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "United Kingdom",
+      "iso2": "GB",
+      "local_currency": "GBP",
+      "status": "available",
+      "web_billing_currency": "GBP",
+      "has_localized_pricing": true,
+      "notes": "Includes UK Crown Dependencies and British Overseas Territories under Anthropic Supported Regions Policy."
+    },
+    {
+      "country_name": "United States of America",
+      "iso2": "US",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "Territories and dependencies of listed countries are also supported (e.g., Puerto Rico, Guam, U.S. Virgin Islands, American Samoa, Northern Mariana Islands)."
+    },
+    {
+      "country_name": "Uruguay",
+      "iso2": "UY",
+      "local_currency": "UYU",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Uzbekistan",
+      "iso2": "UZ",
+      "local_currency": "UZS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Vanuatu",
+      "iso2": "VU",
+      "local_currency": "VUV",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Vatican City",
+      "iso2": "VA",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Vietnam",
+      "iso2": "VN",
+      "local_currency": "VND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Zambia",
+      "iso2": "ZM",
+      "local_currency": "ZMW",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Zimbabwe",
+      "iso2": "ZW",
+      "local_currency": "ZWG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    }
+  ]
+}

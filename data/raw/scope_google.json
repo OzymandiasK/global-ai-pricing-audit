@@ -1,0 +1,2176 @@
+{
+  "company": "Google",
+  "retrieved_date": "2026-12-10",
+  "source_urls": [
+    "https://support.google.com/googleone/answer/16548195?hl=en",
+    "https://support.google.com/googleone/answer/16476811?hl=en",
+    "https://support.google.com/googleone/answer/16476748?hl=en",
+    "https://support.google.com/googleone/answer/9080668?hl=en",
+    "https://support.google.com/googleone/answer/2736362?hl=en",
+    "https://one.google.com/about/articles/google-one-ai-subscription-benefits/",
+    "https://play.google.com/supported-locations/?hl=en",
+    "https://support.google.com/googleplay/android-developer/answer/1169947?hl=en",
+    "https://support.google.com/googleplay/android-developer/answer/16643292?hl=en",
+    "https://blog.google/products-and-platforms/products/google-one/google-ai-plus-36-countries/"
+  ],
+  "billing_policy_summary": "Google's consumer AI subscriptions (Google AI Plus, Google AI Pro, and Google AI Ultra 5x/20x) are billed through Google One, which uses Google Play / Google Payments buyer-currency infrastructure on Web (one.google.com) and Android, and Apple App Store on iOS. Across Google's official Help Center eligibility lists as of 2026-12-10, 169 unique countries and territories are supported: 152 support all three tiers (Plus, Pro, Ultra 5x & 20x); 8 support Plus and Pro but not Ultra (FO, PF, GL, GP, MH, MQ, YT, RE); 1 lists Pro only (BQ - Caribbean Netherlands, though Saba BQ sits in Google Play Rest of the world); and 8 are entry-tier-only supporting only Google AI Plus (AX, GF, NC, BL, MF, PM, SJ, WF). Web billing currency matches the user's Google Payments / Play country across 61 currencies (59 non-USD/EUR local currencies plus USD and EUR): 109 supported countries/territories are billed in their own local currency (13 USD-native including PA with PAB, 32 EUR-native, and 64 other local-currency markets), while 60 rely on non-local billing (48 billed in USD, 11 non-Eurozone markets billed in EUR including 8 via Play USD/EUR display and 3 French Pacific XPF territories via France's EUR storefront, plus GI billed in GBP 1:1 with GIP). Recent 2026 transitions documented in Google One Help (answer/2736362): Bulgaria moved from BGN to EUR effective Jan 1, 2026, and Argentina (ARS), Azerbaijan (AZN), and Uzbekistan (UZS) transitioned to local currency for new subscribers on Sep 29, 2026 (existing renewals stay USD until plan change). Uncertainty note: Google's 23 overseas/associated territories without standalone rows on play.google.com/supported-locations (e.g., FO, GL, SJ, AX, French DOM-TOM/collectivities, US territories, MH, PW, BQ) inherit their parent country's billing currency per Google Play's associated-territory / location-override structure, and while one.google.com serves Play SKUs (com.google.android.apps.subscriptions.red), individual legacy accounts may still see USD if their payments profile predates local currency rollout.",
+  "annual_billing_policy": "Google AI Plus and Google AI Pro offer both monthly and annual billing plans across Web (one.google.com), Android (Google Play), and iOS (Apple App Store) (e.g., AI Pro is $19.99/mo or $199.99/yr in the US). Google AI Ultra (both 5x at ~$99.99/mo with 20 TB and 20x at ~$199.99/mo with 30 TB) is monthly-only across Web, Android, and iOS with no annual plan option, and is not available through third-party integrated billing providers.",
+  "localized_web_currencies": [
+    {
+      "currency": "EUR",
+      "countries_iso2": [
+        "AT",
+        "AX",
+        "BE",
+        "BF",
+        "BG",
+        "BJ",
+        "BL",
+        "CY",
+        "DE",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GA",
+        "GF",
+        "GP",
+        "GR",
+        "GW",
+        "HR",
+        "IE",
+        "IS",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MC",
+        "MF",
+        "ML",
+        "MQ",
+        "MT",
+        "NC",
+        "NE",
+        "NL",
+        "PF",
+        "PM",
+        "PT",
+        "RE",
+        "SI",
+        "SK",
+        "SM",
+        "TG",
+        "WF",
+        "YT"
+      ],
+      "notes": "Local currency for 32 Eurozone/EUR-using markets (AT, BE, BG [since 2026-01-01], HR, CY, EE, FI, FR, GF, DE, GR, GP, IE, IT, LV, LT, LU, MT, MQ, YT, MC, NL, PT, RE, BL, MF, PM, SM, SK, SI, ES, AX) plus international EUR billing for 11 non-EUR markets (IS, BJ, BF, GA, GW, ML, NE, TG via Play USD/EUR display; PF, NC, WF via France storefront)."
+    },
+    {
+      "currency": "USD",
+      "countries_iso2": [
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AS",
+        "AW",
+        "BA",
+        "BH",
+        "BM",
+        "BQ",
+        "BS",
+        "BW",
+        "BZ",
+        "CV",
+        "DO",
+        "EC",
+        "FJ",
+        "GT",
+        "GU",
+        "HN",
+        "HT",
+        "JM",
+        "KG",
+        "KH",
+        "KW",
+        "KY",
+        "LA",
+        "LB",
+        "MD",
+        "MH",
+        "MK",
+        "MP",
+        "MU",
+        "MV",
+        "MZ",
+        "NA",
+        "NI",
+        "NP",
+        "OM",
+        "PA",
+        "PG",
+        "PR",
+        "PW",
+        "RW",
+        "SC",
+        "SL",
+        "SV",
+        "TJ",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "UG",
+        "US",
+        "UY",
+        "VE",
+        "VG",
+        "VI",
+        "YE",
+        "ZM",
+        "ZW"
+      ],
+      "notes": "Domestic currency for 13 supported markets (US, AS, BQ, EC, SV, GU, MH, MP, PW, PA [with PAB], PR, VI, VG) and default international Web/Play billing currency for 48 non-USD supported markets."
+    },
+    {
+      "currency": "GBP",
+      "countries_iso2": [
+        "GB",
+        "GI"
+      ],
+      "notes": "Local currency for UK (GB) and 1:1 pegged billing currency for Gibraltar (GI, local GIP)."
+    },
+    {
+      "currency": "DKK",
+      "countries_iso2": [
+        "DK",
+        "FO",
+        "GL"
+      ],
+      "notes": "Denmark (DK) plus associated territories Faroe Islands (FO) and Greenland (GL)."
+    },
+    {
+      "currency": "CHF",
+      "countries_iso2": [
+        "CH",
+        "LI"
+      ],
+      "notes": "Switzerland (CH) and Liechtenstein (LI)."
+    },
+    {
+      "currency": "NOK",
+      "countries_iso2": [
+        "NO",
+        "SJ"
+      ],
+      "notes": "Norway (NO) and Svalbard and Jan Mayen (SJ)."
+    },
+    {
+      "currency": "XOF",
+      "countries_iso2": [
+        "CI",
+        "SN"
+      ],
+      "notes": "Supported locally for Côte d'Ivoire (CI) and Senegal (SN); note BJ, BF, GW, ML, NE, TG use EUR (USD/EUR display) instead of XOF."
+    },
+    {
+      "currency": "XAF",
+      "countries_iso2": [
+        "CM"
+      ],
+      "notes": "Supported locally for Cameroon (CM); note Gabon (GA) uses EUR (USD/EUR display) instead of XAF."
+    },
+    {
+      "currency": "AED",
+      "countries_iso2": [
+        "AE"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "ARS",
+      "countries_iso2": [
+        "AR"
+      ],
+      "notes": "New Google One subscribers billed in ARS starting 2026-09-29; existing legacy renewals remain USD until plan change."
+    },
+    {
+      "currency": "AUD",
+      "countries_iso2": [
+        "AU"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "AZN",
+      "countries_iso2": [
+        "AZ"
+      ],
+      "notes": "New Google One subscribers billed in AZN starting 2026-09-29; existing legacy renewals remain USD until plan change."
+    },
+    {
+      "currency": "BDT",
+      "countries_iso2": [
+        "BD"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "BOB",
+      "countries_iso2": [
+        "BO"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "BRL",
+      "countries_iso2": [
+        "BR"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "CAD",
+      "countries_iso2": [
+        "CA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "CLP",
+      "countries_iso2": [
+        "CL"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "COP",
+      "countries_iso2": [
+        "CO"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "CRC",
+      "countries_iso2": [
+        "CR"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "CZK",
+      "countries_iso2": [
+        "CZ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "DZD",
+      "countries_iso2": [
+        "DZ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "EGP",
+      "countries_iso2": [
+        "EG"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "GEL",
+      "countries_iso2": [
+        "GE"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "GHS",
+      "countries_iso2": [
+        "GH"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "HKD",
+      "countries_iso2": [
+        "HK"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "HUF",
+      "countries_iso2": [
+        "HU"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "IDR",
+      "countries_iso2": [
+        "ID"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "ILS",
+      "countries_iso2": [
+        "IL"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "INR",
+      "countries_iso2": [
+        "IN"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "IQD",
+      "countries_iso2": [
+        "IQ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "JOD",
+      "countries_iso2": [
+        "JO"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "JPY",
+      "countries_iso2": [
+        "JP"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "KES",
+      "countries_iso2": [
+        "KE"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "KRW",
+      "countries_iso2": [
+        "KR"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "KZT",
+      "countries_iso2": [
+        "KZ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "LKR",
+      "countries_iso2": [
+        "LK"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "MAD",
+      "countries_iso2": [
+        "MA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "MOP",
+      "countries_iso2": [
+        "MO"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "MXN",
+      "countries_iso2": [
+        "MX"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "MYR",
+      "countries_iso2": [
+        "MY"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "NGN",
+      "countries_iso2": [
+        "NG"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "NZD",
+      "countries_iso2": [
+        "NZ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "PEN",
+      "countries_iso2": [
+        "PE"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "PHP",
+      "countries_iso2": [
+        "PH"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "PKR",
+      "countries_iso2": [
+        "PK"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "PLN",
+      "countries_iso2": [
+        "PL"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "PYG",
+      "countries_iso2": [
+        "PY"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "QAR",
+      "countries_iso2": [
+        "QA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "RON",
+      "countries_iso2": [
+        "RO"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "RSD",
+      "countries_iso2": [
+        "RS"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "SAR",
+      "countries_iso2": [
+        "SA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "SEK",
+      "countries_iso2": [
+        "SE"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "SGD",
+      "countries_iso2": [
+        "SG"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "THB",
+      "countries_iso2": [
+        "TH"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "TRY",
+      "countries_iso2": [
+        "TR"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "TWD",
+      "countries_iso2": [
+        "TW"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "TZS",
+      "countries_iso2": [
+        "TZ"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "UAH",
+      "countries_iso2": [
+        "UA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "UZS",
+      "countries_iso2": [
+        "UZ"
+      ],
+      "notes": "New Google One subscribers billed in UZS starting 2026-09-29; existing legacy renewals remain USD until plan change."
+    },
+    {
+      "currency": "VND",
+      "countries_iso2": [
+        "VN"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    },
+    {
+      "currency": "ZAR",
+      "countries_iso2": [
+        "ZA"
+      ],
+      "notes": "Localized Google Play / Google One Web billing currency."
+    }
+  ],
+  "default_international_web_currency": "USD",
+  "excluded_countries": [
+    {
+      "country_name": "China (Mainland)",
+      "iso2": "CN",
+      "reason": "Google Play paid purchases unavailable; Google One and Gemini consumer AI services are blocked/unsupported in mainland China (Hong Kong and Macau are supported separately)."
+    },
+    {
+      "country_name": "Russia",
+      "iso2": "RU",
+      "reason": "Google Play paused paid apps, in-app purchases, and subscriptions; Google One and Google AI plans are unavailable."
+    },
+    {
+      "country_name": "Belarus",
+      "iso2": "BY",
+      "reason": "Listed on legacy Google One availability page and Google Play (USD), but explicitly excluded from all Google AI plans (Plus, Pro, Ultra) due to sanctions/compliance restrictions."
+    },
+    {
+      "country_name": "Iran",
+      "iso2": "IR",
+      "reason": "US OFAC sanctions; Google Play paid purchases unavailable; Google One and Google AI plans unsupported."
+    },
+    {
+      "country_name": "North Korea",
+      "iso2": "KP",
+      "reason": "Comprehensive US OFAC sanctions; Google Play and all Google One / Google AI subscriptions are unsupported."
+    },
+    {
+      "country_name": "Syria",
+      "iso2": "SY",
+      "reason": "US OFAC sanctions; Google Play and all Google One / Google AI subscriptions are unsupported."
+    },
+    {
+      "country_name": "Cuba",
+      "iso2": "CU",
+      "reason": "US OFAC sanctions; Google Play paid purchases unavailable; Google One and Google AI plans unsupported."
+    },
+    {
+      "country_name": "Sudan",
+      "iso2": "SD",
+      "reason": "Google Play paid purchases unavailable; Google One and Google AI plans unsupported."
+    },
+    {
+      "country_name": "Afghanistan",
+      "iso2": "AF",
+      "reason": "Listed on legacy Google One page, but in Google Play 'Rest of the world' (no paid purchases) and excluded from Google AI Plus, Pro, and Ultra."
+    },
+    {
+      "country_name": "Barbados",
+      "iso2": "BB",
+      "reason": "Listed on legacy Google One page, but in Google Play 'Rest of the world' (no paid purchases) and excluded from Google AI Plus, Pro, and Ultra."
+    },
+    {
+      "country_name": "Micronesia (Federated States of)",
+      "iso2": "FM",
+      "reason": "Listed on legacy Google One page and Google Play (USD), but excluded from Google AI Plus, Pro, and Ultra."
+    },
+    {
+      "country_name": "Ethiopia",
+      "iso2": "ET",
+      "reason": "Supports Google Play paid purchases (ETB), but not listed on Google One or Google AI Plus, Pro, or Ultra support pages."
+    },
+    {
+      "country_name": "Mongolia",
+      "iso2": "MN",
+      "reason": "Supports Google Play paid purchases (MNT), but not listed on Google One or Google AI Plus, Pro, or Ultra support pages."
+    },
+    {
+      "country_name": "Myanmar",
+      "iso2": "MM",
+      "reason": "Supports Google Play paid purchases (MMK), but not listed on Google One or Google AI Plus, Pro, or Ultra support pages."
+    },
+    {
+      "country_name": "Andorra",
+      "iso2": "AD",
+      "reason": "In Google Play 'Rest of the world' (no paid purchases); excluded from Google One and Google AI plans."
+    },
+    {
+      "country_name": "Vatican City",
+      "iso2": "VA",
+      "reason": "Supports Google Play paid purchases (EUR), but not listed on Google One or Google AI Plus, Pro, or Ultra support pages."
+    },
+    {
+      "country_name": "Montenegro",
+      "iso2": "ME",
+      "reason": "In Google Play 'Rest of the world' (no paid purchases); excluded from Google One and Google AI plans."
+    },
+    {
+      "country_name": "Kosovo",
+      "iso2": "XK",
+      "reason": "In Google Play 'Rest of the world' (no paid purchases); excluded from Google One and Google AI plans."
+    },
+    {
+      "country_name": "Palestinian Territory",
+      "iso2": "PS",
+      "reason": "In Google Play 'Rest of the world' (no paid purchases); excluded from Google One and Google AI plans."
+    }
+  ],
+  "supported_countries": [
+    {
+      "country_name": "Albania",
+      "iso2": "AL",
+      "local_currency": "ALL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Algeria",
+      "iso2": "DZ",
+      "local_currency": "DZD",
+      "status": "available",
+      "web_billing_currency": "DZD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "American Samoa",
+      "iso2": "AS",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "US territory; billed via US Google Play / Payments storefront in USD."
+    },
+    {
+      "country_name": "Angola",
+      "iso2": "AO",
+      "local_currency": "AOA",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Antigua and Barbuda",
+      "iso2": "AG",
+      "local_currency": "XCD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Argentina",
+      "iso2": "AR",
+      "local_currency": "ARS",
+      "status": "available",
+      "web_billing_currency": "ARS",
+      "has_localized_pricing": true,
+      "notes": "Transitioned to local currency (ARS) for new Google One subscribers starting 2026-09-29; existing renewals remain USD until plan change."
+    },
+    {
+      "country_name": "Armenia",
+      "iso2": "AM",
+      "local_currency": "AMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Aruba",
+      "iso2": "AW",
+      "local_currency": "AWG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Australia",
+      "iso2": "AU",
+      "local_currency": "AUD",
+      "status": "available",
+      "web_billing_currency": "AUD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Austria",
+      "iso2": "AT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Azerbaijan",
+      "iso2": "AZ",
+      "local_currency": "AZN",
+      "status": "available",
+      "web_billing_currency": "AZN",
+      "has_localized_pricing": true,
+      "notes": "Transitioned to local currency (AZN) for new Google One subscribers starting 2026-09-29; existing renewals remain USD until plan change."
+    },
+    {
+      "country_name": "Bahamas",
+      "iso2": "BS",
+      "local_currency": "BSD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Bahrain",
+      "iso2": "BH",
+      "local_currency": "BHD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bangladesh",
+      "iso2": "BD",
+      "local_currency": "BDT",
+      "status": "available",
+      "web_billing_currency": "BDT",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Belgium",
+      "iso2": "BE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Belize",
+      "iso2": "BZ",
+      "local_currency": "BZD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Benin",
+      "iso2": "BJ",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Bermuda",
+      "iso2": "BM",
+      "local_currency": "BMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Bolivia",
+      "iso2": "BO",
+      "local_currency": "BOB",
+      "status": "available",
+      "web_billing_currency": "BOB",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Bosnia and Herzegovina",
+      "iso2": "BA",
+      "local_currency": "BAM",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Botswana",
+      "iso2": "BW",
+      "local_currency": "BWP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Brazil",
+      "iso2": "BR",
+      "local_currency": "BRL",
+      "status": "available",
+      "web_billing_currency": "BRL",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "British Virgin Islands",
+      "iso2": "VG",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Bulgaria",
+      "iso2": "BG",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Transitioned from BGN to EUR effective 2026-01-01 (Google Play Dec 15, 2025)."
+    },
+    {
+      "country_name": "Burkina Faso",
+      "iso2": "BF",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Cabo Verde",
+      "iso2": "CV",
+      "local_currency": "CVE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Cambodia",
+      "iso2": "KH",
+      "local_currency": "KHR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Cameroon",
+      "iso2": "CM",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "XAF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Canada",
+      "iso2": "CA",
+      "local_currency": "CAD",
+      "status": "available",
+      "web_billing_currency": "CAD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Caribbean Netherlands",
+      "iso2": "BQ",
+      "local_currency": "USD",
+      "status": "partial_tiers",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Pro supported; Plus, Ultra not listed). Listed on Google AI Pro support page (Caribbean Netherlands) and uses USD locally; note Saba (BQ) appears in Google Play Rest of the world (no Play purchases)."
+    },
+    {
+      "country_name": "Cayman Islands",
+      "iso2": "KY",
+      "local_currency": "KYD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Chile",
+      "iso2": "CL",
+      "local_currency": "CLP",
+      "status": "available",
+      "web_billing_currency": "CLP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Colombia",
+      "iso2": "CO",
+      "local_currency": "COP",
+      "status": "available",
+      "web_billing_currency": "COP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Costa Rica",
+      "iso2": "CR",
+      "local_currency": "CRC",
+      "status": "available",
+      "web_billing_currency": "CRC",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Croatia",
+      "iso2": "HR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Cyprus",
+      "iso2": "CY",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Czech Republic",
+      "iso2": "CZ",
+      "local_currency": "CZK",
+      "status": "available",
+      "web_billing_currency": "CZK",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Côte d'Ivoire",
+      "iso2": "CI",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "XOF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Denmark",
+      "iso2": "DK",
+      "local_currency": "DKK",
+      "status": "available",
+      "web_billing_currency": "DKK",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Dominican Republic",
+      "iso2": "DO",
+      "local_currency": "DOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Ecuador",
+      "iso2": "EC",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Egypt",
+      "iso2": "EG",
+      "local_currency": "EGP",
+      "status": "available",
+      "web_billing_currency": "EGP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "El Salvador",
+      "iso2": "SV",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Estonia",
+      "iso2": "EE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Faroe Islands",
+      "iso2": "FO",
+      "local_currency": "DKK",
+      "status": "partial_tiers",
+      "web_billing_currency": "DKK",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). Autonomous territory of Denmark; uses DKK and Denmark's Google Play / Google One billing scope."
+    },
+    {
+      "country_name": "Fiji",
+      "iso2": "FJ",
+      "local_currency": "FJD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Finland",
+      "iso2": "FI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "France",
+      "iso2": "FR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "French Guiana",
+      "iso2": "GF",
+      "local_currency": "EUR",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas department/region; uses France's EUR Google Play / Google One storefront."
+    },
+    {
+      "country_name": "French Polynesia",
+      "iso2": "PF",
+      "local_currency": "XPF",
+      "status": "partial_tiers",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). French overseas collectivity; local currency is XPF (pegged to EUR), billed in EUR via France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Gabon",
+      "iso2": "GA",
+      "local_currency": "XAF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XAF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Georgia",
+      "iso2": "GE",
+      "local_currency": "GEL",
+      "status": "available",
+      "web_billing_currency": "GEL",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Germany",
+      "iso2": "DE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Ghana",
+      "iso2": "GH",
+      "local_currency": "GHS",
+      "status": "available",
+      "web_billing_currency": "GHS",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Gibraltar",
+      "iso2": "GI",
+      "local_currency": "GIP",
+      "status": "available",
+      "web_billing_currency": "GBP",
+      "has_localized_pricing": false,
+      "notes": "Local currency is GIP (pegged 1:1 to GBP); Google Play / Web bills in GBP."
+    },
+    {
+      "country_name": "Greece",
+      "iso2": "GR",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Greenland",
+      "iso2": "GL",
+      "local_currency": "DKK",
+      "status": "partial_tiers",
+      "web_billing_currency": "DKK",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). Autonomous territory of Denmark; uses DKK and Denmark's Google Play / Google One billing scope."
+    },
+    {
+      "country_name": "Guadeloupe",
+      "iso2": "GP",
+      "local_currency": "EUR",
+      "status": "partial_tiers",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Guam",
+      "iso2": "GU",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "US territory; billed via US Google Play / Payments storefront in USD."
+    },
+    {
+      "country_name": "Guatemala",
+      "iso2": "GT",
+      "local_currency": "GTQ",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Guinea-Bissau",
+      "iso2": "GW",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Haiti",
+      "iso2": "HT",
+      "local_currency": "HTG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Honduras",
+      "iso2": "HN",
+      "local_currency": "HNL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Hong Kong",
+      "iso2": "HK",
+      "local_currency": "HKD",
+      "status": "available",
+      "web_billing_currency": "HKD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Hungary",
+      "iso2": "HU",
+      "local_currency": "HUF",
+      "status": "available",
+      "web_billing_currency": "HUF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Iceland",
+      "iso2": "IS",
+      "local_currency": "ISK",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is ISK, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "India",
+      "iso2": "IN",
+      "local_currency": "INR",
+      "status": "available",
+      "web_billing_currency": "INR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Indonesia",
+      "iso2": "ID",
+      "local_currency": "IDR",
+      "status": "available",
+      "web_billing_currency": "IDR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Iraq",
+      "iso2": "IQ",
+      "local_currency": "IQD",
+      "status": "available",
+      "web_billing_currency": "IQD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Ireland",
+      "iso2": "IE",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Israel",
+      "iso2": "IL",
+      "local_currency": "ILS",
+      "status": "available",
+      "web_billing_currency": "ILS",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Italy",
+      "iso2": "IT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Jamaica",
+      "iso2": "JM",
+      "local_currency": "JMD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Japan",
+      "iso2": "JP",
+      "local_currency": "JPY",
+      "status": "available",
+      "web_billing_currency": "JPY",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Jordan",
+      "iso2": "JO",
+      "local_currency": "JOD",
+      "status": "available",
+      "web_billing_currency": "JOD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kazakhstan",
+      "iso2": "KZ",
+      "local_currency": "KZT",
+      "status": "available",
+      "web_billing_currency": "KZT",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kenya",
+      "iso2": "KE",
+      "local_currency": "KES",
+      "status": "available",
+      "web_billing_currency": "KES",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Kuwait",
+      "iso2": "KW",
+      "local_currency": "KWD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Kyrgyzstan",
+      "iso2": "KG",
+      "local_currency": "KGS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Laos",
+      "iso2": "LA",
+      "local_currency": "LAK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Latvia",
+      "iso2": "LV",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Lebanon",
+      "iso2": "LB",
+      "local_currency": "LBP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Liechtenstein",
+      "iso2": "LI",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "CHF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Lithuania",
+      "iso2": "LT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Luxembourg",
+      "iso2": "LU",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Macau",
+      "iso2": "MO",
+      "local_currency": "MOP",
+      "status": "available",
+      "web_billing_currency": "MOP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Malaysia",
+      "iso2": "MY",
+      "local_currency": "MYR",
+      "status": "available",
+      "web_billing_currency": "MYR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Maldives",
+      "iso2": "MV",
+      "local_currency": "MVR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Mali",
+      "iso2": "ML",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Malta",
+      "iso2": "MT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). EUR is Malta's official local currency; listed on Google Play with USD/EUR display marker."
+    },
+    {
+      "country_name": "Marshall Islands",
+      "iso2": "MH",
+      "local_currency": "USD",
+      "status": "partial_tiers",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). Compact of Free Association state using USD; billed in USD."
+    },
+    {
+      "country_name": "Martinique",
+      "iso2": "MQ",
+      "local_currency": "EUR",
+      "status": "partial_tiers",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Mauritius",
+      "iso2": "MU",
+      "local_currency": "MUR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Mayotte",
+      "iso2": "YT",
+      "local_currency": "EUR",
+      "status": "partial_tiers",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Mexico",
+      "iso2": "MX",
+      "local_currency": "MXN",
+      "status": "available",
+      "web_billing_currency": "MXN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Moldova",
+      "iso2": "MD",
+      "local_currency": "MDL",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Monaco",
+      "iso2": "MC",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Morocco",
+      "iso2": "MA",
+      "local_currency": "MAD",
+      "status": "available",
+      "web_billing_currency": "MAD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Mozambique",
+      "iso2": "MZ",
+      "local_currency": "MZN",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Namibia",
+      "iso2": "NA",
+      "local_currency": "NAD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Nepal",
+      "iso2": "NP",
+      "local_currency": "NPR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Netherlands",
+      "iso2": "NL",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "New Caledonia",
+      "iso2": "NC",
+      "local_currency": "XPF",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; local currency is XPF (pegged to EUR), billed in EUR via France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "New Zealand",
+      "iso2": "NZ",
+      "local_currency": "NZD",
+      "status": "available",
+      "web_billing_currency": "NZD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Nicaragua",
+      "iso2": "NI",
+      "local_currency": "NIO",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Niger",
+      "iso2": "NE",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Nigeria",
+      "iso2": "NG",
+      "local_currency": "NGN",
+      "status": "available",
+      "web_billing_currency": "NGN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "North Macedonia",
+      "iso2": "MK",
+      "local_currency": "MKD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Northern Mariana Islands",
+      "iso2": "MP",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "US territory; billed via US Google Play / Payments storefront in USD."
+    },
+    {
+      "country_name": "Norway",
+      "iso2": "NO",
+      "local_currency": "NOK",
+      "status": "available",
+      "web_billing_currency": "NOK",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Oman",
+      "iso2": "OM",
+      "local_currency": "OMR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": ""
+    },
+    {
+      "country_name": "Pakistan",
+      "iso2": "PK",
+      "local_currency": "PKR",
+      "status": "available",
+      "web_billing_currency": "PKR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Palau",
+      "iso2": "PW",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "Compact of Free Association state using USD; billed in USD."
+    },
+    {
+      "country_name": "Panama",
+      "iso2": "PA",
+      "local_currency": "PAB",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "USD is official circulating currency alongside PAB (pegged 1:1); billed in USD."
+    },
+    {
+      "country_name": "Papua New Guinea",
+      "iso2": "PG",
+      "local_currency": "PGK",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Paraguay",
+      "iso2": "PY",
+      "local_currency": "PYG",
+      "status": "available",
+      "web_billing_currency": "PYG",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Peru",
+      "iso2": "PE",
+      "local_currency": "PEN",
+      "status": "available",
+      "web_billing_currency": "PEN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Philippines",
+      "iso2": "PH",
+      "local_currency": "PHP",
+      "status": "available",
+      "web_billing_currency": "PHP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Poland",
+      "iso2": "PL",
+      "local_currency": "PLN",
+      "status": "available",
+      "web_billing_currency": "PLN",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Portugal",
+      "iso2": "PT",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Puerto Rico",
+      "iso2": "PR",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "US territory; billed via US Google Play / Payments storefront in USD."
+    },
+    {
+      "country_name": "Qatar",
+      "iso2": "QA",
+      "local_currency": "QAR",
+      "status": "available",
+      "web_billing_currency": "QAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Romania",
+      "iso2": "RO",
+      "local_currency": "RON",
+      "status": "available",
+      "web_billing_currency": "RON",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Rwanda",
+      "iso2": "RW",
+      "local_currency": "RWF",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Réunion",
+      "iso2": "RE",
+      "local_currency": "EUR",
+      "status": "partial_tiers",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Partial tier support (Plus, Pro supported; Ultra not listed). French overseas department/region; uses France's EUR Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Saint Barthélemy",
+      "iso2": "BL",
+      "local_currency": "EUR",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; uses EUR and France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Saint Martin (French part)",
+      "iso2": "MF",
+      "local_currency": "EUR",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; uses EUR and France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Saint Pierre and Miquelon",
+      "iso2": "PM",
+      "local_currency": "EUR",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; uses EUR and France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "San Marino",
+      "iso2": "SM",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Saudi Arabia",
+      "iso2": "SA",
+      "local_currency": "SAR",
+      "status": "available",
+      "web_billing_currency": "SAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Senegal",
+      "iso2": "SN",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "XOF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Serbia",
+      "iso2": "RS",
+      "local_currency": "RSD",
+      "status": "available",
+      "web_billing_currency": "RSD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Seychelles",
+      "iso2": "SC",
+      "local_currency": "SCR",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Sierra Leone",
+      "iso2": "SL",
+      "local_currency": "SLE",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Singapore",
+      "iso2": "SG",
+      "local_currency": "SGD",
+      "status": "available",
+      "web_billing_currency": "SGD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovakia",
+      "iso2": "SK",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Slovenia",
+      "iso2": "SI",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "South Africa",
+      "iso2": "ZA",
+      "local_currency": "ZAR",
+      "status": "available",
+      "web_billing_currency": "ZAR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "South Korea",
+      "iso2": "KR",
+      "local_currency": "KRW",
+      "status": "available",
+      "web_billing_currency": "KRW",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Spain",
+      "iso2": "ES",
+      "local_currency": "EUR",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Sri Lanka",
+      "iso2": "LK",
+      "local_currency": "LKR",
+      "status": "available",
+      "web_billing_currency": "LKR",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Svalbard and Jan Mayen",
+      "iso2": "SJ",
+      "local_currency": "NOK",
+      "status": "entry_only",
+      "web_billing_currency": "NOK",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. Norwegian archipelago; uses NOK and Norway's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Sweden",
+      "iso2": "SE",
+      "local_currency": "SEK",
+      "status": "available",
+      "web_billing_currency": "SEK",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Switzerland",
+      "iso2": "CH",
+      "local_currency": "CHF",
+      "status": "available",
+      "web_billing_currency": "CHF",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Taiwan",
+      "iso2": "TW",
+      "local_currency": "TWD",
+      "status": "available",
+      "web_billing_currency": "TWD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Tajikistan",
+      "iso2": "TJ",
+      "local_currency": "TJS",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Tanzania",
+      "iso2": "TZ",
+      "local_currency": "TZS",
+      "status": "available",
+      "web_billing_currency": "TZS",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Thailand",
+      "iso2": "TH",
+      "local_currency": "THB",
+      "status": "available",
+      "web_billing_currency": "THB",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Togo",
+      "iso2": "TG",
+      "local_currency": "XOF",
+      "status": "available",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (EUR). Local currency is XOF, but Google Play / Web bills in EUR (USD/EUR display)."
+    },
+    {
+      "country_name": "Tonga",
+      "iso2": "TO",
+      "local_currency": "TOP",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Trinidad and Tobago",
+      "iso2": "TT",
+      "local_currency": "TTD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Tunisia",
+      "iso2": "TN",
+      "local_currency": "TND",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Turkmenistan",
+      "iso2": "TM",
+      "local_currency": "TMT",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Türkiye",
+      "iso2": "TR",
+      "local_currency": "TRY",
+      "status": "available",
+      "web_billing_currency": "TRY",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "US Virgin Islands",
+      "iso2": "VI",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": "US territory; billed via US Google Play / Payments storefront in USD."
+    },
+    {
+      "country_name": "Uganda",
+      "iso2": "UG",
+      "local_currency": "UGX",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Ukraine",
+      "iso2": "UA",
+      "local_currency": "UAH",
+      "status": "available",
+      "web_billing_currency": "UAH",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "United Arab Emirates",
+      "iso2": "AE",
+      "local_currency": "AED",
+      "status": "available",
+      "web_billing_currency": "AED",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "United Kingdom",
+      "iso2": "GB",
+      "local_currency": "GBP",
+      "status": "available",
+      "web_billing_currency": "GBP",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "United States",
+      "iso2": "US",
+      "local_currency": "USD",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Uruguay",
+      "iso2": "UY",
+      "local_currency": "UYU",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Uzbekistan",
+      "iso2": "UZ",
+      "local_currency": "UZS",
+      "status": "available",
+      "web_billing_currency": "UZS",
+      "has_localized_pricing": true,
+      "notes": "Transitioned to local currency (UZS) for new Google One subscribers starting 2026-09-29; existing renewals remain USD until plan change."
+    },
+    {
+      "country_name": "Venezuela",
+      "iso2": "VE",
+      "local_currency": "VES",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Vietnam",
+      "iso2": "VN",
+      "local_currency": "VND",
+      "status": "available",
+      "web_billing_currency": "VND",
+      "has_localized_pricing": true,
+      "notes": ""
+    },
+    {
+      "country_name": "Wallis and Futuna",
+      "iso2": "WF",
+      "local_currency": "XPF",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": false,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. French overseas collectivity; local currency is XPF (pegged to EUR), billed in EUR via France's Google Play / Google One storefront."
+    },
+    {
+      "country_name": "Yemen",
+      "iso2": "YE",
+      "local_currency": "YER",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Zambia",
+      "iso2": "ZM",
+      "local_currency": "ZMW",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Zimbabwe",
+      "iso2": "ZW",
+      "local_currency": "ZWG",
+      "status": "available",
+      "web_billing_currency": "USD",
+      "has_localized_pricing": false,
+      "notes": "Google Play / Web uses USD/EUR display (USD)."
+    },
+    {
+      "country_name": "Åland Islands",
+      "iso2": "AX",
+      "local_currency": "EUR",
+      "status": "entry_only",
+      "web_billing_currency": "EUR",
+      "has_localized_pricing": true,
+      "notes": "Entry tier only: Google AI Plus is supported; Google AI Pro and Google AI Ultra are not listed. Autonomous region of Finland; uses EUR and Finland's Google Play / Google One storefront."
+    }
+  ]
+}
