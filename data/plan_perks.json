@@ -1,7 +1,7 @@
 {
   "metadata": {
     "retrieved_date": "2026-12-11",
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "key_format": "{company}|{tier_group}",
     "tier_count": 10,
     "synergy_tag_vocab": [
@@ -10,14 +10,164 @@
       "api_credits",
       "yt_bundle",
       "coding_agent",
+      "proactive_agent",
       "family_share",
       "deep_research",
       "ultrafast",
       "workspace_ai",
       "desktop_cowork"
     ],
-    "notes": "Verified 2026 consumer AI subscription perks catalog aligned with global_ai_pricing.json (company, tier_group) keys. API credits are denominated in USD per provider Console/Cloud billing; UI layers convert to EUR using DATA.meta.eur_per_usd."
+    "notes": "Verified late-2026 consumer AI subscription perks catalog aligned with global_ai_pricing.json (company, tier_group) keys. Google Cloud / Developer Program credits are stored in numeric `gcp_credits_usd` (with `api_credits_usd: 0` to prevent double-counting), while OpenAI/Anthropic Console API credits are stored in numeric `api_credits_usd` (with `gcp_credits_usd: 0`); UI layers sum both and convert USD to EUR via DATA.meta.eur_per_usd. Includes `standing_baseline` (non-removable Poland YouTube Premium Family) and `glossary`."
   },
+  "standing_baseline": {
+    "service": "YouTube Premium Family (Poland)",
+    "country": "Poland",
+    "iso2": "PL",
+    "local_currency": "PLN",
+    "local_price": 59.99,
+    "fx_pln_per_usd": 4.088068,
+    "fx_eur_per_usd": 0.919055,
+    "eur_equivalent": 13.49,
+    "family_slots": 6,
+    "removable": false,
+    "reason": "Shared with family in Poland; Google One's YouTube Premium Lite Individual is redundant ('already receiving full benefits from another YouTube membership') and separate-country Google accounts cannot replace a Poland family group."
+  },
+  "glossary": [
+    {
+      "term": "Claude Duet",
+      "provider": "Anthropic",
+      "category": "Proactive Agent",
+      "tiers": [
+        "Claude Pro",
+        "Claude Max",
+        "Claude Ultra"
+      ],
+      "summary": "Anthropic's proactive autonomous AI agent workspace (powered by Claude Opus 5.5 by default) that runs in its own cloud VM and browser, checks email/calendar/team tools for morning briefings, drafts deliverables in the background while you are offline, and pauses for human-in-the-loop approval before sensitive external actions.",
+      "practical_note": "Included at no extra fee inside Pro, Max, Ultra, and Team usage pools across 150+ countries (Web, macOS, iOS, Android); temporarily excluded from the EEA, UK, and Switzerland at December 2026 GA launch."
+    },
+    {
+      "term": "ChatGPT Dots",
+      "provider": "OpenAI",
+      "category": "Proactive Agent",
+      "tiers": [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      "summary": "OpenAI's persistent, always-on background AI agents ('dots') running on dedicated cloud computers with isolated memory, avatars, and app/calendar/email/Slack/API connections to monitor prices, bills, research, or workflows asynchronously with an Activity Dashboard and approval gates.",
+      "practical_note": "Direct chatting with a dot does not consume plan quotas, while heavy delegated tool/Work/Codex tasks draw from your Plus or Pro usage pool; Pro tiers provide larger background execution allowances."
+    },
+    {
+      "term": "Claude Code",
+      "provider": "Anthropic",
+      "category": "Coding Agent",
+      "tiers": [
+        "Claude Pro",
+        "Claude Max",
+        "Claude Ultra"
+      ],
+      "summary": "Anthropic's agentic terminal CLI and IDE coding assistant capable of multi-file repo editing, shell test execution, git workflows, and autonomous refactoring using Opus/Sonnet 5.5 and Fable 5.x (on Max/Ultra).",
+      "practical_note": "Shares your 5-hour rolling and weekly Claude consumer quota across Web, Desktop, and Cowork; Ultra removes the 5-hour cap for verified accounts, while bundled Console API credits cannot pay for interactive Claude Code overages."
+    },
+    {
+      "term": "Codex / Codex CLI",
+      "provider": "OpenAI",
+      "category": "Coding Agent",
+      "tiers": [
+        "ChatGPT Plus",
+        "ChatGPT Pro 100",
+        "ChatGPT Pro 200",
+        "ChatGPT Pro 500"
+      ],
+      "summary": "OpenAI's software engineering agent available across Web, Desktop, IDE extension, open-source terminal CLI, and sandboxed Codex Cloud tasks powered by GPT-6 / GPT-6.2 Sol reasoning models.",
+      "practical_note": "Plus enforces 5-hour rolling caps; Pro 100 lifts 5-hr caps; Pro 200 unlocks GPT-6.2 Sol Ultrafast mode in Codex; Pro 500 maximizes Codex allowances with full Ultrafast access. Phone SMS verification is required."
+    },
+    {
+      "term": "Antigravity IDE",
+      "provider": "Google",
+      "category": "Coding Agent",
+      "tiers": [
+        "Google AI Pro",
+        "Google AI Ultra (5x)",
+        "Google AI Ultra (20x)"
+      ],
+      "summary": "Google's agentic AI-native IDE powered by Gemini 4 Neon/Carbon with multi-file planning, terminal tool execution, and browser verification.",
+      "practical_note": "Unlike individual Colab CCUs or Cloud credits, Antigravity IDE usage quotas are pooled across the entire Google Family Group (up to 6 members) rather than duplicated per member."
+    },
+    {
+      "term": "Gemini CLI",
+      "provider": "Google",
+      "category": "Coding Agent",
+      "tiers": [
+        "Google AI Pro",
+        "Google AI Ultra (5x)",
+        "Google AI Ultra (20x)"
+      ],
+      "summary": "Google's open-source terminal coding agent connecting local repositories and shell commands directly to Gemini 4 reasoning models.",
+      "practical_note": "Included in Google AI Pro (4x Free limits) and expanded on Ultra 5x/20x; pairs with Google AI Studio API keys funded by monthly Google Developer Program Cloud credits."
+    },
+    {
+      "term": "Google Cloud / Developer Program Credits",
+      "provider": "Google",
+      "category": "Cloud & API Credits",
+      "tiers": [
+        "Google AI Pro ($10/mo)",
+        "Google AI Ultra (5x) ($40/mo)",
+        "Google AI Ultra (20x) ($100/mo)"
+      ],
+      "summary": "Monthly promotional Google Cloud and GenAI API credits bundled via Google Developer Program Premium ($10/mo on Pro, $40/mo on Ultra 5x, $100/mo on Ultra 20x), auto-claimable in Google AI Studio for Gemini API keys, Playground, and GCP workloads.",
+      "practical_note": "Each monthly grant carries a 12-month rolling validity and is restricted strictly to the Family Manager (not shared with family members); new Cloud billing accounts require a ~$5 prepay deposit to activate."
+    },
+    {
+      "term": "Google Flow / Veo Credits",
+      "provider": "Google",
+      "category": "Video & Creative",
+      "tiers": [
+        "Google AI Pro (1,000/mo)",
+        "Google AI Ultra (5x) (10,000/mo)",
+        "Google AI Ultra (20x) (25,000/mo + 0-credit Veo 3.1 Lite)"
+      ],
+      "summary": "Monthly creative credits for Google Flow AI filmmaking/story studio (Veo 3.1 video generation and Imagen/Nano Banana frames), paired with separate Flow Music credits (10k–30k/mo).",
+      "practical_note": "Shared across the Google Family Group pool; Ultra 20x adds unlimited 0-credit Veo 3.1 Lite lower-priority video generation. Apple iOS App Store subscribers cannot buy top-up packs."
+    },
+    {
+      "term": "Google Colab CCUs",
+      "provider": "Google",
+      "category": "Compute",
+      "tiers": [
+        "Google AI Pro (200 CCUs)",
+        "Google AI Ultra (5x) (1,000 CCUs)",
+        "Google AI Ultra (20x) (2,000 CCUs)"
+      ],
+      "summary": "Google Colab Compute Units (CCUs) for cloud GPU/TPU notebook execution (200/mo on AI Pro, 1,000/mo on Ultra 5x, 2,000/mo on Ultra 20x).",
+      "practical_note": "Strictly assigned to the plan manager only (cannot be shared with Google Family Group members) and distinct from Google Cloud Developer Program credits."
+    },
+    {
+      "term": "OpenAI API Credit Offset",
+      "provider": "OpenAI",
+      "category": "Cloud & API Credits",
+      "tiers": [
+        "ChatGPT Pro 100 ($100/mo)",
+        "ChatGPT Pro 200 ($200/mo)",
+        "ChatGPT Pro 500 ($500/mo)"
+      ],
+      "summary": "Matching monthly developer API credit grant ($100, $200, or $500 USD/mo) on platform.openai.com for an API organization owned by the exact same email address as the ChatGPT Pro subscription.",
+      "practical_note": "Eligible after 7 consecutive active days (upgrades reset the 7-day wait); expires every billing cycle with zero rollover. Available on Web, iOS, and Play (mobile receipt sync may delay claim prompt)."
+    },
+    {
+      "term": "YouTube Premium Lite vs. Family",
+      "provider": "Google",
+      "category": "Media Bundle",
+      "tiers": [
+        "Google AI Pro (YT Lite 1p)",
+        "Google AI Ultra 5x/20x (YT Family 6p)",
+        "Standing PL Family (PLN 59.99/mo)"
+      ],
+      "summary": "Google AI Pro bundles YouTube Premium Lite Individual (ad-free most videos, 1 manager only, no YT Music/downloads/background play), whereas Google AI Ultra (5x & 20x) bundles full YouTube Premium Family for up to 6 same-household users.",
+      "practical_note": "When you already maintain a standing Poland YouTube Premium Family plan (PLN 59.99/mo = €13.49/mo) for family in Poland, AI Pro's YT Lite is redundant (€0 incremental savings) and a foreign-country Google account cannot replace a Poland family group."
+    }
+  ],
   "plans": {
     "Google|Pro": {
       "company": "Google",
@@ -27,8 +177,10 @@
       "family_slots": 6,
       "family_sharing_notes": "Google Family Group (up to 6 users in same country): shares 5 TB storage, Flow/Antigravity quotas, Workspace AI, & Health Premium; YouTube Premium Lite, $10/mo Cloud credits, & 200 Colab CCUs are plan-manager only.",
       "storage_tb": 5,
-      "api_credits_usd": 10,
-      "api_credits_notes": "$10/mo Google Cloud & GenAI API credits via Google Developer Program Premium (12-mo validity; manager-only; new Cloud accounts require $5 prepay deposit).",
+      "gcp_credits_usd": 10,
+      "gcp_credits_notes": "$10/mo Google Cloud & GenAI API credits via Google Developer Program Premium (12-mo rolling validity; manager-only; claimable in Google AI Studio; new Cloud accounts require $5 prepay deposit).",
+      "api_credits_usd": 0,
+      "api_credits_notes": "Bundled GenAI/Gemini API & Cloud credits are tracked under gcp_credits_usd ($10/mo via Google Developer Program) so Cloud + API sums do not double-count.",
       "flow_credits_monthly": 1000,
       "youtube_benefit": "yt_premium_lite_1p",
       "youtube_benefit_label": "YouTube Premium Lite (1 user, manager-only)",
@@ -41,8 +193,16 @@
       "coding_tools": [
         "Antigravity IDE",
         "Gemini CLI",
-        "Jules",
         "Google Colab (200 CCUs)"
+      ],
+      "product_features": [
+        "Gemini Deep Research",
+        "NotebookLM Plus",
+        "Google Flow (1,000 credits/mo)",
+        "Google Flow Music Plus (10,000 credits/mo)",
+        "Google Workspace AI (Gmail/Docs/Sheets/Drive)",
+        "Google Home Premium Standard",
+        "YouTube Premium Lite (1p, manager-only)"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Gemini 4 Neon)",
@@ -52,7 +212,7 @@
       "key_perks": [
         "5 TB Google One cloud storage (up to 10 TB in select configs) shared across up to 6 family members",
         "Gemini 4 Neon (1M context) + Gemini in Gmail, Docs, Sheets, Drive, Slides & Vids",
-        "Expanded Antigravity IDE, Gemini CLI & Jules in Pro coding limits + 200 Google Colab CCUs",
+        "Expanded Antigravity IDE & Gemini CLI in Pro coding limits + 200 Google Colab CCUs",
         "1,000 Flow video/creative credits/mo + Google Flow Music Plus (10,000 credits/mo)",
         "$10/mo Google Cloud/GenAI credits + YouTube Premium Lite (manager-only) & Google Home Premium Standard"
       ],
@@ -83,8 +243,10 @@
       "family_slots": 6,
       "family_sharing_notes": "Google Family Group (up to 6 users): shares 20 TB storage, Flow/Antigravity quotas, Workspace AI, & YouTube Premium Family (same household Wi-Fi); $40/mo Cloud credits, 1,000 Colab CCUs, Home Advanced & 3P coding agents pilot are manager-only.",
       "storage_tb": 20,
-      "api_credits_usd": 40,
-      "api_credits_notes": "$40/mo Google Cloud & GenAI API credits via Google Developer Program (manager-only).",
+      "gcp_credits_usd": 40,
+      "gcp_credits_notes": "$40/mo Google Cloud & GenAI API credits via Google Developer Program (12-mo rolling validity; manager-only; claimable in AI Studio & GCP).",
+      "api_credits_usd": 0,
+      "api_credits_notes": "Bundled GenAI/Gemini API & Cloud credits are tracked under gcp_credits_usd ($40/mo via Google Developer Program) so Cloud + API sums do not double-count.",
       "flow_credits_monthly": 10000,
       "youtube_benefit": "yt_premium_family_6p",
       "youtube_benefit_label": "YouTube Premium Family (up to 6 household users)",
@@ -97,9 +259,18 @@
       "coding_tools": [
         "Antigravity IDE (5x limits)",
         "Gemini CLI",
-        "Jules",
         "Google Colab (1,000 CCUs)",
         "3P Coding Agents Pilot"
+      ],
+      "product_features": [
+        "Gemini Deep Research (High Capacity)",
+        "NotebookLM Plus",
+        "Google Flow (10,000 credits/mo)",
+        "Google Flow Music Member (30,000 credits/mo)",
+        "Project Genie Early Access",
+        "Google Workspace AI",
+        "Google Home Premium Advanced",
+        "YouTube Premium Family (6p)"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Gemini 4 Carbon & Neon)",
@@ -140,8 +311,10 @@
       "family_slots": 6,
       "family_sharing_notes": "Google Family Group (up to 6 users): shares 30 TB storage, Flow/Antigravity quotas, Workspace AI, & YouTube Premium Family (same household Wi-Fi); $100/mo Cloud credits, 2,000 Colab CCUs, Home Advanced & 3P coding agents pilot are manager-only.",
       "storage_tb": 30,
-      "api_credits_usd": 100,
-      "api_credits_notes": "$100/mo Google Cloud & GenAI API credits via Google Developer Program (manager-only).",
+      "gcp_credits_usd": 100,
+      "gcp_credits_notes": "$100/mo Google Cloud & GenAI API credits via Google Developer Program (12-mo rolling validity; manager-only; claimable in AI Studio & GCP).",
+      "api_credits_usd": 0,
+      "api_credits_notes": "Bundled GenAI/Gemini API & Cloud credits are tracked under gcp_credits_usd ($100/mo via Google Developer Program) so Cloud + API sums do not double-count.",
       "flow_credits_monthly": 25000,
       "youtube_benefit": "yt_premium_family_6p",
       "youtube_benefit_label": "YouTube Premium Family (up to 6 household users)",
@@ -154,9 +327,19 @@
       "coding_tools": [
         "Antigravity IDE (20x limits)",
         "Gemini CLI",
-        "Jules",
         "Google Colab (2,000 CCUs)",
         "3P Coding Agents Pilot"
+      ],
+      "product_features": [
+        "Gemini Deep Research (Maximum)",
+        "NotebookLM Plus",
+        "Google Flow (25,000 credits/mo + 0-credit Veo 3.1 Lite)",
+        "Google Flow Music Member (30,000 credits/mo)",
+        "Project Genie",
+        "30 Firebase Studio Workspaces",
+        "Google Workspace AI",
+        "Google Home Premium Advanced",
+        "YouTube Premium Family (6p)"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Gemini 4 Carbon & Neon)",
@@ -197,7 +380,8 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; no native family sharing and Apple/Google Family Sharing disabled.",
       "storage_tb": 0,
-      "api_credits_usd": null,
+      "gcp_credits_usd": 0,
+      "api_credits_usd": 0,
       "api_credits_notes": "No monthly OpenAI API credits included (API credits require separate pay-as-you-go billing on platform.openai.com).",
       "flow_credits_monthly": 0,
       "youtube_benefit": "none",
@@ -210,22 +394,33 @@
       "coding_tools": [
         "Codex (Web & Desktop)",
         "Codex CLI",
-        "Codex IDE Extension"
+        "Codex IDE Extension",
+        "ChatGPT Dots"
+      ],
+      "product_features": [
+        "ChatGPT Dots (Always-On Cloud Agent)",
+        "Deep Research",
+        "ChatGPT Work (Standard)",
+        "Projects & Memory",
+        "Canvas",
+        "Native Image Creation",
+        "Advanced Voice"
       ],
       "context_window_tokens": 256000,
       "context_window_label": "256K reasoning / 54K instant",
       "usage_multiplier_label": "1x Paid baseline (5-hr rolling cap)",
       "speed_tier": "Standard",
-      "deep_research_and_media": "Expanded ChatGPT Deep Research agent, native ChatGPT image generation (standalone Sora discontinued Apr 2026), Projects, Memory, and Voice.",
+      "deep_research_and_media": "Expanded ChatGPT Deep Research agent, ChatGPT Dots persistent background agents, native ChatGPT image generation (standalone Sora discontinued Apr 2026), Projects, Memory, and Voice.",
       "key_perks": [
         "Access to GPT-6 reasoning models (256K reasoning context / 54K instant context)",
         "Includes Codex (Web, Desktop, CLI, IDE) under standard 5-hour rolling limits",
-        "Expanded Deep Research autonomous web/file synthesis reports",
-        "Native ChatGPT image creation, Advanced Voice, Canvas, Projects & Custom GPTs",
+        "Includes ChatGPT Dots always-on background cloud agents (delegated tasks draw from Plus pool)",
+        "Expanded Deep Research autonomous web/file synthesis reports & native image creation",
         "Single-user license (no API credit bundle)"
       ],
       "synergy_tags": [
         "coding_agent",
+        "proactive_agent",
         "deep_research"
       ],
       "source_urls": [
@@ -243,6 +438,7 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; API credits must link to an API org owned by the same email.",
       "storage_tb": 0,
+      "gcp_credits_usd": 0,
       "api_credits_usd": 100,
       "api_credits_notes": "$100/mo OpenAI API credits for same-email API org after 7 consecutive active days; expires monthly with zero rollover (upgrades reset 7-day wait).",
       "flow_credits_monthly": 0,
@@ -257,23 +453,33 @@
       "coding_tools": [
         "Codex (Web & Desktop)",
         "Codex CLI",
-        "Codex Cloud"
+        "Codex Cloud",
+        "ChatGPT Dots"
+      ],
+      "product_features": [
+        "ChatGPT Dots (Pro Cloud Agents)",
+        "Deep Research (High-Depth)",
+        "ChatGPT Work (No 5-hr Cap)",
+        "Projects & Memory",
+        "Canvas",
+        "Native Image Creation"
       ],
       "context_window_tokens": 400000,
       "context_window_label": "400K reasoning / 128K instant",
       "usage_multiplier_label": "High Pro limits (5-hr limits lifted)",
       "speed_tier": "Priority (no Ultrafast)",
-      "deep_research_and_media": "High-depth Deep Research quotas, expanded native image generation, and ChatGPT Work shared allowance without 5-hour bottlenecks.",
+      "deep_research_and_media": "High-depth Deep Research quotas, expanded native image generation, ChatGPT Dots background cloud agents, and ChatGPT Work shared allowance without 5-hour bottlenecks.",
       "key_perks": [
         "$100/mo in matching OpenAI API credits (eligible after 7 active days; no rollover)",
         "400K-token reasoning context window (128K instant) across GPT-6 series models",
-        "Lifts 5-hour rolling caps for sustained ChatGPT Work & Codex sessions",
+        "Lifts 5-hour rolling caps for sustained ChatGPT Work, Codex & ChatGPT Dots sessions",
         "High-allowance Deep Research, file uploads & native image generation",
         "Standard priority speed (Ultrafast mode excluded on Pro 100)"
       ],
       "synergy_tags": [
         "api_credits",
         "coding_agent",
+        "proactive_agent",
         "deep_research"
       ],
       "source_urls": [
@@ -291,6 +497,7 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; API credits must link to an API org owned by the same email.",
       "storage_tb": 0,
+      "gcp_credits_usd": 0,
       "api_credits_usd": 200,
       "api_credits_notes": "$200/mo OpenAI API credits for same-email API org after 7 consecutive active days; expires monthly with zero rollover.",
       "flow_credits_monthly": 0,
@@ -305,23 +512,34 @@
       "coding_tools": [
         "Codex (Web, Desktop & Cloud)",
         "Codex CLI",
-        "GPT-6.2 Sol Ultrafast (Codex)"
+        "GPT-6.2 Sol Ultrafast (Codex)",
+        "ChatGPT Dots"
+      ],
+      "product_features": [
+        "ChatGPT Dots (Expanded Pro Agents)",
+        "Deep Research (Near-Unlimited)",
+        "ChatGPT Work (Expanded)",
+        "Projects & Memory",
+        "Canvas",
+        "Native Image Creation",
+        "Ultrafast Codex (GPT-6.2 Sol)"
       ],
       "context_window_tokens": 400000,
       "context_window_label": "400K reasoning / 128K instant",
       "usage_multiplier_label": "Expanded Pro Work & Codex allowances",
       "speed_tier": "Ultrafast (Codex GPT-6.2 Sol)",
-      "deep_research_and_media": "Near-unlimited Deep Research & native image generation, plus extended autonomous ChatGPT Work and Codex Cloud execution.",
+      "deep_research_and_media": "Near-unlimited Deep Research & native image generation, plus extended autonomous ChatGPT Dots, ChatGPT Work, and Codex Cloud execution.",
       "key_perks": [
         "$200/mo in matching OpenAI API credits (eligible after 7 active days; no rollover)",
         "Includes Ultrafast inference mode for GPT-6.2 Sol inside Codex",
-        "Increased Work and Codex allowances vs. Pro 100 with 400K reasoning context",
+        "Expanded Work, Codex & ChatGPT Dots cloud agent allowances vs. Pro 100 (400K context)",
         "High-volume Deep Research & Extra-High reasoning effort modes",
         "Available across Web, iOS App Store, and Google Play (phone SMS required for Codex/API)"
       ],
       "synergy_tags": [
         "api_credits",
         "coding_agent",
+        "proactive_agent",
         "deep_research",
         "ultrafast"
       ],
@@ -340,6 +558,7 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; API credits must link to an API org owned by the same email.",
       "storage_tb": 0,
+      "gcp_credits_usd": 0,
       "api_credits_usd": 500,
       "api_credits_notes": "$500/mo OpenAI API credits for same-email API org after 7 consecutive active days; expires monthly with zero rollover.",
       "flow_credits_monthly": 0,
@@ -354,23 +573,34 @@
       "coding_tools": [
         "Codex (Max Allowance)",
         "Codex CLI",
-        "Codex Cloud"
+        "Codex Cloud",
+        "ChatGPT Dots"
+      ],
+      "product_features": [
+        "ChatGPT Dots (Max Cloud Agent Quota)",
+        "Deep Research (Max Priority)",
+        "ChatGPT Work (Max Allowance)",
+        "Projects & Memory",
+        "Canvas",
+        "Native Image Creation",
+        "Full Ultrafast (GPT-6 Astra & 6.1/6.2 Sol)"
       ],
       "context_window_tokens": 400000,
       "context_window_label": "400K reasoning / 128K instant (1.05M API)",
       "usage_multiplier_label": "Maximum consumer Work & Codex caps",
       "speed_tier": "Full Ultrafast (GPT-6 Astra & 6.1 Sol)",
-      "deep_research_and_media": "Maximum Deep Research priority & depth, peak native image generation throughput, and round-the-clock autonomous agent pipelines.",
+      "deep_research_and_media": "Maximum Deep Research priority & depth, peak native image generation throughput, and round-the-clock autonomous ChatGPT Dots & Work pipelines.",
       "key_perks": [
         "$500/mo in matching OpenAI API credits (largest consumer API bundle; no rollover)",
         "Full Ultrafast mode across frontier models including GPT-6 Astra & GPT-6.1 Sol",
-        "Maximum included Work & Codex allowances for continuous multi-agent coding",
+        "Maximum included Work, Codex & ChatGPT Dots allowances for continuous multi-agent workflows",
         "400K reasoning context window (128K instant) + top-tier Deep Research priority",
         "Single-user appendix tier (Web, iOS & Android IAP)"
       ],
       "synergy_tags": [
         "api_credits",
         "coding_agent",
+        "proactive_agent",
         "deep_research",
         "ultrafast"
       ],
@@ -389,7 +619,8 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; no family sharing and Apple/Google Family Sharing disabled.",
       "storage_tb": 0,
-      "api_credits_usd": null,
+      "gcp_credits_usd": 0,
+      "api_credits_usd": 0,
       "api_credits_notes": "No monthly Claude Console API credits included (overage Usage Credits are pay-as-you-go).",
       "flow_credits_monthly": 0,
       "youtube_benefit": "none",
@@ -402,22 +633,31 @@
       ],
       "coding_tools": [
         "Claude Code (CLI & IDE)",
-        "Claude Cowork (Desktop)"
+        "Claude Cowork (Desktop)",
+        "Claude Duet"
+      ],
+      "product_features": [
+        "Claude Duet (Proactive Cloud Agent)",
+        "Claude Cowork (Desktop)",
+        "Claude Research",
+        "Projects & Interactive Artifacts",
+        "Third-Party Connectors"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Opus/Sonnet 5.5)",
       "usage_multiplier_label": "5x Free tier (5-hr & weekly caps)",
       "speed_tier": "Standard",
-      "deep_research_and_media": "Claude Research multi-step synthesis, Interactive Artifacts, Projects, and workplace Connectors (Google Drive, GitHub, etc.); no native video generation.",
+      "deep_research_and_media": "Claude Duet proactive background cloud agent (Opus 5.5 default; excluded in EEA/UK/CH at Dec 2026 launch), Claude Research multi-step synthesis, Interactive Artifacts, Projects, and workplace Connectors; no native video generation.",
       "key_perks": [
         "1M-token context window on Claude Opus 5.5, Sonnet 5.5 & Haiku 5.5",
-        "Includes Claude Code terminal/IDE agent & Claude Cowork desktop workspace",
-        "Shared 5-hour rolling session and weekly pool across Web, Desktop & Claude Code",
+        "Includes Claude Duet proactive cloud VM agent (outside EEA/UK/CH), Claude Code & Cowork desktop",
+        "Shared 5-hour rolling session and weekly pool across Web, Desktop, Claude Code & Duet",
         "Projects, Artifacts, Research mode & third-party Connectors",
         "Available with annual billing (~16.7% savings on Web); no API credit bundle"
       ],
       "synergy_tags": [
         "coding_agent",
+        "proactive_agent",
         "deep_research",
         "desktop_cowork"
       ],
@@ -435,6 +675,7 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; Console API org must be linked in claude.ai web Settings > Billing.",
       "storage_tb": 0,
+      "gcp_credits_usd": 0,
       "api_credits_usd": 100,
       "api_credits_notes": "$100/mo Claude Console API credits (API, Playground, Managed Agents, Agent SDK) after 7+ active days; no rollover; cannot cover interactive Claude Code/chat overages.",
       "flow_credits_monthly": 0,
@@ -448,23 +689,32 @@
       ],
       "coding_tools": [
         "Claude Code (CLI & IDE)",
-        "Claude Cowork (Desktop)"
+        "Claude Cowork (Desktop)",
+        "Claude Duet"
+      ],
+      "product_features": [
+        "Claude Duet (Proactive Cloud Agent, 5x Pool)",
+        "Claude Cowork (Scheduled Desktop Tasks)",
+        "Claude Research (Extended)",
+        "Projects & Interactive Artifacts",
+        "Third-Party Connectors"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Opus/Sonnet/Fable 5.x)",
       "usage_multiplier_label": "5x Pro usage (5-hr & weekly)",
       "speed_tier": "Priority",
-      "deep_research_and_media": "Extended Claude Research, Artifacts, Projects & scheduled Cowork background tasks; no native video generation.",
+      "deep_research_and_media": "Claude Duet proactive background cloud agent (5x pool; excluded in EEA/UK/CH at Dec 2026 launch), extended Claude Research, Artifacts, Projects & scheduled Cowork background tasks; no native video generation.",
       "key_perks": [
-        "5x Claude Pro usage capacity every 5 hours and every week across all surfaces",
+        "5x Claude Pro usage capacity every 5 hours and every week across Chat, Claude Code, Cowork & Claude Duet",
         "$100/mo in Claude Console API credits (usable for API, Managed Agents & Agent SDK)",
-        "Dedicated Claude Fable 5.1 / 5.2 allowance inside Claude Code & chat",
+        "Dedicated Claude Fable 5.1 / 5.2 allowance inside Claude Code & chat + Claude Duet (outside EEA/UK/CH)",
         "1M-token context window + priority peak-traffic access",
         "Monthly-only billing; iOS/Android subscribers can link Console org via Web"
       ],
       "synergy_tags": [
         "api_credits",
         "coding_agent",
+        "proactive_agent",
         "deep_research",
         "desktop_cowork"
       ],
@@ -482,6 +732,7 @@
       "family_slots": 1,
       "family_sharing_notes": "Strictly single-user individual account; Console API org must be linked in claude.ai web Settings > Billing.",
       "storage_tb": 0,
+      "gcp_credits_usd": 0,
       "api_credits_usd": 200,
       "api_credits_notes": "$200/mo Claude Console API credits (API, Playground, Managed Agents, Agent SDK) after 7+ active days; no rollover; cannot cover interactive Claude Code/chat overages.",
       "flow_credits_monthly": 0,
@@ -495,23 +746,32 @@
       ],
       "coding_tools": [
         "Claude Code (Unthrottled 5-hr)",
-        "Claude Cowork (Desktop)"
+        "Claude Cowork (Desktop)",
+        "Claude Duet"
+      ],
+      "product_features": [
+        "Claude Duet (Proactive Cloud Agent, 10x Pool)",
+        "Claude Cowork (Continuous Automation)",
+        "Claude Research (Maximum)",
+        "Projects & Interactive Artifacts",
+        "Third-Party Connectors"
       ],
       "context_window_tokens": 1000000,
       "context_window_label": "1M tokens (Opus/Sonnet/Fable 5.x)",
       "usage_multiplier_label": "10x Pro weekly (no 5-hr cap if verified)",
       "speed_tier": "Top Priority",
-      "deep_research_and_media": "Maximum Claude Research, autonomous Cowork desktop/browser workflows, Projects & Artifacts; no native video generation.",
+      "deep_research_and_media": "Claude Duet proactive background cloud agent (10x pool; excluded in EEA/UK/CH at Dec 2026 launch), maximum Claude Research, autonomous Cowork desktop/browser workflows, Projects & Artifacts; no native video generation.",
       "key_perks": [
         "10x Claude Pro weekly capacity; rolling 5-hour session cap removed for verified accounts",
         "$200/mo in Claude Console API credits (renamed from Max 20x on Oct 30, 2026)",
-        "Expanded Claude Fable 5.1 / 5.2 tolerance for long-horizon Claude Code sessions",
+        "Expanded Claude Fable 5.1 / 5.2 tolerance + Claude Duet proactive cloud VM agent (outside EEA/UK/CH)",
         "1M-token context window + continuous Claude Cowork background automation",
         "Monthly-only billing (new/unverified accounts hold temp 5-hr cap until fraud check clears)"
       ],
       "synergy_tags": [
         "api_credits",
         "coding_agent",
+        "proactive_agent",
         "deep_research",
         "desktop_cowork"
       ],
