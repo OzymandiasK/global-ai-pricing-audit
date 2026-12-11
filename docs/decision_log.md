@@ -79,3 +79,17 @@ Consolidated `scope_google.json`, `scope_openai.json`, and `scope_anthropic.json
 - **Interactive Features & Perks Glossary:** Added an 11-entry `glossary` array in `data/plan_perks.json` and rendered a searchable, provider/category-filterable Glossary panel inside the Stack & Combo Lab tab covering Claude Duet, ChatGPT Dots, Claude Code, Codex/Codex CLI, Antigravity IDE, Gemini CLI, Google Cloud/Developer Program Credits, Flow/Veo Credits, Colab CCUs, OpenAI API Credit Offset, and YouTube Premium Lite vs. Family.
 - **Rebuild Verified:** Re-ran `scripts/build_dashboard.py` to rebuild identical `reports/dashboard.html` and `index.html` (`2,274,528` bytes, `node --check` exit `0`, zero `Jules` references).
 
+---
+
+## 2026-12-11 — Stack & Combo Lab v1.2 Updates (`Revolut Ultra ChatGPT Go` Fixed Perk)
+
+### Decision 12: Revolut Ultra ChatGPT Go Fixed Perk (€8.00/mo Value, €0 Incremental Cost) & Overlap Handling
+- **Catalog & Glossary (`data/plan_perks.json`):** Added `fixed_perks.revolut_chatgpt_go` (`eur_value: 8.0`, `incremental_cost_eur: 0.0`, `enabled_by_default: true`, `promo_duration_months: 12`, `guest_pass_months: 12`, `superseding_tiers: ["Pro", "Max_5x", "Ultra_20x", "Pro_500_Appendix"]`) documenting GPT-6 Instant everyday chat, capped light GPT-6 reasoning, 10x Free file uploads/data analysis (~4 GB), expanded image generation, Projects/Custom GPTs/Memory, and exclusion of ChatGPT Dots, full Codex CLI/Cloud, and high-depth Deep Research. Added a matching `"ChatGPT Go (Revolut Ultra Perk)"` entry to `glossary`.
+- **Overlap & Synergy Logic (`scripts/tab_stack_builder.py`):** Added `#stackRevolutGoToggle` (checked by default) and updated `#stackBaselineNote` alongside the standing Poland YouTube Premium Family baseline. In `computeStackMetrics(stack)`:
+  - **No paid OpenAI slot (`brandCounts.OpenAI === 0`):** Sets `revolutGoStatus = 'active_free'` (`revolutGoValueEur = 8.00`, `revolutGoOverlapEur = 0`), adds a green synergy alert noting €8.00/mo value at €0 extra cost, and surfaces ChatGPT Go's models/features tagged as `ChatGPT Go (Revolut)` without falsely attributing paid Dots/Codex.
+  - **Paid OpenAI slot included (`brandCounts.OpenAI > 0`):** Sets `revolutGoStatus = 'superseded'` (`revolutGoValueEur = 0`, `revolutGoOverlapEur = 8.00`) and emits an amber overlap warning explaining that OpenAI does not discount Plus/Pro by €8.00/mo at checkout.
+  - **Toggle OFF:** Sets `revolutGoStatus = 'excluded'` (`0` value, `0` overlap).
+- **UI & Curated Preset:** Surfaced Revolut ChatGPT Go status in each Stack Card's KPI strip and a dedicated `Revolut Ultra Perk (ChatGPT Go)` row in the Side-by-Side Comparison Matrix, plus added the `revolut_go_zero_openai` curated preset to compare zero-OpenAI-spend stacks against paid ChatGPT Plus/Pro stacks.
+- **Rebuild Verified:** Re-ran `scripts/build_dashboard.py` producing byte-identical `reports/dashboard.html` and `index.html` (`2,284,237` bytes, `diff -q` exit `0`, extracted JS `node --check` exit `0`).
+
+

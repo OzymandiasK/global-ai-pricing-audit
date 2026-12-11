@@ -120,6 +120,14 @@ TAB_STACK_CSS = r"""
     border: 1px solid var(--border);
     border-radius: 9px;
     padding: 8px 10px;
+    min-width: 0;
+  }
+  .stack-kpi-box .badge {
+    white-space: normal;
+    max-width: 100%;
+    line-height: 1.3;
+    text-align: left;
+    overflow-wrap: break-word;
   }
   .stack-kpi-label {
     font-size: 10.5px;
@@ -351,10 +359,9 @@ TAB_STACK_CSS = r"""
   }
   .stack-baseline-banner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-left: 3.5px solid var(--warn);
@@ -362,6 +369,25 @@ TAB_STACK_CSS = r"""
     padding: 8px 11px;
     font-size: 12px;
     color: var(--text-muted);
+  }
+  .stack-baseline-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stack-baseline-item + .stack-baseline-item {
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .stack-perk-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
   }
   .stack-baseline-banner strong { color: var(--text); }
   .stack-cost-breakdown {
@@ -472,6 +498,10 @@ TAB_STACK_HTML = r"""
             <input type="checkbox" id="stackStandingYtToggle" checked />
             Include Standing YT Family (PL · €13.49/mo)
           </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Automatically account for fixed Revolut Ultra ChatGPT Go perk (€8.00/mo value at €0 extra cost; superseded if stack includes a paid OpenAI plan)">
+            <input type="checkbox" id="stackRevolutGoToggle" checked />
+            Include Revolut Ultra ChatGPT Go (€8/mo perk)
+          </label>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
             <input type="checkbox" id="stackDeltaToggle" checked />
             Delta vs Stack A
@@ -560,6 +590,9 @@ TAB_STACK_JS = r"""
   const COUNTRIES = Array.from(countryMap.values()).sort((a, b) => a.c.localeCompare(b.c));
   const PERKS = (DATA.perks && DATA.perks.plans) ? DATA.perks.plans : {};
   const SB = (DATA.perks && DATA.perks.standing_baseline) ? DATA.perks.standing_baseline : {};
+  const RG = (DATA.perks && DATA.perks.fixed_perks && DATA.perks.fixed_perks.revolut_chatgpt_go)
+    ? DATA.perks.fixed_perks.revolut_chatgpt_go
+    : {};
   const GLOSSARY = (DATA.perks && Array.isArray(DATA.perks.glossary)) ? DATA.perks.glossary : [];
   const SYNERGY_VOCAB = (DATA.perks && DATA.perks.metadata && DATA.perks.metadata.synergy_tag_vocab) || [
     'storage', 'video_gen', 'api_credits', 'yt_bundle', 'coding_agent',
@@ -592,6 +625,30 @@ TAB_STACK_JS = r"""
     removable: Boolean(SB.removable ?? false),
     reason: SB.reason || "Shared with family in Poland; Google One's YouTube Premium Lite Individual is redundant and separate-country Google accounts cannot replace a Poland family group."
   };
+  const REVOLUT_GO = {
+    service: RG.service || 'ChatGPT Go (via Revolut Ultra)',
+    provider: RG.provider || 'OpenAI',
+    tierName: RG.tier_name || 'ChatGPT Go',
+    eurValue: Number(RG.eur_value ?? 8.0),
+    incrementalCostEur: Number(RG.incremental_cost_eur ?? 0.0),
+    enabledByDefault: Boolean(RG.enabled_by_default ?? true),
+    revolutPlan: RG.revolut_plan || 'Revolut Ultra',
+    promoDurationMonths: Number(RG.promo_duration_months ?? 12),
+    guestPassMonths: Number(RG.guest_pass_months ?? 12),
+    supersedingTiers: Array.isArray(RG.superseding_tiers) ? RG.superseding_tiers : ['Pro', 'Max_5x', 'Ultra_20x', 'Pro_500_Appendix'],
+    modelsAccess: Array.isArray(RG.models_access) ? RG.models_access : [
+      'GPT-6 Instant (unlimited everyday chat)',
+      'Light GPT-6 Reasoning (capped vs. Plus/Pro)'
+    ],
+    productFeatures: Array.isArray(RG.product_features) ? RG.product_features : [
+      '10x Free file uploads & Python data analysis (~4 GB library storage)',
+      'Expanded native image generation (10x Free limits)',
+      'Projects, Custom GPTs & extended persistent Memory',
+      'Excludes ChatGPT Dots, full Codex CLI/Cloud & high-depth Deep Research',
+      '12-mo Revolut Ultra account benefit + 12-mo Buddy guest pass'
+    ],
+    note: RG.note || "Included as a fixed perk in the user's Revolut Ultra plan (€8.00/mo value at €0 extra cost)."
+  };
   const fmtSignedEur = (v) => {
     if (v == null || v === '') return '—';
     const n = Number(v);
@@ -614,6 +671,15 @@ TAB_STACK_JS = r"""
       slots: [
         { co: 'Anthropic', tier: 'Max_5x', iso2: 'BR', ch: 'web', cy: 'monthly', split: 1 },
         { co: 'OpenAI', tier: 'Pro', iso2: 'BR', ch: 'web', cy: 'monthly', split: 1 },
+        { co: 'Google', tier: 'Pro', iso2: 'BR', ch: 'web', cy: 'annual', split: 1 }
+      ]
+    },
+    {
+      id: 'revolut_go_zero_openai',
+      label: 'Revolut Go + BR Claude Max + BR Google Pro (Zero OpenAI Spend)',
+      short: 'Revolut Go + Claude Max + Google Pro',
+      slots: [
+        { co: 'Anthropic', tier: 'Max_5x', iso2: 'BR', ch: 'web', cy: 'monthly', split: 1 },
         { co: 'Google', tier: 'Pro', iso2: 'BR', ch: 'web', cy: 'annual', split: 1 }
       ]
     },
@@ -686,6 +752,7 @@ TAB_STACK_JS = r"""
     showDelta: true,
     showC: true,
     includeStandingYt: true,
+    includeRevolutGo: REVOLUT_GO.enabledByDefault,
     stacks: [
       { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots) },
       { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots) },
@@ -847,15 +914,40 @@ TAB_STACK_JS = r"""
     const netAfterCreditsEur = +(effMonthlyEur - combinedCreditsEur).toFixed(2);
 
     const codingCovered = ['Anthropic', 'OpenAI', 'Google'].filter(c => brandCounts[c] > 0).length;
+    const hasClaudeDuet = codingToolsSet.has('Claude Duet') || Array.from(productFeaturesSet).some(f => f.includes('Claude Duet'));
+    const hasChatgptDots = codingToolsSet.has('ChatGPT Dots') || Array.from(productFeaturesSet).some(f => f.includes('ChatGPT Dots'));
+
+    let revolutGoStatus = 'excluded';
+    let revolutGoValueEur = 0;
+    let revolutGoOverlapEur = 0;
+    if (state.includeRevolutGo) {
+      if (brandCounts.OpenAI === 0) {
+        revolutGoStatus = 'active_free';
+        revolutGoValueEur = +REVOLUT_GO.eurValue.toFixed(2);
+        for (const m of REVOLUT_GO.modelsAccess) {
+          modelsSet.add(`${m} [ChatGPT Go (Revolut)]`);
+        }
+        for (const pf of REVOLUT_GO.productFeatures) {
+          if (!pf.startsWith('Excludes ')) {
+            productFeaturesSet.add(`ChatGPT Go (Revolut): ${pf}`);
+          }
+        }
+      } else {
+        revolutGoStatus = 'superseded';
+        revolutGoOverlapEur = +REVOLUT_GO.eurValue.toFixed(2);
+      }
+    }
+
     const codingToolsList = Array.from(codingToolsSet);
     const productFeaturesList = Array.from(productFeaturesSet);
-    const hasClaudeDuet = codingToolsSet.has('Claude Duet') || productFeaturesList.some(f => f.includes('Claude Duet'));
-    const hasChatgptDots = codingToolsSet.has('ChatGPT Dots') || productFeaturesList.some(f => f.includes('ChatGPT Dots'));
 
     // Generate Redundancy & Synergy Alerts
     const synergies = [];
     const warnings = [];
 
+    if (revolutGoStatus === 'active_free') {
+      synergies.push(`Revolut Ultra ChatGPT Go Active (${fmtEur(REVOLUT_GO.eurValue)}/mo value at €0 extra): Covers light/everyday ChatGPT usage (GPT-6 Instant, light reasoning, 10x Free uploads & image gen + ${REVOLUT_GO.guestPassMonths}-mo Buddy pass) without paying for an OpenAI slot (excludes full Codex CLI/Cloud & ChatGPT Dots).`);
+    }
     if (codingCovered === 3) {
       synergies.push('Tri-Ecosystem Coding Trifecta: Claude Code + Codex + Antigravity IDE / Gemini CLI all active with zero single-vendor lockout.');
     } else if (codingCovered === 2) {
@@ -889,6 +981,9 @@ TAB_STACK_JS = r"""
     if (ytBest !== 'none') {
       const planYtName = ytBest === 'yt_premium_family_6p' ? 'Google AI Ultra (YT Premium Family)' : 'Google AI Pro (YT Premium Lite Individual)';
       warnings.push(`YouTube Already Covered (PL Family): ${planYtName} yields €0 incremental YouTube savings — your standing ${STANDING_YT.service} (${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo) cannot be cancelled or merged across countries.`);
+    }
+    if (revolutGoStatus === 'superseded') {
+      warnings.push(`Revolut Ultra ChatGPT Go Overlap (${fmtEur(REVOLUT_GO.eurValue)}/mo): Your paid OpenAI plan supersedes the ${fmtEur(REVOLUT_GO.eurValue)}/mo ChatGPT Go perk included in Revolut Ultra (OpenAI does not discount Plus/Pro by €8 at checkout).`);
     }
     if (googleSlotCount > 1) {
       warnings.push(`Google Overlap (${googleSlotCount} slots): Google One storage (${storageTb} TB raw) and YouTube benefits do NOT stack on one Google Account — separate accounts required.`);
@@ -953,6 +1048,9 @@ TAB_STACK_JS = r"""
       codingCovered,
       hasClaudeDuet,
       hasChatgptDots,
+      revolutGoStatus,
+      revolutGoValueEur,
+      revolutGoOverlapEur,
       modelsList: Array.from(modelsSet),
       codingToolsList,
       productFeaturesList,
@@ -977,6 +1075,24 @@ TAB_STACK_JS = r"""
     }
     const dup = ytSlotCount > 1 ? ' <span class="badge b-exc">Multi-Google Overlap</span>' : '';
     return baseBadge + planNote + dup;
+  }
+
+  function revolutGoDisplay(m, compact = false) {
+    const valStr = fmtEur(REVOLUT_GO.eurValue);
+    if (m.revolutGoStatus === 'active_free') {
+      const label = compact
+        ? `Revolut Go: Active · ${valStr}/mo value (€0 cost)`
+        : `Active · ${valStr}/mo value (€0 cost)`;
+      return `<span class="badge b-inc" title="${esc(REVOLUT_GO.note)}">${esc(label)}</span>`;
+    }
+    if (m.revolutGoStatus === 'superseded') {
+      const label = compact
+        ? `Revolut Go: Superseded (${valStr} overlap)`
+        : `Superseded (${valStr} overlap)`;
+      return `<span class="badge b-exc" title="${esc(REVOLUT_GO.note)}">${esc(label)}</span>`;
+    }
+    const label = compact ? 'Revolut Go: Excluded' : 'Excluded (toggle OFF)';
+    return `<span class="badge b-unk" title="Revolut Ultra ChatGPT Go toggle is currently OFF">${esc(label)}</span>`;
   }
 
   function deltaBadgeHtml(val, baseVal, invertGood = false) {
@@ -1182,9 +1298,12 @@ TAB_STACK_JS = r"""
               <div class="stack-kpi-sub">${m.hasVeoLiteFree ? '+ Unlimited 0-credit Veo 3.1 Lite' : (m.flowCredits > 0 ? 'Monthly Flow/Veo studio credits' : 'No cloud storage / Flow included')}</div>
             </div>
             <div class="stack-kpi-box">
-              <div class="stack-kpi-label">YouTube &amp; Seats</div>
-              <div class="stack-kpi-val" style="font-size:12.5px;">${ytDisplay(m.ytBest, m.ytSlotCount)}</div>
-              <div class="stack-kpi-sub">${m.ytBest !== 'none' ? 'Covered by PL Family (€0 YT savings)' : `PL Family (${STANDING_YT.familySlots}p) standing`} · ${m.maxFamilySeats > 1 ? `Up to ${m.maxFamilySeats} Google seats` : '1 seat/sub'}</div>
+              <div class="stack-kpi-label">YouTube &amp; Revolut Perks</div>
+              <div class="stack-kpi-val" style="font-size:12.5px;gap:4px;">
+                <div class="stack-perk-line">${ytDisplay(m.ytBest, m.ytSlotCount)}</div>
+                <div class="stack-perk-line">${revolutGoDisplay(m, true)}</div>
+              </div>
+              <div class="stack-kpi-sub">${m.ytBest !== 'none' ? 'YT covered by PL Family' : `PL YT (${STANDING_YT.familySlots}p) standing`} · ${m.revolutGoStatus === 'active_free' ? 'ChatGPT Go €0 cost' : (m.revolutGoStatus === 'superseded' ? 'Paid OpenAI supersedes Go' : 'Revolut Go OFF')} · ${m.maxFamilySeats > 1 ? `Up to ${m.maxFamilySeats} Google seats` : '1 seat/sub'}</div>
             </div>
           </div>
 
@@ -1436,6 +1555,18 @@ TAB_STACK_JS = r"""
         render: x => ytDisplay(x.m.ytBest, x.m.ytSlotCount)
       },
       {
+        label: 'Revolut Ultra Perk (ChatGPT Go)',
+        cls: x => (active.some(a => a.m.revolutGoStatus === 'active_free') && active.some(a => a.m.revolutGoStatus === 'superseded') && x.m.revolutGoStatus === 'active_free') ? 'matrix-best' : '',
+        render: x => {
+          const sub = x.m.revolutGoStatus === 'active_free'
+            ? `${REVOLUT_GO.promoDurationMonths}-mo Ultra + ${REVOLUT_GO.guestPassMonths}-mo Buddy pass · everyday GPT-6 (no Codex/Dots)`
+            : (x.m.revolutGoStatus === 'superseded'
+              ? `Superseded by paid OpenAI tier (no ${fmtEur(REVOLUT_GO.eurValue)} checkout discount)`
+              : 'Toggle OFF');
+          return `${revolutGoDisplay(x.m, false)}<div class="muted" style="font-size:11px;margin-top:3px;">${esc(sub)}</div>`;
+        }
+      },
+      {
         label: 'Combined Cloud Storage',
         cls: x => (maxSto > 0 && x.m.storageTb === maxSto) ? 'matrix-best' : '',
         render: x => `<strong class="num">${x.m.storageTb} TB</strong>${x.m.googleSlotCount > 1 ? ' <span class="badge b-exc">Non-stacking</span>' : ''}`
@@ -1510,16 +1641,29 @@ TAB_STACK_JS = r"""
   function renderBaselineNote() {
     const el = document.getElementById('stackBaselineNote');
     if (!el) return;
-    const statusBadge = state.includeStandingYt
-      ? `<span class="badge b-inc">Active (+${fmtEur(STANDING_YT.eurEquivalent)}/mo)</span>`
+    const ytBadge = state.includeStandingYt
+      ? `<span class="badge b-inc">Active (+${fmtEur(STANDING_YT.eurEquivalent)}/mo cost)</span>`
       : `<span class="badge b-unk">Excluded (AI-only view)</span>`;
+    const rgBadge = state.includeRevolutGo
+      ? `<span class="badge b-inc">Active (${fmtEur(REVOLUT_GO.eurValue)}/mo value · €0 extra cost)</span>`
+      : `<span class="badge b-unk">Excluded (toggle OFF)</span>`;
     el.innerHTML = `
-      <div>
-        <strong>Standing Baseline:</strong> ${esc(STANDING_YT.service)} —
-        <span class="num"><strong>${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo</strong></span>
-        <span class="muted">(${STANDING_YT.familySlots} seats · non-removable · ${esc(STANDING_YT.reason)})</span>
+      <div class="stack-baseline-item">
+        <div>
+          <strong>Standing Baseline:</strong> YouTube Premium Family (PL ·
+          <span class="num"><strong>${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo cost</strong></span>)
+          <span class="muted">— ${STANDING_YT.familySlots} seats · non-removable · ${esc(STANDING_YT.reason)}</span>
+        </div>
+        <div>${ytBadge}</div>
       </div>
-      <div>${statusBadge}</div>
+      <div class="stack-baseline-item">
+        <div>
+          <strong>Fixed Revolut Perk:</strong> ChatGPT Go via Revolut Ultra
+          (<span class="num"><strong>${fmtEur(REVOLUT_GO.eurValue)}/mo value · €0 cost</strong></span>)
+          <span class="muted">— ${REVOLUT_GO.promoDurationMonths}-mo Ultra + ${REVOLUT_GO.guestPassMonths}-mo Buddy pass · covers everyday GPT-6 if no paid OpenAI slot; superseded with ${fmtEur(REVOLUT_GO.eurValue)} overlap if Plus/Pro is in stack</span>
+        </div>
+        <div>${rgBadge}</div>
+      </div>
     `;
   }
 
@@ -1612,6 +1756,15 @@ TAB_STACK_JS = r"""
     renderAll();
   };
 
+  const rgToggleEl = document.getElementById('stackRevolutGoToggle');
+  if (rgToggleEl) {
+    rgToggleEl.checked = state.includeRevolutGo;
+    rgToggleEl.onchange = (e) => {
+      state.includeRevolutGo = e.target.checked;
+      renderAll();
+    };
+  }
+
   document.getElementById('stackDeltaToggle').onchange = (e) => {
     state.showDelta = e.target.checked;
     renderAll();
@@ -1630,7 +1783,9 @@ TAB_STACK_JS = r"""
   document.getElementById('stackResetBtn').onclick = () => {
     state.showC = true;
     state.includeStandingYt = true;
+    state.includeRevolutGo = REVOLUT_GO.enabledByDefault;
     document.getElementById('stackStandingYtToggle').checked = true;
+    if (rgToggleEl) rgToggleEl.checked = state.includeRevolutGo;
     document.getElementById('stackToggleC').textContent = 'Hide Stack C';
     state.stacks[0] = { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots) };
     state.stacks[1] = { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots) };

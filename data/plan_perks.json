@@ -32,6 +32,37 @@
     "removable": false,
     "reason": "Shared with family in Poland; Google One's YouTube Premium Lite Individual is redundant ('already receiving full benefits from another YouTube membership') and separate-country Google accounts cannot replace a Poland family group."
   },
+  "fixed_perks": {
+    "revolut_chatgpt_go": {
+      "service": "ChatGPT Go (via Revolut Ultra)",
+      "provider": "OpenAI",
+      "tier_name": "ChatGPT Go",
+      "eur_value": 8.0,
+      "incremental_cost_eur": 0.0,
+      "enabled_by_default": true,
+      "revolut_plan": "Revolut Ultra",
+      "promo_duration_months": 12,
+      "guest_pass_months": 12,
+      "superseding_tiers": [
+        "Pro",
+        "Max_5x",
+        "Ultra_20x",
+        "Pro_500_Appendix"
+      ],
+      "models_access": [
+        "GPT-6 Instant (unlimited everyday chat)",
+        "Light GPT-6 Reasoning (capped vs. Plus/Pro)"
+      ],
+      "product_features": [
+        "10x Free file uploads & Python data analysis (~4 GB library storage)",
+        "Expanded native image generation (10x Free limits)",
+        "Projects, Custom GPTs & extended persistent Memory",
+        "Excludes ChatGPT Dots, full Codex CLI/Cloud & high-depth Deep Research",
+        "12-mo Revolut Ultra account benefit + 12-mo Buddy guest pass"
+      ],
+      "note": "Included as a fixed perk in the user's Revolut Ultra plan (€8.00/mo value at €0 extra cost; 12-month benefit plus a 12-month Buddy guest pass). Provides ChatGPT Go access when a stack has no paid OpenAI tier; superseded (with €8.00/mo overlap and no checkout discount) if a stack includes ChatGPT Plus or Pro."
+    }
+  },
   "glossary": [
     {
       "term": "Claude Duet",
@@ -166,6 +197,16 @@
       ],
       "summary": "Google AI Pro bundles YouTube Premium Lite Individual (ad-free most videos, 1 manager only, no YT Music/downloads/background play), whereas Google AI Ultra (5x & 20x) bundles full YouTube Premium Family for up to 6 same-household users.",
       "practical_note": "When you already maintain a standing Poland YouTube Premium Family plan (PLN 59.99/mo = €13.49/mo) for family in Poland, AI Pro's YT Lite is redundant (€0 incremental savings) and a foreign-country Google account cannot replace a Poland family group."
+    },
+    {
+      "term": "ChatGPT Go (Revolut Ultra Perk)",
+      "provider": "OpenAI",
+      "category": "Bundled Subscription",
+      "tiers": [
+        "ChatGPT Go (Revolut Ultra)"
+      ],
+      "summary": "OpenAI's €8/mo ($8/mo) mid-tier consumer plan bundled at €0 extra cost via Revolut Ultra (12 months included plus a 12-month Buddy guest pass). Provides unlimited everyday chat, 10x Free file uploads (~4 GB library storage) and Python data analysis, expanded native image generation, longer memory, Projects, and Custom GPTs.",
+      "practical_note": "Compared with ChatGPT Plus (€20+/mo) and Pro tiers, ChatGPT Go has lighter reasoning limits, may show labeled ads in eligible test regions, and excludes ChatGPT Dots cloud agents, full Codex CLI/Cloud pools, and high-depth Deep Research. In Stack & Combo Lab, Revolut Ultra adds €8.00/mo of free value whenever a stack has no paid OpenAI plan; adding ChatGPT Plus or Pro supersedes the perk (€8.00/mo overlap with no checkout discount)."
     }
   ],
   "plans": {
