@@ -28,14 +28,16 @@ global-ai-pricing-audit/
 │   ├── raw/                          # Raw provider scopes, 8 sub-region pricing files & 3 modality JSONs
 │   ├── global_ai_pricing.csv         # Normalized master dataset (3,994 Web & iOS rows, 18 columns)
 │   ├── global_ai_pricing.json        # Normalized master dataset (JSON)
+│   ├── plan_perks.json               # 2026 plan perks, storage, credits & synergy catalog (10 tiers)
 │   └── analysis_summary.json         # Rankings, Web vs. iOS arbitrage, family splits & sanity flags
 ├── scripts/
 │   ├── workflow_phase1_2_4.py        # Parallel research workflow (Phases 1, 2 & 4)
 │   ├── analyze_pricing.py            # Live FX conversion, rankings, channel arbitrage & sanity checks
 │   ├── build_reports.py              # Reproducible EUR-only Markdown report generator
-│   └── build_dashboard.py            # Self-contained interactive HTML dashboard generator
+│   ├── tab_stack_builder.py          # Modular UI assets for the Stack & Combo Lab dashboard tab
+│   └── build_dashboard.py            # Self-contained interactive HTML dashboard generator (7 tabs)
 └── reports/
-    ├── dashboard.html                # PRIMARY DELIVERABLE: Interactive EUR-only HTML dashboard
+    ├── dashboard.html                # PRIMARY DELIVERABLE: Interactive EUR-only HTML dashboard (incl. Stack & Combo Lab)
     ├── global_comparison.md          # Top 15 cheapest, Top 5 most expensive, matrices & household math
     ├── subscription_modalities.md    # 7-dimension company-by-company guide + side-by-side matrix
     └── audit_log.md                  # Execution timestamp, FX provenance, coverage & sanity flags

@@ -32,6 +32,20 @@ Verified via web search before launching Phase 1/2 research agents:
 ### Decision 8: GitHub Pages Publishing
 - Published the repository publicly to `https://github.com/OzymandiasK/global-ai-pricing-audit` with `reports/dashboard.html` mirrored to root `index.html` and `.nojekyll` enabled for static GitHub Pages hosting at `https://ozymandiask.github.io/global-ai-pricing-audit/`.
 
+---
+
+## 2026-12-11 — Stack & Combo Lab Tab & Plan Perks Catalog
+
+### Decision 9: Structured Plan Perks Catalog (`data/plan_perks.json`)
+- Added `data/plan_perks.json` (`schema_version: "1.0"`) cataloging verified 2026 consumer capabilities across all 10 `(company, tier_group)` keys (`Google|Pro`, `Google|Max_5x`, `Google|Ultra_20x`, `OpenAI|Pro`, `OpenAI|Max_5x`, `OpenAI|Ultra_20x`, `OpenAI|Pro_500_Appendix`, `Anthropic|Pro`, `Anthropic|Max_5x`, `Anthropic|Ultra_20x`).
+- Each entry captures `family_slots`, `storage_tb`, `api_credits_usd`, `flow_credits_monthly`, `youtube_benefit`, `models_access`, `coding_tools`, `context_window_tokens`, `usage_multiplier_label`, `speed_tier`, `key_perks`, `synergy_tags`, and `source_urls`.
+- In keeping with Decision 5 (EUR-only UI), `api_credits_usd` is converted dynamically to EUR in the dashboard UI using `DATA.meta.eur_per_usd` (Revolut Ultra mid-market proxy).
+
+### Decision 10: Interactive "Stack & Combo Lab" Tab (`scripts/tab_stack_builder.py` → `scripts/build_dashboard.py`)
+- Extracted the new 7th dashboard tab into a modular generator (`scripts/tab_stack_builder.py`) exporting `TAB_STACK_CSS`, `TAB_STACK_HTML`, and `TAB_STACK_JS`, integrated into `scripts/build_dashboard.py` alongside `payload["perks"]`.
+- **Capabilities:** Up to 3 simultaneous multi-subscription stacks (Stack A, Stack B, Stack C) with per-slot Brand, Tier, Country (cross-border geo-arbitrage combos), Channel (`web` vs. `ios_app_store` only), Billing Cycle (`monthly` vs. `annual` effective), and Family-Split divisor (`1–6` for Google slots); 1-click curated presets; Stack cloning and delta highlights vs. Stack A; aggregated EUR/mo, EUR/yr, effective post-split EUR/mo, combined TB storage, monthly Flow credits, EUR-converted API credits, coding agent coverage, YouTube Premium tier detection, and overlap/synergy alerts.
+- Both `reports/dashboard.html` and root `index.html` are rebuilt together by `scripts/build_dashboard.py` so GitHub Pages stays synchronized.
+
 
 
 

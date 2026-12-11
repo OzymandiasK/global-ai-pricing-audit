@@ -5,18 +5,26 @@ Build the self-contained interactive EUR-only HTML dashboard (`reports/dashboard
 Features:
   - EUR-only pricing display (zero USD columns in UI), Revolut Ultra FX terms & exotic-spread note
   - Web & Apple App Store (iOS) only (Google Play excluded)
-  - 6 interactive tabs:
+  - 7 interactive tabs:
       1. Overview & Rankings (Top 15 Cheapest / Top 10 Most Expensive, Best-Value Matrix, bar charts)
       2. Country Explorer (Best-Value Brand per Country Matrix + Full Sortable/Filterable Database + CSV Export)
       3. Interactive Family-Split Calculator (1–6 users slider, country/tier picker, global household table)
       4. Channel Arbitrage Explorer (Web vs. Apple App Store iOS gaps >10%, direction & spread filters)
       5. Subscription Modalities (7-dimension side-by-side matrix + interactive deep-dive explorer with sources)
       6. Audit & FX Methodology (FX provenance, Revolut Ultra notes, coverage breakdown, sanity flags)
+      7. Stack & Combo Lab (Multi-stack side-by-side builder, geo-arbitrage combos, perks & synergy aggregator)
 """
 
 import json
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from tab_stack_builder import TAB_STACK_CSS, TAB_STACK_HTML, TAB_STACK_JS  # noqa: E402
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data"
@@ -33,6 +41,7 @@ def build_embedded_payload() -> Dict[str, Any]:
         slug: json.load(open(RAW_DIR / f"modalities_{slug}.json", encoding="utf-8"))
         for slug in ["google", "openai", "anthropic"]
     }
+    perks = json.load(open(DATA_DIR / "plan_perks.json", encoding="utf-8"))
 
     # Build sanity flag lookup for subtle row badges (computed from Phase 3 automated checks)
     dev_map = {}
@@ -202,6 +211,7 @@ def build_embedded_payload() -> Dict[str, Any]:
         "best_per_country": best_per_country,
         "arbitrage": arb_rows,
         "modalities": modalities,
+        "perks": perks,
         "fx_benchmarks": fx_benchmarks,
         "sanity": {
             "deviations": sanity_devs,
@@ -637,6 +647,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .grid-2 { grid-template-columns: 1fr; }
     main { padding: 12px; }
   }
+__STACK_CSS__
 </style>
 </head>
 <body>
@@ -663,6 +674,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button class="tab-btn" data-tab="arbitrage">Channel Arbitrage (Web vs iOS)</button>
       <button class="tab-btn" data-tab="modalities">Subscription Modalities</button>
       <button class="tab-btn" data-tab="audit">Audit &amp; FX Methodology</button>
+      <button class="tab-btn" data-tab="stacks">Stack &amp; Combo Lab</button>
     </nav>
   </div>
 </header>
@@ -1068,6 +1080,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </div>
   </section>
+
+__STACK_HTML__
 </main>
 
 <script id="audit-data" type="application/json">__EMBEDDED_JSON__</script>
@@ -1730,6 +1744,7 @@ renderFamilyCalc();
 renderArbitrage();
 renderModalities();
 renderAudit();
+__STACK_JS__
 </script>
 </body>
 </html>
@@ -1740,7 +1755,12 @@ def main() -> None:
     payload = build_embedded_payload()
     # Escape </script> safely inside embedded JSON
     json_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = HTML_TEMPLATE.replace("__EMBEDDED_JSON__", json_str)
+    html = (
+        HTML_TEMPLATE.replace("__STACK_CSS__", TAB_STACK_CSS)
+        .replace("__STACK_HTML__", TAB_STACK_HTML)
+        .replace("__STACK_JS__", TAB_STACK_JS)
+        .replace("__EMBEDDED_JSON__", json_str)
+    )
     OUT_HTML.write_text(html, encoding="utf-8")
     (PROJECT_DIR / "index.html").write_text(html, encoding="utf-8")
     print(f"Built self-contained EUR-only interactive HTML dashboard: {OUT_HTML} & index.html ({OUT_HTML.stat().st_size:,} bytes)")
