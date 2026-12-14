@@ -105,3 +105,24 @@ Consolidated `scope_google.json`, `scope_openai.json`, and `scope_anthropic.json
 - **Alerts:** A stack with a Google AI Ultra slot billed in `PL` and the YT Family still included gets a "YouTube Paid Twice (PL)" warning, and its button is highlighted. After removal it gets a "PL YT Family Replaced" synergy. A removal without such a slot gets a "Removed Without Replacement" warning.
 - **Other changes:** Clone copies `includeYt`. Reset sets all stacks to `true`. The banner, matrix rows and slot perk tags show the per-stack state. `data/plan_perks.json` `standing_baseline.removable` is now `true`, with an updated `reason`.
 - **Rebuild verified:** `python3 scripts/build_dashboard.py` built identical `reports/dashboard.html` and `index.html` (`2,288,613` bytes). A browser test on `localhost:8765` passed with no console errors.
+
+---
+
+## 2026-12-14 — Stack & Combo Lab v2.0 (Redesign with Apple HIG Design Principles)
+
+### Decision 14: Rework the Stack & Combo Lab to Reduce Noise
+- **User request:** Make the comparison tab less noisy. Follow the Apple Human Interface Guidelines design principles (https://developer.apple.com/design/human-interface-guidelines/design-principles).
+- **Principles used:** Simplicity (only what is necessary, concise labels, clear hierarchy), Agency (no modes, undo), Familiarity (native switches, menus and disclosures, consistent style), Flexibility (keep context and keyboard focus) and Delight (no decoration without data).
+- **Removed:** the "Apply preset to" mode and preset chips, the 4-box KPI strip, coding pills, perk tags on each plan, the 2 SVG charts, and the coloured badges in the table. Their data stays in the comparison table.
+- **New layout (`scripts/tab_stack_builder.py`, `sl-` CSS classes):**
+  - Toolbar with 4 switches (YouTube in all stacks, ChatGPT Go, differences vs A, Stack C) and Reset. Assumptions are in a closed disclosure.
+  - Each stack card shows a large monthly cost per user, the difference vs A and a one-line breakdown. "Lowest" marks the cheapest fully priced stack.
+  - Plans are compact rows. Click a row to edit it. Each card has one Actions menu (load preset, copy, cheapest countries, remove all) and a YouTube Family switch.
+  - Warnings and benefits are in a closed disclosure ("2 warnings · 3 benefits").
+  - The comparison shows one cost bar chart and a table in 5 groups (Cost per user, Credits, Included, Coding, Billing). Long lists are behind "Show full lists".
+  - The glossary is in a closed disclosure.
+- **Undo:** Preset, copy, cheapest countries, remove all, remove plan and reset show a toast with Undo for 8 seconds.
+- **Best-value rule:** Green marks the best value only when stacks differ, and only for stacks where every plan has a verified price.
+- **Unchanged:** `computeStackMetrics` (all calculations), data, presets and the per-stack YouTube setting. Totals before and after are identical (A €131.53, B €129.80, C €76.48).
+- **Measured result (1440 px wide):** tab height 5,134 px → 1,966 px; coloured badges 84 → 0 visible; alert boxes 19 → 0 visible (in closed disclosures).
+- **Rebuild verified:** `reports/dashboard.html` and `index.html` are identical (`2,274,822` bytes). Extracted JS `node --check` passed. The browser test passed in light mode, dark mode and at 375 px, with no console errors.

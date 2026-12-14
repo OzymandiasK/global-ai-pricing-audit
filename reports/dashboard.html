@@ -426,227 +426,368 @@
     main { padding: 12px; }
   }
 
-  /* ======================= STACK & COMBO LAB ======================= */
-  .stack-preset-bar {
+  /* ===== Stack & Combo Lab v2 (Apple HIG design principles: simplicity, hierarchy, consistency) ===== */
+  #tab-stacks { --sl-a: var(--accent); --sl-b: var(--openai); --sl-c: var(--anthropic); }
+  .sl-toolbar {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .stack-preset-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    margin: 4px 0 6px;
   }
-  .stack-columns {
+  .sl-heading h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+  .sl-heading p { margin: 2px 0 0; font-size: 13px; color: var(--text-subtle); }
+  .sl-settings { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+  .sl-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .sl-switch input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 34px;
+    height: 20px;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--border);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .sl-switch input::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+  }
+  .sl-switch input:checked { background: var(--ok); }
+  .sl-switch input:checked::after { transform: translateX(14px); }
+  .sl-switch input:indeterminate { background: var(--text-subtle); }
+  .sl-switch input:indeterminate::after { transform: translateX(7px); }
+  #tab-stacks :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sl-btn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .sl-btn:hover { background: var(--accent-soft); }
+  .sl-btn.sl-btn-danger { color: var(--danger); }
+  .sl-btn.sl-btn-danger:hover { background: var(--danger-soft); }
+
+  .sl-disclosure { margin: 6px 0 16px; font-size: 13px; color: var(--text-muted); }
+  .sl-disclosure > summary {
+    cursor: pointer;
+    color: var(--text-subtle);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+  }
+  .sl-disclosure > summary::-webkit-details-marker { display: none; }
+  .sl-disclosure > summary::before {
+    content: '›';
+    display: inline-block;
+    width: 10px;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.15s ease;
+  }
+  .sl-disclosure[open] > summary::before { transform: rotate(90deg); }
+  .sl-disclosure > summary:hover { color: var(--text); }
+  .sl-assumptions-body {
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    line-height: 1.55;
+  }
+  .sl-assumptions-body p { margin: 0 0 6px; }
+  .sl-assumptions-body p:last-child { margin: 0; }
+  .sl-assumptions-body strong { color: var(--text); font-weight: 600; }
+
+  .sl-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     align-items: start;
   }
-  .stack-card {
+  .sl-card {
     background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 15px;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    min-width: 0;
   }
-  .stack-card.stack-A { border-top: 3px solid var(--accent); }
-  .stack-card.stack-B { border-top: 3px solid var(--openai); }
-  .stack-card.stack-C { border-top: 3px solid var(--anthropic); }
-  .stack-head {
+  .sl-card-head { display: flex; align-items: center; gap: 10px; }
+  .sl-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: inline-grid;
+    place-items: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sl-letter-A { background: var(--sl-a); }
+  .sl-letter-B { background: var(--sl-b); }
+  .sl-letter-C { background: var(--sl-c); }
+  #tab-stacks .sl-name {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 3px 6px;
+    margin-left: -4px;
+  }
+  #tab-stacks .sl-name:hover { border-color: var(--border); }
+  #tab-stacks .sl-name:focus { outline: none; border-color: var(--accent); background: var(--surface-2); }
+  .sl-menu {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 6px;
+    cursor: pointer;
+    max-width: 110px;
+  }
+  .sl-total { display: flex; flex-direction: column; gap: 3px; }
+  .sl-total-val { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
+  .sl-total-val small { font-size: 13px; font-weight: 500; color: var(--text-subtle); letter-spacing: 0; margin-left: 4px; }
+  .sl-total-delta { font-size: 13px; font-weight: 500; min-height: 18px; }
+  .sl-total-sub { font-size: 12.5px; color: var(--text-subtle); }
+  .sl-better { color: var(--ok); }
+  .sl-worse { color: var(--danger); }
+  .sl-same { color: var(--text-subtle); }
+  .sl-tag-best {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ok);
+    background: var(--ok-soft);
+    border-radius: 999px;
+    padding: 1px 8px;
+    margin-left: 8px;
+    vertical-align: 4px;
+    letter-spacing: 0;
+  }
+
+  .sl-plans { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .sl-row { border-bottom: 1px solid var(--border); }
+  .sl-row-main {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 4px minmax(0, 1fr) auto 12px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 4px;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .sl-row-main:hover { background: var(--surface-2); }
+  .sl-dot { width: 4px; height: 30px; border-radius: 2px; }
+  .sl-dot.co-Google { background: var(--google); }
+  .sl-dot.co-OpenAI { background: var(--openai); }
+  .sl-dot.co-Anthropic { background: var(--anthropic); }
+  .sl-row-text { min-width: 0; }
+  .sl-row-title, .sl-row-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sl-row-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .sl-row-meta { font-size: 12.5px; color: var(--text-subtle); }
+  .sl-row-price { font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; color: var(--text); }
+  .sl-row-price small { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-subtle); }
+  .sl-chev { color: var(--text-subtle); font-size: 15px; line-height: 1; transition: transform 0.15s ease; }
+  .sl-row.open .sl-chev { transform: rotate(90deg); }
+  .sl-row-hint {
+    padding: 0 4px 9px 18px;
+    margin-top: -4px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sl-row-hint .sl-btn { padding: 1px 4px; font-size: 12.5px; }
+  .sl-row-hint.warn { color: var(--warn); }
+  .sl-editor {
+    padding: 2px 4px 12px 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+  .sl-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sl-field label { font-size: 11.5px; color: var(--text-subtle); }
+  .sl-field select {
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    min-width: 0;
+    width: 100%;
+  }
+  .sl-field select:disabled { color: var(--text-subtle); background: var(--surface-2); }
+  .sl-editor-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .sl-editor-foot .sl-local { font-size: 12px; color: var(--text-subtle); }
+  .sl-empty { font-size: 13px; color: var(--text-subtle); padding: 14px 4px; border-bottom: 1px solid var(--border); }
+  .sl-add { align-self: flex-start; margin-top: -6px; }
+
+  .sl-yt {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    cursor: pointer;
   }
-  .stack-yt-toggle {
-    margin-top: 6px;
+  .sl-yt-text { font-size: 13px; color: var(--text); }
+  .sl-yt-text small { display: block; font-size: 12px; color: var(--text-subtle); }
+  .sl-yt-text small.warn { color: var(--warn); }
+
+  .sl-card .sl-disclosure { margin: 0; }
+  .sl-note-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .sl-note { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; line-height: 1.45; font-size: 12.5px; }
+  .sl-note-icon { font-weight: 700; text-align: center; }
+  .sl-note.warn .sl-note-icon { color: var(--warn); }
+  .sl-note.good .sl-note-icon { color: var(--ok); }
+  .sl-note strong { display: block; color: var(--text); font-weight: 600; font-size: 13px; }
+  .sl-note-body { color: var(--text-muted); }
+
+  .sl-compare {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 8px;
+    margin-bottom: 16px;
   }
-  .btn-xs.btn-suggest {
-    border-color: var(--warn);
-    color: var(--warn);
-    font-weight: 700;
-  }
-  .stack-head-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    min-width: 180px;
-  }
-  .stack-letter {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 800;
+  .sl-compare h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text); }
+  .sl-compare .sl-sub { margin: 2px 0 14px; font-size: 12.5px; color: var(--text-subtle); }
+  .sl-legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-subtle); margin: 0 0 10px; }
+  .sl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sl-legend i.ai { background: linear-gradient(90deg, var(--sl-a), var(--sl-b), var(--sl-c)); }
+  .sl-legend i.yt, .sl-bar-seg.yt { background: var(--text-subtle); opacity: 0.4; }
+  .sl-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .sl-bar-row {
     display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    color: #fff;
-  }
-  .stack-letter-A { background: var(--accent); }
-  .stack-letter-B { background: var(--openai); }
-  .stack-letter-C { background: var(--anthropic); }
-  .stack-title-input {
-    flex: 1;
-    min-width: 120px;
-    font-size: 14px;
-    font-weight: 700;
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 9px;
-  }
-  .stack-actions {
-    display: flex;
+    grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) minmax(170px, auto);
+    gap: 12px;
     align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
+    font-size: 13px;
   }
-  .btn-xs {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-muted);
-    padding: 4px 8px;
-    border-radius: 7px;
+  .sl-bar-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sl-bar-label span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .sl-bar-label .sl-letter { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
+  .sl-bar-track { height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; display: flex; }
+  .sl-bar-seg { height: 100%; }
+  .sl-bar-val { font-weight: 600; white-space: nowrap; text-align: right; color: var(--text); }
+  .sl-bar-val small { font-weight: 400; color: var(--text-subtle); }
+
+  .sl-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .sl-table th, .sl-table td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .sl-table thead th { font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface); white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sl-table thead th .sl-letter { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; margin-right: 6px; vertical-align: -5px; }
+  .sl-table tbody td:first-child { color: var(--text-muted); width: 22%; }
+  .sl-table tbody td { color: var(--text); }
+  .sl-table tr.sl-group td {
+    padding: 18px 10px 6px;
     font-size: 11.5px;
     font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .btn-xs:hover { border-color: var(--accent); color: var(--accent); }
-  .btn-xs.btn-danger:hover { border-color: var(--danger); color: var(--danger); }
-  .stack-kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .stack-kpi-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 10px;
-    min-width: 0;
-  }
-  .stack-kpi-box .badge {
-    white-space: normal;
-    max-width: 100%;
-    line-height: 1.3;
-    text-align: left;
-    overflow-wrap: break-word;
-  }
-  .stack-kpi-label {
-    font-size: 10.5px;
-    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-subtle);
   }
-  .stack-kpi-val {
-    font-size: 17px;
-    font-weight: 800;
-    margin-top: 2px;
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .stack-kpi-sub {
-    font-size: 11px;
-    color: var(--text-subtle);
-    margin-top: 1px;
-  }
-  .delta-pill {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 999px;
-  }
-  .delta-cheaper { background: var(--ok-soft); color: var(--ok); }
-  .delta-pricier { background: var(--danger-soft); color: var(--danger); }
-  .delta-same { background: var(--surface); color: var(--text-subtle); border: 1px solid var(--border); }
-  .stack-slots {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .stack-slot {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left-width: 3.5px;
-    border-radius: 10px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .stack-slot.co-Google { border-left-color: var(--google); }
-  .stack-slot.co-OpenAI { border-left-color: var(--openai); }
-  .stack-slot.co-Anthropic { border-left-color: var(--anthropic); }
-  .slot-top {
+  .sl-table .sl-best { color: var(--ok); font-weight: 600; }
+  .sl-table .sl-cell-sub { display: block; font-size: 12px; color: var(--text-subtle); margin-top: 2px; }
+  .sl-table .sl-delta { font-size: 12px; margin-left: 6px; }
+  .sl-table .sl-long { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .sl-table tr.sl-more td { border-bottom: none; padding: 12px 6px; }
+  .sl-muted { color: var(--text-subtle); }
+
+  .sl-glossary { margin-top: 4px; }
+  .sl-glossary > summary { font-size: 14px; font-weight: 500; }
+  .sl-glossary-body { margin-top: 12px; }
+
+  .sl-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 10px 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
   }
-  .slot-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    font-size: 12.5px;
-    font-weight: 700;
+  .sl-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .sl-toast button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-soft);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
   }
-  .slot-price-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .slot-price {
-    font-size: 14px;
-    font-weight: 800;
-    text-align: right;
-  }
-  .slot-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .slot-field {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .slot-field label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--text-subtle);
-  }
-  .slot-field select {
-    width: 100%;
-    padding: 4px 6px;
-    font-size: 12px;
-    background: var(--surface);
-    border-radius: 7px;
-  }
-  .slot-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    font-size: 11.5px;
+  @media (prefers-reduced-motion: reduce) {
+    .sl-switch input, .sl-switch input::after, .sl-chev, .sl-toast, .sl-disclosure > summary::before { transition: none; }
   }
   .perk-tag {
     font-size: 10.5px;
@@ -656,180 +797,6 @@
     background: var(--surface);
     color: var(--text-muted);
     border: 1px solid var(--border);
-  }
-  .slot-tip-btn {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
-    border: 1px solid var(--ok);
-    background: var(--ok-soft);
-    color: var(--ok);
-    cursor: pointer;
-  }
-  .slot-fix-btn {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
-    border: 1px solid var(--warn);
-    background: var(--warn-soft);
-    color: var(--warn);
-    cursor: pointer;
-  }
-  .coding-meter {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 9px 10px;
-  }
-  .coding-meter-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .coding-pills {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .coding-pill {
-    font-size: 11px;
-    padding: 4px 6px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-subtle);
-    text-align: center;
-    font-weight: 600;
-  }
-  .coding-pill.covered {
-    background: var(--ok-soft);
-    color: var(--ok);
-    border-color: transparent;
-  }
-  .stack-alerts {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .stack-alert {
-    font-size: 11.5px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    line-height: 1.38;
-  }
-  .stack-alert.synergy {
-    background: var(--ok-soft);
-    color: var(--ok);
-  }
-  .stack-alert.warn {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
-  .stack-alert.danger {
-    background: var(--danger-soft);
-    color: var(--danger);
-  }
-  .stack-viz-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-  .stack-svg-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
-  .stack-svg-wrap svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .chk-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .chk-pill {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-subtle);
-  }
-  .chk-pill.on {
-    background: var(--ok-soft);
-    color: var(--ok);
-    border-color: transparent;
-  }
-  .matrix-best {
-    outline: 1.5px solid var(--ok);
-    outline-offset: -2px;
-    background: var(--ok-soft);
-  }
-  .stack-baseline-banner {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 3.5px solid var(--warn);
-    border-radius: 9px;
-    padding: 8px 11px;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .stack-baseline-item {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .stack-baseline-item + .stack-baseline-item {
-    padding-top: 6px;
-    border-top: 1px dashed var(--border);
-  }
-  .stack-perk-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-    min-width: 0;
-  }
-  .stack-baseline-banner strong { color: var(--text); }
-  .stack-cost-breakdown {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    color: var(--text-subtle);
-    margin-top: 3px;
-  }
-  .perk-tag.perk-proactive {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: transparent;
-  }
-  .perk-tag.perk-redundant {
-    background: var(--warn-soft);
-    color: var(--warn);
-    border-color: transparent;
-  }
-  .proactive-pills {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    margin-top: 6px;
   }
   .glossary-controls {
     display: flex;
@@ -890,10 +857,10 @@
   }
   .glossary-note strong { color: var(--text-muted); }
   @media (max-width: 720px) {
-    .stack-columns { grid-template-columns: 1fr; }
-    .stack-viz-grid { grid-template-columns: 1fr; }
-    .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .proactive-pills { grid-template-columns: 1fr; }
+    .sl-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sl-bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .sl-bar-val { text-align: left; }
+    .sl-total-val { font-size: 26px; }
     .glossary-grid { grid-template-columns: 1fr; }
   }
 
@@ -1331,95 +1298,83 @@
   </section>
 
 
-  <!-- TAB 7: STACK & COMBO LAB -->
+  <!-- TAB 7: STACK & COMBO LAB (v2: Apple HIG design principles) -->
   <section class="panel" id="tab-stacks">
-    <div class="controls stack-preset-bar">
-      <div class="stack-preset-row">
-        <div class="control-group">
-          <span class="control-label">Apply Preset To</span>
-          <button class="seg-btn active" data-preset-target="0">Stack A</button>
-          <button class="seg-btn" data-preset-target="1">Stack B</button>
-          <button class="seg-btn" data-preset-target="2" id="presetTargetC">Stack C</button>
-        </div>
-        <div class="control-group">
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Add or remove the Poland YouTube Premium Family (PLN 59.99/mo = €13.49/mo) in all stacks at once. To change one stack only, use the PL YT Family button in that stack card.">
-            <input type="checkbox" id="stackStandingYtToggle" checked />
-            PL YT Family in all stacks (€13.49/mo)
-          </label>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Automatically account for fixed Revolut Ultra ChatGPT Go perk (€8.00/mo value at €0 extra cost; superseded if stack includes a paid OpenAI plan)">
-            <input type="checkbox" id="stackRevolutGoToggle" checked />
-            Include Revolut Ultra ChatGPT Go (€8/mo perk)
-          </label>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
-            <input type="checkbox" id="stackDeltaToggle" checked />
-            Delta vs Stack A
-          </label>
-          <button class="btn" id="stackToggleC">Hide Stack C</button>
-          <button class="btn" id="stackResetBtn">Reset Demo Stacks</button>
-        </div>
+    <div class="sl-toolbar">
+      <div class="sl-heading">
+        <h2>Compare stacks</h2>
+        <p>Monthly cost per user in EUR, after family split. Click a plan to change it.</p>
       </div>
-      <div class="stack-preset-row">
-        <div class="control-group" style="gap:6px;">
-          <span class="control-label">Curated Presets</span>
-          <div class="quick-chips" id="stackPresetChips" style="margin-top:0;"></div>
-        </div>
-      </div>
-      <div class="stack-baseline-banner" id="stackBaselineNote"></div>
-    </div>
-
-    <div class="stack-columns" id="stackColumns"></div>
-
-    <div class="stack-viz-grid">
-      <div class="card">
-        <div class="card-title">
-          <span>Monthly Out-of-Pocket vs. Dev &amp; Cloud Credits (EUR / mo)</span>
-          <span class="muted">Revolut Ultra FX · EUR only</span>
-        </div>
-        <div class="stack-svg-wrap" id="stackCostSvg"></div>
-      </div>
-      <div class="card">
-        <div class="card-title">
-          <span>Normalized Capability &amp; Resource Coverage</span>
-          <span class="muted">Coding · Storage · Flow · Cloud+API Credits · Family Seats</span>
-        </div>
-        <div class="stack-svg-wrap" id="stackCapSvg"></div>
+      <div class="sl-settings" role="group" aria-label="Settings for all stacks">
+        <label class="sl-switch" title="Count the Poland YouTube Premium Family (PLN 59.99/mo = €13.49/mo) in all stacks. Each stack also has its own switch.">
+          <input type="checkbox" role="switch" id="stackStandingYtToggle" checked />
+          YouTube Family in all stacks
+        </label>
+        <label class="sl-switch" title="Count the ChatGPT Go plan included in Revolut Ultra (€8.00/mo value at €0 cost). A paid OpenAI plan in a stack replaces it.">
+          <input type="checkbox" role="switch" id="stackRevolutGoToggle" checked />
+          ChatGPT Go (Revolut)
+        </label>
+        <label class="sl-switch" title="Show how much more or less Stack B and Stack C cost than Stack A">
+          <input type="checkbox" role="switch" id="stackDeltaToggle" checked />
+          Differences vs A
+        </label>
+        <label class="sl-switch" title="Show a third stack">
+          <input type="checkbox" role="switch" id="stackShowC" checked />
+          Stack C
+        </label>
+        <button class="sl-btn" id="stackResetBtn" title="Restore the three example stacks">Reset</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Side-by-Side Stack Comparison Matrix (EUR Only)</span>
-        <span class="muted" id="stackMatrixMeta">Stack A vs Stack B vs Stack C</span>
+    <details class="sl-disclosure" id="stackAssumptions">
+      <summary>Assumptions</summary>
+      <div class="sl-assumptions-body" id="stackAssumptionsBody"></div>
+    </details>
+
+    <div class="sl-cards" id="stackColumns"></div>
+
+    <div class="sl-compare">
+      <h3>Comparison</h3>
+      <p class="sl-sub" id="stackMatrixMeta">Green marks the best value in each row.</p>
+      <div class="sl-legend" aria-hidden="true">
+        <span><i class="ai"></i>AI plans</span>
+        <span><i class="yt"></i>YouTube Family</span>
       </div>
+      <div class="sl-bars" id="stackBars"></div>
       <div class="table-wrap">
-        <table id="stackMatrixTable">
+        <table class="sl-table" id="stackMatrixTable">
           <thead></thead>
           <tbody></tbody>
         </table>
       </div>
     </div>
 
-    <div class="card" style="margin-top: 18px;" id="stackGlossaryCard">
-      <div class="card-title">
-        <span>AI Features &amp; Perks Glossary</span>
-        <span class="muted" id="glossaryCount"></span>
-      </div>
-      <div class="glossary-controls">
-        <input type="search" id="glossarySearch" placeholder="Search terms (e.g. Duet, Dots, Cloud, Flow, CCU, Codex)..." style="min-width: 260px; flex: 1;" />
-        <div class="control-group" id="glossaryProviderBtns">
-          <span class="control-label">Provider</span>
-          <button class="seg-btn active" data-gl-provider="all">All</button>
-          <button class="seg-btn co-Anthropic" data-gl-provider="Anthropic">Anthropic</button>
-          <button class="seg-btn co-OpenAI" data-gl-provider="OpenAI">OpenAI</button>
-          <button class="seg-btn co-Google" data-gl-provider="Google">Google</button>
+    <details class="sl-disclosure sl-glossary" id="stackGlossaryCard">
+      <summary>Glossary of features and perks</summary>
+      <div class="sl-glossary-body">
+        <div class="glossary-controls">
+          <input type="search" id="glossarySearch" placeholder="Search terms, e.g. Duet, Dots, Flow, Codex" style="min-width: 260px; flex: 1;" />
+          <div class="control-group" id="glossaryProviderBtns">
+            <span class="control-label">Provider</span>
+            <button class="seg-btn active" data-gl-provider="all">All</button>
+            <button class="seg-btn co-Anthropic" data-gl-provider="Anthropic">Anthropic</button>
+            <button class="seg-btn co-OpenAI" data-gl-provider="OpenAI">OpenAI</button>
+            <button class="seg-btn co-Google" data-gl-provider="Google">Google</button>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Category</span>
+            <select id="glossaryCategory"></select>
+          </div>
+          <button class="sl-btn" id="glossaryResetBtn">Clear</button>
+          <span class="sl-muted" id="glossaryCount" style="font-size:12.5px;"></span>
         </div>
-        <div class="control-group">
-          <span class="control-label">Category</span>
-          <select id="glossaryCategory"></select>
-        </div>
-        <button class="btn" id="glossaryResetBtn">Clear</button>
+        <div class="glossary-grid" id="stackGlossaryGrid"></div>
       </div>
-      <div class="glossary-grid" id="stackGlossaryGrid"></div>
+    </details>
+
+    <div class="sl-toast" id="stackToast" role="status" aria-live="polite">
+      <span id="stackToastMsg"></span>
+      <button type="button" id="stackToastUndo">Undo</button>
     </div>
   </section>
 
@@ -2257,7 +2212,9 @@ renderAudit();
   const presetById = (id) => PRESETS.find(p => p.id === id) || PRESETS[0];
 
   const state = {
-    presetTarget: 0,
+    openRows: new Set(),
+    openNotes: new Set(),
+    showFullLists: false,
     showDelta: true,
     showC: true,
     includeRevolutGo: REVOLUT_GO.enabledByDefault,
@@ -2504,7 +2461,7 @@ renderAudit();
     const ytCostStr = `${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo`;
     if (includeYt) {
       if (ytFamilyInPl) {
-        warnings.push(`YouTube Paid Twice (${STANDING_YT.iso2}): Google AI Ultra billed in ${STANDING_YT.country} includes YouTube Premium Family (${STANDING_YT.familySlots}p) and can replace your ${STANDING_YT.service} (${ytCostStr}). Click "Remove PL YT Family" in this stack to drop it.`);
+        warnings.push(`YouTube Paid Twice (${STANDING_YT.iso2}): Google AI Ultra billed in ${STANDING_YT.country} includes YouTube Premium Family (${STANDING_YT.familySlots}p) and can replace your ${STANDING_YT.service} (${ytCostStr}). Turn off YouTube Family in this stack to drop it.`);
       } else if (ytBest !== 'none') {
         const planYtName = ytBest === 'yt_premium_family_6p' ? 'Google AI Ultra (YT Premium Family, billed outside PL)' : 'Google AI Pro (YT Premium Lite Individual)';
         warnings.push(`YouTube Already Covered (PL Family): ${planYtName} yields €0 incremental YouTube savings — your ${STANDING_YT.service} (${ytCostStr}) stays, because only a YT Family plan billed in ${STANDING_YT.country} can replace the PL family group.`);
@@ -2597,626 +2554,340 @@ renderAudit();
     };
   }
 
-  function ytDisplay(m) {
-    const { ytBest, ytSlotCount, includeYt } = m;
-    const baseBadge = includeYt
-      ? `<span class="badge b-inc" title="${esc(STANDING_YT.reason)}">PL YT Family (${fmtEur(STANDING_YT.eurEquivalent)}/mo)</span>`
-      : `<span class="badge b-unk" title="PL YT Family is removed from this stack only">PL YT Family (removed)</span>`;
-    let planNote = '';
-    if (ytBest === 'yt_premium_family_6p') {
-      planNote = includeYt
-        ? ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Family: €0 extra</span>'
-        : ` <span class="badge b-inc" title="The Google AI Ultra plan in this stack provides YouTube Premium Family">Plan YT Family${m.ytFamilyInPl ? ' (PL)' : ''}: active</span>`;
-    } else if (ytBest === 'yt_premium_lite_1p') {
-      planNote = includeYt
-        ? ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Lite: €0 extra</span>'
-        : ' <span class="badge b-unk" title="YouTube Premium Lite Individual covers 1 person only">Plan YT Lite (1p only)</span>';
-    }
-    const dup = ytSlotCount > 1 ? ' <span class="badge b-exc">Multi-Google Overlap</span>' : '';
-    return baseBadge + planNote + dup;
+  // ---------- v2 rendering (Apple HIG: simplicity, hierarchy, consistency) ----------
+  const COUNTRY_NAME = new Map(COUNTRIES.map(c => [c.i, c.c]));
+  const visibleIdx = () => (state.showC ? [0, 1, 2] : [0, 1]);
+  const planName = (co, tier) => {
+    const p = PERKS[`${co}|${tier}`];
+    return p ? p.plan_name : `${co} ${tier.replace('_Appendix', '').replace('_', ' ')}`;
+  };
+  const chLabel = (ch) => (ch === 'ios_app_store' ? 'iOS' : 'Web');
+  const cyLabel = (cy) => (cy === 'annual' ? 'Annual' : 'Monthly');
+  const taxLabel = (tx) => ({
+    tax_inclusive: 'Tax included',
+    tax_exclusive: 'Tax not included',
+    varies_by_state: 'Tax varies by state'
+  }[tx] || 'Tax unknown');
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  function splitNote(text) {
+    const i = text.indexOf(': ');
+    return (i > 0 && i < 90) ? [text.slice(0, i), text.slice(i + 2)] : ['', text];
   }
 
-  function revolutGoDisplay(m, compact = false) {
-    const valStr = fmtEur(REVOLUT_GO.eurValue);
-    if (m.revolutGoStatus === 'active_free') {
-      const label = compact
-        ? `Revolut Go: Active · ${valStr}/mo value (€0 cost)`
-        : `Active · ${valStr}/mo value (€0 cost)`;
-      return `<span class="badge b-inc" title="${esc(REVOLUT_GO.note)}">${esc(label)}</span>`;
-    }
-    if (m.revolutGoStatus === 'superseded') {
-      const label = compact
-        ? `Revolut Go: Superseded (${valStr} overlap)`
-        : `Superseded (${valStr} overlap)`;
-      return `<span class="badge b-exc" title="${esc(REVOLUT_GO.note)}">${esc(label)}</span>`;
-    }
-    const label = compact ? 'Revolut Go: Excluded' : 'Excluded (toggle OFF)';
-    return `<span class="badge b-unk" title="Revolut Ultra ChatGPT Go toggle is currently OFF">${esc(label)}</span>`;
+  function deltaSentence(val, base) {
+    if (!state.showDelta || base == null || val == null) return '';
+    const diff = +(val - base).toFixed(2);
+    if (Math.abs(diff) < 0.01) return '<span class="sl-same">Same as A</span>';
+    return diff < 0
+      ? `<span class="sl-better">${fmtEur(-diff)} less than A</span>`
+      : `<span class="sl-worse">${fmtEur(diff)} more than A</span>`;
   }
 
-  function deltaBadgeHtml(val, baseVal, invertGood = false) {
-    if (!state.showDelta || baseVal == null || val == null) return '';
-    const diff = +(val - baseVal).toFixed(2);
-    if (Math.abs(diff) < 0.01) return '<span class="delta-pill delta-same">±€0.00</span>';
-    const isGood = invertGood ? diff > 0 : diff < 0;
-    const sign = diff > 0 ? '+' : '-';
-    return `<span class="delta-pill ${isGood ? 'delta-cheaper' : 'delta-pricier'}">${sign}${fmtEur(Math.abs(diff))}/mo</span>`;
+  function deltaShort(val, base, higherIsBetter = false) {
+    if (!state.showDelta || base == null || val == null) return '';
+    const diff = +(val - base).toFixed(2);
+    if (Math.abs(diff) < 0.01) return '';
+    const better = higherIsBetter ? diff > 0 : diff < 0;
+    return `<span class="sl-delta ${better ? 'sl-better' : 'sl-worse'}">${diff > 0 ? '+' : '−'}${fmtEur(Math.abs(diff))}</span>`;
   }
 
-  function renderSlotHtml(item, stackIdx, slotIdx) {
-    const { slot, perk, rec, verified, split, rawEur, effEur, channelTip, fallbackRec } = item;
-    const tiers = getTiersForBrand(slot.co);
-    const planLabel = perk ? perk.plan_name : `${slot.co} ${slot.tier.replace('_', ' ')}`;
+  function renderSlotRow(item, stackIdx, slotIdx) {
+    const { slot, rec, verified, split, rawEur, effEur, channelTip, fallbackRec } = item;
+    const key = `${stackIdx}:${slotIdx}`;
+    const open = state.openRows.has(key);
+    const ids = `data-stack="${stackIdx}" data-slot="${slotIdx}"`;
 
-    const perkTags = [];
-    if (perk) {
-      if (perk.storage_tb > 0) perkTags.push({ label: `${perk.storage_tb} TB`, cls: '' });
-      if (perk.flow_credits_monthly > 0) perkTags.push({ label: `${perk.flow_credits_monthly.toLocaleString()} Flow`, cls: '' });
-      if (perk.gcp_credits_usd > 0) perkTags.push({ label: `${fmtEur(perk.gcp_credits_usd * EUR_PER_USD)} Cloud`, cls: '', title: 'Google Cloud / Developer Program credits (12-mo rolling, manager-only)' });
-      if (perk.api_credits_usd > 0) perkTags.push({ label: `${fmtEur(perk.api_credits_usd * EUR_PER_USD)} API eq.`, cls: '', title: 'Monthly Console API credits (no rollover)' });
-      if ((perk.coding_tools || []).includes('Claude Duet')) {
-        perkTags.push({ label: 'Claude Duet', cls: 'perk-proactive', title: 'Proactive background cloud agent (excluded in EEA/UK/CH at Dec 2026 launch)' });
-      }
-      if ((perk.coding_tools || []).includes('ChatGPT Dots')) {
-        perkTags.push({ label: 'ChatGPT Dots', cls: 'perk-proactive', title: 'Always-on background cloud agents' });
-      }
-      const stackYtOn = ytIncluded(state.stacks[stackIdx]);
-      if (perk.youtube_benefit === 'yt_premium_family_6p' && !stackYtOn) {
-        perkTags.push({ label: slot.iso2 === STANDING_YT.iso2 ? 'YT Family (replaces PL YT)' : 'YT Family (active)', cls: '', title: 'PL YT Family is removed from this stack. This plan provides YouTube Premium Family.' });
-      } else if (perk.youtube_benefit === 'yt_premium_family_6p') {
-        perkTags.push({ label: 'YT Family (€0 extra)', cls: 'perk-redundant', title: 'Already covered by standing Poland YT Premium Family — €0 incremental YT savings' });
-      } else if (perk.youtube_benefit === 'yt_premium_lite_1p' && !stackYtOn) {
-        perkTags.push({ label: 'YT Lite (1p)', cls: '', title: 'PL YT Family is removed from this stack. This plan provides YouTube Premium Lite for 1 person only.' });
-      } else if (perk.youtube_benefit === 'yt_premium_lite_1p') {
-        perkTags.push({ label: 'YT Lite (€0 extra)', cls: 'perk-redundant', title: 'Already covered by standing Poland YT Premium Family — €0 incremental YT savings' });
-      }
-      perkTags.push({ label: perk.context_window_tokens >= 1000000 ? '1M ctx' : `${Math.round(perk.context_window_tokens / 1000)}K ctx`, cls: '' });
+    const meta = [COUNTRY_NAME.get(slot.iso2) || slot.iso2, chLabel(slot.ch), cyLabel(slot.cy)];
+    if (split > 1) meta.push(`shared by ${split}`);
+    const price = verified
+      ? `${fmtEur(effEur)}${split > 1 ? `<small>of ${fmtEur(rawEur)}</small>` : ''}`
+      : '<span class="sl-worse">No price</span>';
+
+    let hint = '';
+    if (!verified) {
+      hint = `<div class="sl-row-hint warn">No verified price for this choice.${fallbackRec
+        ? ` <button class="sl-btn" data-action="fix-slot" ${ids} data-ch="${fallbackRec.ch}" data-cy="${fallbackRec.cy}">Use ${chLabel(fallbackRec.ch)} ${cyLabel(fallbackRec.cy).toLowerCase()} (${fmtEur(fallbackRec.eur)})</button>`
+        : ''}</div>`;
+    } else if (channelTip) {
+      hint = `<div class="sl-row-hint">${fmtEur(channelTip.save)} cheaper on ${chLabel(channelTip.ch)}. <button class="sl-btn" data-action="use-alt-ch" ${ids} data-ch="${channelTip.ch}">Switch</button></div>`;
     }
 
-    const tierOpts = tiers.map(t => {
-      const tp = PERKS[`${slot.co}|${t}`];
-      const lbl = tp ? tp.plan_name : (TIER_LABELS[t] || t);
-      return `<option value="${t}" ${slot.tier === t ? 'selected' : ''}>${esc(lbl)}</option>`;
-    }).join('');
-
-    const countryOpts = COUNTRIES.map(c =>
-      `<option value="${c.i}" ${slot.iso2 === c.i ? 'selected' : ''}>${esc(c.c)} (${c.i})</option>`
-    ).join('');
-
-    const webRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|web|${slot.cy}`);
-    const iosRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|ios_app_store|${slot.cy}`);
-    const webHint = (webRec && webRec.st === 'VERIFIED') ? ` (${fmtEur(webRec.eur)})` : ' (N/A)';
-    const iosHint = (iosRec && iosRec.st === 'VERIFIED') ? ` (${fmtEur(iosRec.eur)})` : ' (N/A)';
-
-    const moRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|${slot.ch}|monthly`);
-    const anRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|${slot.ch}|annual`);
-    const moHint = (moRec && moRec.st === 'VERIFIED') ? ` (${fmtEur(moRec.eur)}/mo)` : ' (N/A)';
-    const anHint = (anRec && anRec.st === 'VERIFIED') ? ` (${fmtEur(anRec.eur)}/mo)` : ' (N/A)';
-
-    const splitHtml = slot.co === 'Google'
-      ? `<select data-sfield="split" data-stack="${stackIdx}" data-slot="${slotIdx}">
-          ${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${split === n ? 'selected' : ''}>÷${n} ${n === 1 ? '(solo)' : 'users'}</option>`).join('')}
-        </select>`
-      : `<select disabled title="Only Google AI plans support 1–6 family sharing"><option>1 seat (no split)</option></select>`;
+    let editor = '';
+    if (open) {
+      const opt = (v, cur, label) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+      const priceHint = (ch, cy) => {
+        const r = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|${ch}|${cy}`);
+        return (r && r.st === 'VERIFIED') ? ` · ${fmtEur(r.eur)}` : ' · no price';
+      };
+      const tierOpts = getTiersForBrand(slot.co).map(t => opt(t, slot.tier, planName(slot.co, t))).join('');
+      const countryOpts = COUNTRIES.map(c => opt(c.i, slot.iso2, c.c)).join('');
+      const splitSel = slot.co === 'Google'
+        ? `<select id="sl-f-${key}-split" data-sfield="split" ${ids}>${[1, 2, 3, 4, 5, 6].map(n => opt(String(n), String(split), n === 1 ? 'Just me' : `${n} people`)).join('')}</select>`
+        : `<select id="sl-f-${key}-split" disabled title="Only Google AI plans can be shared with family"><option>Just me</option></select>`;
+      const flag = rec && rec.fl && rec.fl.length ? ` · <span title="Automated sanity flag: ${esc(rec.fl.join(', '))}">check price ⚠</span>` : '';
+      editor = `
+        <div class="sl-editor">
+          <div class="sl-field"><label for="sl-f-${key}-co">Provider</label>
+            <select id="sl-f-${key}-co" data-sfield="co" ${ids}>${['Google', 'OpenAI', 'Anthropic'].map(b => opt(b, slot.co, b)).join('')}</select></div>
+          <div class="sl-field"><label for="sl-f-${key}-tier">Plan</label>
+            <select id="sl-f-${key}-tier" data-sfield="tier" ${ids}>${tierOpts}</select></div>
+          <div class="sl-field"><label for="sl-f-${key}-iso2">Country</label>
+            <select id="sl-f-${key}-iso2" data-sfield="iso2" ${ids}>${countryOpts}</select></div>
+          <div class="sl-field"><label for="sl-f-${key}-ch">Store</label>
+            <select id="sl-f-${key}-ch" data-sfield="ch" ${ids}>${opt('web', slot.ch, 'Web' + priceHint('web', slot.cy))}${opt('ios_app_store', slot.ch, 'Apple iOS' + priceHint('ios_app_store', slot.cy))}</select></div>
+          <div class="sl-field"><label for="sl-f-${key}-cy">Billing</label>
+            <select id="sl-f-${key}-cy" data-sfield="cy" ${ids}>${opt('monthly', slot.cy, 'Monthly' + priceHint(slot.ch, 'monthly'))}${opt('annual', slot.cy, 'Annual' + priceHint(slot.ch, 'annual'))}</select></div>
+          <div class="sl-field"><label for="sl-f-${key}-split">Shared by</label>${splitSel}</div>
+          <div class="sl-editor-foot">
+            <span class="sl-local num">${verified ? `${esc(fmtLocal(rec.cur, rec.lp))} · ${taxLabel(rec.tx)}${flag}` : (rec ? esc(rec.st) : 'No record')}</span>
+            <span>
+              <button class="sl-btn" data-action="cheapest-slot" ${ids} title="Pick the cheapest verified country and store for this plan">Cheapest country</button>
+              <button class="sl-btn sl-btn-danger" data-action="remove-slot" ${ids}>Remove</button>
+            </span>
+          </div>
+        </div>`;
+    }
 
     return `
-      <div class="stack-slot co-${slot.co}">
-        <div class="slot-top">
-          <div class="slot-title">
-            ${coBadge(slot.co)}
-            <span>${esc(planLabel)}</span>
-          </div>
-          <div class="slot-price-group">
-            <div class="slot-price num">
-              ${verified
-                ? (split > 1
-                    ? `<span style="color:var(--ok)">${fmtEur(effEur)}</span><span class="muted" style="font-size:10.5px;font-weight:500">/mo (÷${split} of ${fmtEur(rawEur)})</span>`
-                    : `${fmtEur(rawEur)}<span class="muted" style="font-size:10.5px;font-weight:500">/mo</span>`)
-                : '<span style="color:var(--danger);font-size:12px;">Unavailable</span>'}
-            </div>
-            <button class="btn-xs" title="Switch to cheapest verified country & channel globally" data-action="cheapest-slot" data-stack="${stackIdx}" data-slot="${slotIdx}">⚡</button>
-            <button class="btn-xs btn-danger" title="Remove slot" data-action="remove-slot" data-stack="${stackIdx}" data-slot="${slotIdx}">✕</button>
-          </div>
-        </div>
-
-        <div class="slot-grid">
-          <div class="slot-field">
-            <label>Brand</label>
-            <select data-sfield="co" data-stack="${stackIdx}" data-slot="${slotIdx}">
-              ${['Google', 'OpenAI', 'Anthropic'].map(b => `<option value="${b}" ${slot.co === b ? 'selected' : ''}>${b}</option>`).join('')}
-            </select>
-          </div>
-          <div class="slot-field">
-            <label>Tier</label>
-            <select data-sfield="tier" data-stack="${stackIdx}" data-slot="${slotIdx}">${tierOpts}</select>
-          </div>
-          <div class="slot-field">
-            <label>Country</label>
-            <select data-sfield="iso2" data-stack="${stackIdx}" data-slot="${slotIdx}">${countryOpts}</select>
-          </div>
-          <div class="slot-field">
-            <label>Channel</label>
-            <select data-sfield="ch" data-stack="${stackIdx}" data-slot="${slotIdx}">
-              <option value="web" ${slot.ch === 'web' ? 'selected' : ''}>Web${webHint}</option>
-              <option value="ios_app_store" ${slot.ch === 'ios_app_store' ? 'selected' : ''}>Apple iOS${iosHint}</option>
-            </select>
-          </div>
-          <div class="slot-field">
-            <label>Cycle</label>
-            <select data-sfield="cy" data-stack="${stackIdx}" data-slot="${slotIdx}">
-              <option value="monthly" ${slot.cy === 'monthly' ? 'selected' : ''}>Monthly${moHint}</option>
-              <option value="annual" ${slot.cy === 'annual' ? 'selected' : ''}>Annual${anHint}</option>
-            </select>
-          </div>
-          <div class="slot-field">
-            <label>Family Split</label>
-            ${splitHtml}
-          </div>
-        </div>
-
-        <div class="slot-meta">
-          ${verified
-            ? `<span class="num muted"><strong>${fmtLocal(rec.cur, rec.lp)}</strong></span>${chBadge(rec.ch)}${taxBadge(rec.tx)}${flagBadge(rec.fl)}`
-            : `<span class="badge b-unk">${rec ? esc(rec.st) : 'NO RECORD'}</span>`}
-          ${perkTags.map(t => `<span class="perk-tag ${t.cls || ''}"${t.title ? ` title="${esc(t.title)}"` : ''}>${esc(t.label)}</span>`).join('')}
-          ${channelTip ? `<button class="slot-tip-btn" data-action="use-alt-ch" data-stack="${stackIdx}" data-slot="${slotIdx}" data-ch="${channelTip.ch}">💡 Save ${fmtEur(channelTip.save)} on ${channelTip.ch === 'web' ? 'Web' : 'iOS'}</button>` : ''}
-          ${!verified && fallbackRec ? `<button class="slot-fix-btn" data-action="fix-slot" data-stack="${stackIdx}" data-slot="${slotIdx}" data-ch="${fallbackRec.ch}" data-cy="${fallbackRec.cy}">Fix → ${fallbackRec.ch === 'web' ? 'Web' : 'iOS'} ${fallbackRec.cy} (${fmtEur(fallbackRec.eur)})</button>` : ''}
-        </div>
-      </div>
-    `;
+      <div class="sl-row${open ? ' open' : ''}">
+        <button class="sl-row-main" data-action="toggle-row" ${ids} aria-expanded="${open}">
+          <span class="sl-dot co-${esc(slot.co)}" aria-hidden="true"></span>
+          <span class="sl-row-text">
+            <div class="sl-row-title">${esc(planName(slot.co, slot.tier))}</div>
+            <div class="sl-row-meta">${esc(meta.join(' · '))}</div>
+          </span>
+          <span class="sl-row-price num">${price}</span>
+          <span class="sl-chev" aria-hidden="true">›</span>
+        </button>
+        ${hint}
+        ${editor}
+      </div>`;
   }
 
   function renderStackColumns(metricsList) {
     const container = document.getElementById('stackColumns');
-    const baseEff = metricsList[0]?.effMonthlyEur ?? null;
-    const baseCredits = metricsList[0]?.combinedCreditsEur ?? null;
+    const vis = visibleIdx();
+    const baseEff = metricsList[0] ? metricsList[0].effMonthlyEur : null;
+    const fullyPriced = (m) => m.verifiedCount > 0 && m.unverifiedCount === 0;
+    const priced = vis.filter(i => fullyPriced(metricsList[i]));
+    const minEff = priced.length > 1 ? Math.min(...priced.map(i => metricsList[i].effMonthlyEur)) : null;
 
-    const visibleIndices = state.showC ? [0, 1, 2] : [0, 1];
-    container.innerHTML = visibleIndices.map(idx => {
+    container.innerHTML = vis.map(idx => {
       const stack = state.stacks[idx];
       const m = metricsList[idx];
-      const cloneTargets = [0, 1, 2].filter(j => j !== idx && (j !== 2 || state.showC));
-      const cloneBtns = cloneTargets.map(j =>
-        `<button class="btn-xs" data-action="clone-stack" data-from="${idx}" data-to="${j}" title="Clone Stack ${stack.id} into Stack ${state.stacks[j].id}">Clone → ${state.stacks[j].id}</button>`
-      ).join('');
+      const isBest = minEff != null && fullyPriced(m) && m.effMonthlyEur === minEff;
+      const copyTargets = vis.filter(j => j !== idx);
 
-      const deltaHtml = idx > 0 ? deltaBadgeHtml(m.effMonthlyEur, baseEff, false) : '';
-      const creditsDeltaHtml = idx > 0 ? deltaBadgeHtml(m.combinedCreditsEur, baseCredits, true) : '';
+      const menu = `
+        <select class="sl-menu" data-stack-menu="${idx}" aria-label="Actions for Stack ${stack.id}">
+          <option value="">Actions</option>
+          <optgroup label="Load a preset">
+            ${PRESETS.map(p => `<option value="preset:${p.id}">${esc(p.short)}</option>`).join('')}
+          </optgroup>
+          <optgroup label="This stack">
+            ${copyTargets.map(j => `<option value="copy:${j}">Copy to Stack ${state.stacks[j].id}</option>`).join('')}
+            <option value="optimize">Use cheapest countries</option>
+            <option value="clear">Remove all plans</option>
+          </optgroup>
+        </select>`;
 
-      const codingItems = [
-        ['Anthropic', 'Claude Code', m.brandBestTier.Anthropic],
-        ['OpenAI', 'Codex', m.brandBestTier.OpenAI],
-        ['Google', 'Antigravity', m.brandBestTier.Google]
-      ].map(([co, name, tier]) => {
-        const covered = !!tier;
-        const sub = covered ? esc(tier.replace('_Appendix', '').replace('_', ' ')) : 'Not in stack';
-        return `<div class="coding-pill ${covered ? 'covered' : ''}"><div>${name}</div><div style="font-size:10px;opacity:0.85">${sub}</div></div>`;
-      }).join('');
+      const sub = [`${fmtEur(m.effAnnualEur)}/yr`];
+      if (m.includeYt) sub.push(`AI ${fmtEur(m.aiEffMonthlyEur)} + YouTube ${fmtEur(m.baselineAppliedEur)}`);
+      if (m.unverifiedCount) sub.push(plural(m.unverifiedCount, 'plan without price', 'plans without price'));
 
-      const proactiveItems = [
-        ['Claude Duet', m.hasClaudeDuet, m.hasClaudeDuet ? 'Active · excl. EEA/UK/CH' : 'Not in stack'],
-        ['ChatGPT Dots', m.hasChatgptDots, m.hasChatgptDots ? 'Always-on Cloud Dots' : 'Not in stack']
-      ].map(([name, covered, sub]) =>
-        `<div class="coding-pill ${covered ? 'covered' : ''}"><div>${name}</div><div style="font-size:10px;opacity:0.85">${esc(sub)}</div></div>`
-      ).join('');
+      let ytSmall;
+      if (m.includeYt) {
+        ytSmall = m.ytFamilyInPl
+          ? '<small class="warn">Your Google AI Ultra in Poland already includes it.</small>'
+          : `<small>${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo · ${STANDING_YT.familySlots} seats</small>`;
+      } else {
+        ytSmall = m.ytFamilyInPl
+          ? '<small>Covered by Google AI Ultra (Poland).</small>'
+          : '<small>Not counted in this stack.</small>';
+      }
 
-      const alertsHtml = [
-        ...m.synergies.map(s => `<div class="stack-alert synergy">✓ ${esc(s)}</div>`),
-        ...m.warnings.map(w => `<div class="stack-alert warn">⚠ ${esc(w)}</div>`)
-      ].join('');
-
-      const kpiCostLabel = m.includeYt ? 'Total Out-of-Pocket (Eff./User)' : 'AI Plans Subtotal (Eff./User)';
-      const ytToggleBtn = m.includeYt
-        ? `<button class="btn-xs stack-yt-btn${m.ytFamilyInPl ? ' btn-suggest' : ''}" data-action="toggle-yt" data-stack="${idx}" title="Remove the PL YouTube Premium Family cost from Stack ${stack.id} only">✕ Remove PL YT Family</button>`
-        : `<button class="btn-xs stack-yt-btn" data-action="toggle-yt" data-stack="${idx}" title="Add the PL YouTube Premium Family cost to Stack ${stack.id} only">+ Add PL YT Family (${fmtEur(m.baselineFullEur)})</button>`;
-      const kpiCostSub = m.includeYt
-        ? `<div class="stack-cost-breakdown num"><span>AI ${fmtEur(m.aiEffMonthlyEur)}</span><span>+</span><span>YT PL ${fmtEur(m.baselineAppliedEur)}</span><span>=</span><strong>${fmtEur(m.effMonthlyEur)}/mo</strong></div>
-           <div class="stack-kpi-sub num">${fmtEur(m.effAnnualEur)}/yr · Raw unsplit ${fmtEur(m.rawMonthlyEur)}/mo</div>`
-        : `<div class="stack-kpi-sub num">${fmtEur(m.aiEffAnnualEur)}/yr · Raw ${fmtEur(m.aiRawMonthlyEur)}/mo (PL YT ${fmtEur(m.baselineFullEur)} removed)</div>`;
+      const notes = [
+        ...m.warnings.map(t => ({ t, kind: 'warn' })),
+        ...m.synergies.map(t => ({ t, kind: 'good' }))
+      ];
+      const noteSummary = [
+        m.warnings.length ? plural(m.warnings.length, 'warning', 'warnings') : '',
+        m.synergies.length ? plural(m.synergies.length, 'benefit', 'benefits') : ''
+      ].filter(Boolean).join(' · ');
+      const notesHtml = notes.length ? `
+        <details class="sl-disclosure" data-notes="${idx}" ${state.openNotes.has(idx) ? 'open' : ''}>
+          <summary>${noteSummary}</summary>
+          <ul class="sl-note-list">
+            ${notes.map(n => {
+              const [title, body] = splitNote(n.t);
+              return `<li class="sl-note ${n.kind}"><span class="sl-note-icon" aria-hidden="true">${n.kind === 'warn' ? '!' : '✓'}</span><span>${title ? `<strong>${esc(title)}</strong>` : ''}<span class="sl-note-body">${esc(body)}</span></span></li>`;
+            }).join('')}
+          </ul>
+        </details>` : '';
 
       return `
-        <div class="stack-card stack-${stack.id}">
-          <div class="stack-head">
-            <div class="stack-head-left">
-              <div class="stack-letter stack-letter-${stack.id}">${stack.id}</div>
-              <input type="text" class="stack-title-input" data-stack-name="${idx}" value="${esc(stack.name)}" aria-label="Stack ${stack.id} name" />
-            </div>
-            <div class="stack-actions">
-              ${cloneBtns}
-              <button class="btn-xs" data-action="optimize-stack" data-stack="${idx}" title="Pick cheapest verified country & channel globally for every slot">⚡ Optimize Geo</button>
-              <button class="btn-xs btn-danger" data-action="clear-stack" data-stack="${idx}" title="Clear all slots">Clear</button>
-            </div>
+        <article class="sl-card" aria-label="Stack ${stack.id}">
+          <div class="sl-card-head">
+            <span class="sl-letter sl-letter-${stack.id}" aria-hidden="true">${stack.id}</span>
+            <input type="text" class="sl-name" data-stack-name="${idx}" value="${esc(stack.name)}" aria-label="Stack ${stack.id} name" />
+            ${menu}
           </div>
 
-          <div class="stack-kpi-strip">
-            <div class="stack-kpi-box">
-              <div class="stack-kpi-label">${kpiCostLabel}</div>
-              <div class="stack-kpi-val num"><span>${fmtEur(m.effMonthlyEur)}</span><span class="muted" style="font-size:11px;font-weight:600">/mo</span>${deltaHtml}</div>
-              ${kpiCostSub}
-              <div class="stack-yt-toggle">${ytToggleBtn}</div>
-            </div>
-            <div class="stack-kpi-box">
-              <div class="stack-kpi-label">Dev &amp; Cloud Credits</div>
-              <div class="stack-kpi-val num"><span>${fmtEur(m.combinedCreditsEur)}</span><span class="muted" style="font-size:11px;font-weight:600">/mo eq.</span>${creditsDeltaHtml}</div>
-              <div class="stack-kpi-sub num">Cloud ${fmtEur(m.gcpCreditsEur)} + API ${fmtEur(m.apiCreditsEur)} · Net: <strong>${fmtSignedEur(m.netAfterCreditsEur)}/mo</strong></div>
-            </div>
-            <div class="stack-kpi-box">
-              <div class="stack-kpi-label">Storage &amp; Video</div>
-              <div class="stack-kpi-val num">${m.storageTb} TB <span class="muted" style="font-size:12px;font-weight:600">· ${m.flowCredits.toLocaleString()} Flow</span></div>
-              <div class="stack-kpi-sub">${m.hasVeoLiteFree ? '+ Unlimited 0-credit Veo 3.1 Lite' : (m.flowCredits > 0 ? 'Monthly Flow/Veo studio credits' : 'No cloud storage / Flow included')}</div>
-            </div>
-            <div class="stack-kpi-box">
-              <div class="stack-kpi-label">YouTube &amp; Revolut Perks</div>
-              <div class="stack-kpi-val" style="font-size:12.5px;gap:4px;">
-                <div class="stack-perk-line">${ytDisplay(m)}</div>
-                <div class="stack-perk-line">${revolutGoDisplay(m, true)}</div>
-              </div>
-              <div class="stack-kpi-sub">${m.includeYt ? (m.ytBest !== 'none' ? 'YT covered by PL Family' : `PL YT (${STANDING_YT.familySlots}p) included`) : (m.ytBest === 'yt_premium_family_6p' ? 'YT Family via Google plan' : 'No YT Family in stack')} · ${m.revolutGoStatus === 'active_free' ? 'ChatGPT Go €0 cost' : (m.revolutGoStatus === 'superseded' ? 'Paid OpenAI supersedes Go' : 'Revolut Go OFF')} · ${m.maxFamilySeats > 1 ? `Up to ${m.maxFamilySeats} Google seats` : '1 seat/sub'}</div>
-            </div>
+          <div class="sl-total">
+            <div class="sl-total-val num">${fmtEur(m.effMonthlyEur)}<small>/mo per user</small>${isBest ? '<span class="sl-tag-best">Lowest</span>' : ''}</div>
+            <div class="sl-total-delta">${idx > 0 ? deltaSentence(m.effMonthlyEur, baseEff) : ''}</div>
+            <div class="sl-total-sub num">${sub.join(' · ')}</div>
           </div>
 
-          <div class="stack-slots">
+          <div class="sl-plans">
             ${m.resolved.length
-              ? m.resolved.map((item, sIdx) => renderSlotHtml(item, idx, sIdx)).join('')
-              : `<div class="muted" style="text-align:center;padding:18px;border:1px dashed var(--border);border-radius:10px;">No subscriptions in Stack ${stack.id}. Click <strong>+ Add Subscription Slot</strong> or pick a Preset above.</div>`}
+              ? m.resolved.map((item, sIdx) => renderSlotRow(item, idx, sIdx)).join('')
+              : '<div class="sl-empty">No plans yet. Add a plan, or load a preset from Actions.</div>'}
           </div>
+          <button class="sl-btn sl-add" data-action="add-slot" data-stack="${idx}">+ Add plan</button>
 
-          <button class="btn" style="width:100%;" data-action="add-slot" data-stack="${idx}">+ Add Subscription Slot</button>
+          <label class="sl-yt">
+            <span class="sl-yt-text">YouTube Premium Family (PL) · ${fmtEur(m.baselineFullEur)}/mo${ytSmall}</span>
+            <span class="sl-switch"><input type="checkbox" role="switch" data-yt-switch="${idx}" ${m.includeYt ? 'checked' : ''} aria-label="Count YouTube Premium Family in Stack ${stack.id}" /></span>
+          </label>
 
-          <div class="coding-meter">
-            <div class="coding-meter-head">
-              <span>Coding &amp; Proactive Agents</span>
-              <span class="badge ${m.codingCovered === 3 ? 'b-inc' : (m.codingCovered >= 2 ? 'b-Medium' : 'b-unk')}">${m.codingCovered} / 3 Coding Ecosystems</span>
-            </div>
-            <div class="coding-pills">${codingItems}</div>
-            <div class="proactive-pills">${proactiveItems}</div>
-          </div>
-
-          ${alertsHtml ? `<div class="stack-alerts">${alertsHtml}</div>` : ''}
-        </div>
-      `;
+          ${notesHtml}
+        </article>`;
     }).join('');
   }
 
-  function truncText(s, maxLen) {
-    const str = String(s || '').trim();
-    return str.length > maxLen ? str.slice(0, maxLen - 1).trimEnd() + '…' : str;
-  }
-
-  function renderSvgCharts(metricsList) {
-    const activeIndices = state.showC ? [0, 1, 2] : [0, 1];
-    const active = activeIndices.map(i => ({ stack: state.stacks[i], m: metricsList[i] }));
-    const colors = { A: 'var(--accent)', B: 'var(--openai)', C: 'var(--anthropic)' };
-
-    // 1. Out-of-Pocket (AI + Standing PL YT) vs. Dev & Cloud Credits Grouped Horizontal Bar Chart
-    const maxCost = Math.max(
-      50,
-      ...active.flatMap(x => [
-        x.m.effMonthlyEur,
-        x.m.combinedCreditsEur,
-        Math.max(0, x.m.netAfterCreditsEur)
-      ])
-    );
-    const rowH = 78;
-    const svgH1 = 30 + active.length * rowH + 18;
-    const labelW = 180;
-    const plotW = 260;
-    const valW = 260;
-    const totalW = labelW + plotW + valW;
-
-    let bars1 = '';
-    active.forEach((x, idx) => {
-      const y0 = 28 + idx * rowH;
-      const wAi = x.m.aiEffMonthlyEur > 0 ? Math.max(2, (x.m.aiEffMonthlyEur / maxCost) * plotW) : 0;
-      const wYt = x.m.baselineAppliedEur > 0 ? Math.max(2, (x.m.baselineAppliedEur / maxCost) * plotW) : 0;
-      const wTot = wAi + wYt;
-
-      const wGcp = x.m.gcpCreditsEur > 0 ? Math.max(2, (x.m.gcpCreditsEur / maxCost) * plotW) : 0;
-      const wApi = x.m.apiCreditsEur > 0 ? Math.max(2, (x.m.apiCreditsEur / maxCost) * plotW) : 0;
-      const wCred = Math.max(2, wGcp + wApi);
-
-      const netPos = Math.max(0, x.m.netAfterCreditsEur);
-      const wNet = x.m.netAfterCreditsEur > 0 ? Math.max(2, (netPos / maxCost) * plotW) : 2;
-      const titleStr = `Stack ${x.stack.id}: ${truncText(x.stack.name, 19)}`;
-
-      const totLabel = x.m.baselineAppliedEur > 0
-        ? `Total ${fmtEur(x.m.effMonthlyEur)} (AI ${fmtEur(x.m.aiEffMonthlyEur)} + YT ${fmtEur(x.m.baselineAppliedEur)})`
-        : `AI ${fmtEur(x.m.aiEffMonthlyEur)} (YT excl.)`;
-      const credLabel = `Credits ${fmtEur(x.m.combinedCreditsEur)} (Cloud ${fmtEur(x.m.gcpCreditsEur)} + API ${fmtEur(x.m.apiCreditsEur)})`;
-      const netLabel = `Net After Credits ${fmtSignedEur(x.m.netAfterCreditsEur)}/mo`;
-
-      bars1 += `
-        <text x="4" y="${y0 + 18}" font-size="11.5" font-weight="700" fill="var(--text)">${esc(titleStr)}</text>
-        <text x="4" y="${y0 + 34}" font-size="10.5" fill="var(--text-subtle)">${x.stack.slots.length} slot(s) · ${esc(truncText(x.m.countriesUsed.join('/') || '—', 20))}</text>
-        ${wAi > 0 ? `<rect x="${labelW}" y="${y0 + 4}" width="${wAi.toFixed(1)}" height="14" rx="3" fill="${colors[x.stack.id]}"></rect>` : ''}
-        ${wYt > 0 ? `<rect x="${(labelW + wAi).toFixed(1)}" y="${y0 + 4}" width="${wYt.toFixed(1)}" height="14" rx="3" fill="var(--warn)" opacity="0.88"></rect>` : ''}
-        <text x="${(labelW + Math.max(2, wTot) + 6).toFixed(1)}" y="${y0 + 15}" font-size="10.5" font-weight="700" fill="var(--text)">${esc(totLabel)}</text>
-        ${wGcp > 0 ? `<rect x="${labelW}" y="${y0 + 23}" width="${wGcp.toFixed(1)}" height="12" rx="3" fill="var(--google)"></rect>` : ''}
-        ${wApi > 0 ? `<rect x="${(labelW + wGcp).toFixed(1)}" y="${y0 + 23}" width="${wApi.toFixed(1)}" height="12" rx="3" fill="var(--ok)"></rect>` : ''}
-        ${wGcp === 0 && wApi === 0 ? `<rect x="${labelW}" y="${y0 + 23}" width="2" height="12" rx="1" fill="var(--border)"></rect>` : ''}
-        <text x="${(labelW + wCred + 6).toFixed(1)}" y="${y0 + 33}" font-size="10.5" font-weight="600" fill="var(--ok)">${esc(credLabel)}</text>
-        <rect x="${labelW}" y="${y0 + 40}" width="${wNet.toFixed(1)}" height="11" rx="3" fill="${x.m.netAfterCreditsEur <= 0 ? 'var(--ok)' : 'var(--text-subtle)'}" opacity="0.55"></rect>
-        <text x="${(labelW + wNet + 6).toFixed(1)}" y="${y0 + 49}" font-size="10.5" fill="var(--text-muted)">${esc(netLabel)}</text>
-        <line x1="0" y1="${y0 + 66}" x2="${totalW}" y2="${y0 + 66}" stroke="var(--border)" stroke-dasharray="3,3"></line>
-      `;
-    });
-
-    document.getElementById('stackCostSvg').innerHTML = `
-      <svg viewBox="0 0 ${totalW} ${svgH1}" role="img" aria-label="Monthly Out-of-Pocket vs Dev and Cloud Credits Chart">
-        <g font-size="10.5" fill="var(--text-subtle)">
-          <rect x="${labelW}" y="4" width="10" height="10" rx="2" fill="var(--accent)"></rect>
-          <text x="${labelW + 14}" y="13">AI Subtotal</text>
-          <rect x="${labelW + 86}" y="4" width="10" height="10" rx="2" fill="var(--warn)" opacity="0.88"></rect>
-          <text x="${labelW + 100}" y="13">Standing PL YT</text>
-          <rect x="${labelW + 194}" y="4" width="10" height="10" rx="2" fill="var(--google)"></rect>
-          <text x="${labelW + 208}" y="13">Cloud Credits</text>
-          <rect x="${labelW + 292}" y="4" width="10" height="10" rx="2" fill="var(--ok)"></rect>
-          <text x="${labelW + 306}" y="13">AI API Credits</text>
-          <rect x="${labelW + 394}" y="4" width="10" height="10" rx="2" fill="var(--text-subtle)" opacity="0.55"></rect>
-          <text x="${labelW + 408}" y="13">Net After Credits</text>
-        </g>
-        ${bars1}
-      </svg>
-    `;
-
-    // 2. Normalized Capability & Resource Bars (0-100%)
-    const dims = [
-      { label: 'Coding Agents (/3)', fn: m => (m.codingCovered / 3) * 100, fmt: m => `${m.codingCovered}/3` },
-      { label: 'Cloud Storage (30 TB)', fn: m => Math.min(100, (m.storageTb / 30) * 100), fmt: m => `${m.storageTb} TB` },
-      { label: 'Flow Credits (25K)', fn: m => Math.min(100, (m.flowCredits / 25000) * 100), fmt: m => m.flowCredits.toLocaleString() },
-      { label: 'Cloud+API Credits (€735)', fn: m => Math.min(100, (m.combinedCreditsEur / (800 * EUR_PER_USD)) * 100), fmt: m => fmtEur(m.combinedCreditsEur) },
-      { label: 'Family Seats (/6)', fn: m => (m.maxFamilySeats / 6) * 100, fmt: m => `${m.maxFamilySeats} seats` }
-    ];
-    const dRowH = 44;
-    const svgH2 = 28 + dims.length * dRowH + 10;
-    const dLabelW = 158;
-    const dPlotW = 222;
-    const dValW = 300;
-    const dTotalW = dLabelW + dPlotW + dValW;
-    const barH = Math.max(7, Math.floor(26 / active.length));
-
-    let bars2 = '';
-    dims.forEach((d, dIdx) => {
-      const y0 = 26 + dIdx * dRowH;
-      bars2 += `<text x="4" y="${y0 + 18}" font-size="11.5" font-weight="600" fill="var(--text)">${d.label}</text>`;
-      bars2 += `<rect x="${dLabelW}" y="${y0 + 4}" width="${dPlotW}" height="${active.length * (barH + 2) + 2}" rx="4" fill="var(--surface-2)"></rect>`;
-      active.forEach((x, sIdx) => {
-        const pct = d.fn(x.m);
-        const w = Math.max(2, (pct / 100) * dPlotW);
-        const by = y0 + 6 + sIdx * (barH + 2);
-        bars2 += `<rect x="${dLabelW}" y="${by}" width="${w.toFixed(1)}" height="${barH}" rx="3" fill="${colors[x.stack.id]}"></rect>`;
-      });
-      const summaryTxt = active.map(x => `${x.stack.id}:${d.fmt(x.m)}`).join(' · ');
-      bars2 += `<text x="${dLabelW + dPlotW + 10}" y="${y0 + 18}" font-size="10.5" fill="var(--text-muted)">${esc(summaryTxt)}</text>`;
-    });
-
-    const legend2 = active.map((x, i) => `
-      <rect x="${dLabelW + i * 95}" y="4" width="10" height="10" rx="2" fill="${colors[x.stack.id]}"></rect>
-      <text x="${dLabelW + i * 95 + 14}" y="13">Stack ${x.stack.id}</text>
-    `).join('');
-
-    document.getElementById('stackCapSvg').innerHTML = `
-      <svg viewBox="0 0 ${dTotalW} ${svgH2}" role="img" aria-label="Capability and Resource Coverage Chart">
-        <g font-size="10.5" fill="var(--text-subtle)">${legend2}</g>
-        ${bars2}
-      </svg>
-    `;
-  }
-
-  function renderMatrix(metricsList) {
-    const activeIndices = state.showC ? [0, 1, 2] : [0, 1];
-    const active = activeIndices.map(i => ({ idx: i, stack: state.stacks[i], m: metricsList[i] }));
+  function renderComparison(metricsList) {
+    const vis = visibleIdx();
+    const active = vis.map(i => ({ idx: i, stack: state.stacks[i], m: metricsList[i] }));
     const mA = metricsList[0];
-
-    document.getElementById('stackMatrixMeta').textContent = active.map(x => `Stack ${x.stack.id}: ${x.stack.name}`).join(' vs ');
-    const thead = document.querySelector('#stackMatrixTable thead');
-    const tbody = document.querySelector('#stackMatrixTable tbody');
-
-    thead.innerHTML = `<tr>
-      <th style="width:20%;">Comparison Metric</th>
-      ${active.map(x => `<th><span class="stack-letter stack-letter-${x.stack.id}" style="display:inline-grid;width:20px;height:20px;font-size:11px;margin-right:6px;">${x.stack.id}</span>${esc(x.stack.name)}</th>`).join('')}
-    </tr>`;
-
-    // Determine best numeric winners per metric when >= 2 stacks have slots
-    const bestMin = (getter) => {
-      const vals = active.filter(x => x.m.verifiedCount > 0).map(x => getter(x.m));
-      return vals.length ? Math.min(...vals) : null;
+    const fullyPriced = (m) => m.verifiedCount > 0 && m.unverifiedCount === 0;
+    const priced = active.filter(x => fullyPriced(x.m));
+    const best = (getter, mode) => {
+      if (priced.length < 2) return null;
+      const vals = priced.map(x => getter(x.m));
+      if (vals.every(v => v === vals[0])) return null; // a tie everywhere is not a signal
+      const v = mode === 'min' ? Math.min(...vals) : Math.max(...vals);
+      return (mode === 'max' && v <= 0) ? null : v;
     };
-    const bestMax = (getter) => {
-      const vals = active.filter(x => x.m.verifiedCount > 0).map(x => getter(x.m));
-      return vals.length ? Math.max(...vals) : null;
-    };
-    const minEff = bestMin(m => m.effMonthlyEur);
-    const minAiEff = bestMin(m => m.aiEffMonthlyEur);
-    const maxSto = bestMax(m => m.storageTb);
-    const maxFlow = bestMax(m => m.flowCredits);
-    const maxGcp = bestMax(m => m.gcpCreditsEur);
-    const maxApi = bestMax(m => m.apiCreditsEur);
-    const maxCombinedCred = bestMax(m => m.combinedCreditsEur);
-    const maxCod = bestMax(m => m.codingCovered);
-    const minNet = bestMin(m => m.netAfterCreditsEur);
+    const mark = (x, v, bestV, html) => (bestV != null && fullyPriced(x.m) && v === bestV)
+      ? `<span class="sl-best">${html}</span>` : html;
+    const sub = (t) => (t ? `<span class="sl-cell-sub">${t}</span>` : '');
 
-    const rows = [
-      {
-        label: 'Composition & Geo Mix',
-        render: x => {
-          if (!x.m.resolved.length) return '<span class="muted">Empty stack</span>';
-          return x.m.resolved.map(r => {
-            const sp = r.split > 1 ? ` ÷${r.split}` : '';
-            return `<div style="margin-bottom:3px;">${coBadge(r.slot.co)} <strong>${esc(r.slot.tier.replace('_Appendix', '').replace('_', ' '))}</strong> · ${esc(r.slot.iso2)} (${r.slot.ch === 'web' ? 'Web' : 'iOS'}, ${r.slot.cy}${sp}) <span class="num muted">${r.verified ? fmtEur(r.effEur) : 'N/A'}</span></div>`;
-          }).join('');
-        }
-      },
-      {
-        label: 'AI Plans Subtotal (After Family Split)',
-        cls: x => (x.m.verifiedCount > 0 && x.m.aiEffMonthlyEur === minAiEff && active.length > 1) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${fmtEur(x.m.aiEffMonthlyEur)}</strong> <span class="muted">/ mo (Raw ${fmtEur(x.m.aiRawMonthlyEur)})</span>${x.idx > 0 ? ' ' + deltaBadgeHtml(x.m.aiEffMonthlyEur, mA.aiEffMonthlyEur, false) : ''}`
-      },
-      {
-        label: `Standing YT Premium Family (${STANDING_YT.iso2} · ${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo)`,
-        render: x => x.m.includeYt
-          ? `<strong class="num" style="color:var(--warn)">+ ${fmtEur(x.m.baselineAppliedEur)}</strong> <span class="muted">/ mo (${STANDING_YT.familySlots}p)</span>`
-          : `<span class="muted">Removed from this stack (${fmtEur(x.m.baselineFullEur)}/mo)</span>`
-      },
-      {
-        label: 'Total Out-of-Pocket (Effective / User)',
-        cls: x => (x.m.verifiedCount > 0 && x.m.effMonthlyEur === minEff && active.length > 1) ? 'matrix-best' : '',
-        render: x => {
-          const formula = x.m.includeYt
-            ? `<div class="muted" style="font-size:11px;">${fmtEur(x.m.aiEffMonthlyEur)} AI + ${fmtEur(x.m.baselineAppliedEur)} YT PL (Raw ${fmtEur(x.m.rawMonthlyEur)}/mo)</div>`
-            : `<div class="muted" style="font-size:11px;">AI only · PL YT removed (Raw ${fmtEur(x.m.aiRawMonthlyEur)}/mo)</div>`;
-          return `<strong class="num" style="font-size:14.5px;color:var(--ok)">${fmtEur(x.m.effMonthlyEur)}</strong> <span class="muted">/ mo</span>${x.idx > 0 ? ' ' + deltaBadgeHtml(x.m.effMonthlyEur, mA.effMonthlyEur, false) : ''}${formula}`;
-        }
-      },
-      {
-        label: 'Total Annualized Cost (EUR/yr)',
-        render: x => `<strong class="num">${fmtEur(x.m.effAnnualEur)}</strong> <span class="muted">/ yr (Raw ${fmtEur(x.m.rawAnnualEur)}/yr)</span>`
-      },
-      {
-        label: 'Google Cloud Credits (EUR/mo eq.)',
-        cls: x => (maxGcp > 0 && x.m.gcpCreditsEur === maxGcp) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${fmtEur(x.m.gcpCreditsEur)}</strong> <span class="muted">/ mo eq.</span>${x.m.gcpCreditsEur > 0 ? '<div class="muted" style="font-size:11px;">Google Developer Program (12-mo rolling, manager-only)</div>' : ''}`
-      },
-      {
-        label: 'AI API Credits (EUR/mo eq.)',
-        cls: x => (maxApi > 0 && x.m.apiCreditsEur === maxApi) ? 'matrix-best' : '',
-        render: x => {
-          const parts = ['Anthropic', 'OpenAI']
-            .filter(c => x.m.apiBreakdown[c] > 0)
-            .map(c => `${c}: ${fmtEur(x.m.apiBreakdown[c] * EUR_PER_USD)}`);
-          return `<strong class="num">${fmtEur(x.m.apiCreditsEur)}</strong> <span class="muted">/ mo eq.</span>` +
-            (parts.length ? `<div class="muted" style="font-size:11px;">${esc(parts.join(' + '))} (monthly, no rollover)</div>` : '');
-        }
-      },
-      {
-        label: 'Combined Dev & Cloud Credits (EUR/mo eq.)',
-        cls: x => (maxCombinedCred > 0 && x.m.combinedCreditsEur === maxCombinedCred) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${fmtEur(x.m.combinedCreditsEur)}</strong> <span class="muted">/ mo eq.</span>${x.idx > 0 ? ' ' + deltaBadgeHtml(x.m.combinedCreditsEur, mA.combinedCreditsEur, true) : ''}<div class="muted" style="font-size:11px;">Cloud ${fmtEur(x.m.gcpCreditsEur)} + API ${fmtEur(x.m.apiCreditsEur)}</div>`
-      },
-      {
-        label: 'Net Effective Cost After Credits (EUR/mo)',
-        cls: x => (x.m.verifiedCount > 0 && x.m.netAfterCreditsEur === minNet && active.length > 1) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${fmtSignedEur(x.m.netAfterCreditsEur)}</strong> <span class="muted">/ mo</span>${x.idx > 0 ? ' ' + deltaBadgeHtml(x.m.netAfterCreditsEur, mA.netAfterCreditsEur, false) : ''}`
-      },
-      {
-        label: 'YouTube Premium Status',
-        render: x => ytDisplay(x.m)
-      },
-      {
-        label: 'Revolut Ultra Perk (ChatGPT Go)',
-        cls: x => (active.some(a => a.m.revolutGoStatus === 'active_free') && active.some(a => a.m.revolutGoStatus === 'superseded') && x.m.revolutGoStatus === 'active_free') ? 'matrix-best' : '',
-        render: x => {
-          const sub = x.m.revolutGoStatus === 'active_free'
-            ? `${REVOLUT_GO.promoDurationMonths}-mo Ultra + ${REVOLUT_GO.guestPassMonths}-mo Buddy pass · everyday GPT-6 (no Codex/Dots)`
-            : (x.m.revolutGoStatus === 'superseded'
-              ? `Superseded by paid OpenAI tier (no ${fmtEur(REVOLUT_GO.eurValue)} checkout discount)`
-              : 'Toggle OFF');
-          return `${revolutGoDisplay(x.m, false)}<div class="muted" style="font-size:11px;margin-top:3px;">${esc(sub)}</div>`;
-        }
-      },
-      {
-        label: 'Combined Cloud Storage',
-        cls: x => (maxSto > 0 && x.m.storageTb === maxSto) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${x.m.storageTb} TB</strong>${x.m.googleSlotCount > 1 ? ' <span class="badge b-exc">Non-stacking</span>' : ''}`
-      },
-      {
-        label: 'Monthly Flow / Video Credits',
-        cls: x => (maxFlow > 0 && x.m.flowCredits === maxFlow) ? 'matrix-best' : '',
-        render: x => `<strong class="num">${x.m.flowCredits.toLocaleString()}</strong> <span class="muted">/ mo</span>${x.m.hasVeoLiteFree ? '<div><span class="badge b-inc">+ 0-credit Veo 3.1 Lite</span></div>' : ''}`
-      },
-      {
-        label: 'Coding Agents Covered',
-        cls: x => (maxCod > 0 && x.m.codingCovered === maxCod) ? 'matrix-best' : '',
-        render: x => `<div><strong>${x.m.codingCovered} / 3</strong> <span class="muted">(${x.m.codingToolsList.length} tools)</span></div><div class="muted" style="font-size:11px;">${x.m.codingToolsList.length ? esc(x.m.codingToolsList.join(' · ')) : '—'}</div>`
-      },
-      {
-        label: 'Proactive Agents (Duet & Dots) & Features',
-        render: x => {
-          const duetBadge = x.m.hasClaudeDuet
-            ? '<span class="badge b-Anthropic" title="Proactive cloud VM agent (excluded in EEA/UK/CH at Dec 2026 launch)">✓ Claude Duet</span>'
-            : '<span class="chk-pill">— Claude Duet</span>';
-          const dotsBadge = x.m.hasChatgptDots
-            ? '<span class="badge b-OpenAI" title="Always-on background cloud agents">✓ ChatGPT Dots</span>'
-            : '<span class="chk-pill">— ChatGPT Dots</span>';
-          const otherFeatures = x.m.productFeaturesList.filter(f => !f.includes('Claude Duet') && !f.includes('ChatGPT Dots'));
-          return `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;">${duetBadge}${dotsBadge}</div><div class="muted" style="font-size:11px;">${otherFeatures.length ? esc(otherFeatures.join(' · ')) : '—'}</div>`;
-        }
-      },
-      {
-        label: 'Reasoning & Frontier Models',
-        render: x => `<div class="muted" style="font-size:11.5px;color:var(--text-muted)">${x.m.modelsList.length ? esc(x.m.modelsList.join(', ')) : '—'}</div>`
-      },
-      {
-        label: 'Max Context Window',
-        render: x => `<strong class="num">${x.m.maxContextTokens ? (x.m.maxContextTokens >= 1000000 ? '1M tokens' : `${Math.round(x.m.maxContextTokens / 1000)}K tokens`) : '—'}</strong>`
-      },
-      {
-        label: 'Family Seats Covered',
-        render: x => x.m.maxFamilySeats > 1
-          ? `<span class="badge b-inc">Up to ${x.m.maxFamilySeats} seats (Google Family)</span>`
-          : '<span class="muted">1 seat / subscription</span>'
-      },
-      {
-        label: 'Tax Exposure & Billing Friction',
-        render: x => {
+    // At-a-glance bars
+    const maxV = Math.max(1, ...active.map(x => x.m.effMonthlyEur));
+    document.getElementById('stackBars').innerHTML = active.map(x => {
+      const wAi = (x.m.aiEffMonthlyEur / maxV) * 100;
+      const wYt = (x.m.baselineAppliedEur / maxV) * 100;
+      return `
+        <div class="sl-bar-row">
+          <div class="sl-bar-label"><span class="sl-letter sl-letter-${x.stack.id}" aria-hidden="true">${x.stack.id}</span><span>${esc(x.stack.name)}</span></div>
+          <div class="sl-bar-track" role="img" aria-label="Stack ${x.stack.id}: ${fmtEur(x.m.effMonthlyEur)} per month">
+            <div class="sl-bar-seg" style="width:${wAi}%;background:var(--sl-${x.stack.id.toLowerCase()})"></div>
+            <div class="sl-bar-seg yt" style="width:${wYt}%"></div>
+          </div>
+          <div class="sl-bar-val num">${fmtEur(x.m.effMonthlyEur)}<small> /mo · ${fmtEur(x.m.combinedCreditsEur)} credits</small></div>
+        </div>`;
+    }).join('');
+
+    const minEff = best(m => m.effMonthlyEur, 'min');
+    const minAi = best(m => m.aiEffMonthlyEur, 'min');
+    const minNet = best(m => m.netAfterCreditsEur, 'min');
+    const maxGcp = best(m => m.gcpCreditsEur, 'max');
+    const maxApi = best(m => m.apiCreditsEur, 'max');
+    const maxSto = best(m => m.storageTb, 'max');
+    const maxFlow = best(m => m.flowCredits, 'max');
+    const maxSeats = best(m => m.maxFamilySeats, 'max');
+    const maxCod = best(m => m.codingCovered, 'max');
+    const maxCtx = best(m => m.maxContextTokens, 'max');
+    const ctxLabel = (n) => (n ? (n >= 1000000 ? `${+(n / 1000000).toFixed(1)}M tokens` : `${Math.round(n / 1000)}K tokens`) : '—');
+
+    const groups = [
+      ['Cost per user', [
+        ['Per month', x => mark(x, x.m.effMonthlyEur, minEff, fmtEur(x.m.effMonthlyEur)) + (x.idx > 0 ? deltaShort(x.m.effMonthlyEur, mA.effMonthlyEur) : '')],
+        ['Per year', x => fmtEur(x.m.effAnnualEur)],
+        ['AI plans', x => mark(x, x.m.aiEffMonthlyEur, minAi, fmtEur(x.m.aiEffMonthlyEur)) +
+          sub(x.m.aiRawMonthlyEur !== x.m.aiEffMonthlyEur ? `${fmtEur(x.m.aiRawMonthlyEur)} before family split` : '')],
+        ['YouTube Family (PL)', x => x.m.includeYt ? fmtEur(x.m.baselineAppliedEur) : '<span class="sl-muted">Not counted</span>']
+      ]],
+      ['Credits (EUR per month, equivalent)', [
+        ['Google Cloud', x => mark(x, x.m.gcpCreditsEur, maxGcp, fmtEur(x.m.gcpCreditsEur))],
+        ['AI API', x => {
+          const parts = ['Anthropic', 'OpenAI'].filter(c => x.m.apiBreakdown[c] > 0).map(c => `${c} ${fmtEur(x.m.apiBreakdown[c] * EUR_PER_USD)}`);
+          return mark(x, x.m.apiCreditsEur, maxApi, fmtEur(x.m.apiCreditsEur)) + sub(parts.join(' + '));
+        }],
+        ['Cost after credits', x => mark(x, x.m.netAfterCreditsEur, minNet, fmtSignedEur(x.m.netAfterCreditsEur)) + (x.idx > 0 ? deltaShort(x.m.netAfterCreditsEur, mA.netAfterCreditsEur) : '')]
+      ]],
+      ['Included', [
+        ['Plans', x => x.m.resolved.length
+          ? x.m.resolved.map(r => `<div>${esc(planName(r.slot.co, r.slot.tier))} <span class="sl-muted">· ${esc(r.slot.iso2)} · ${r.verified ? fmtEur(r.effEur) : 'no price'}</span></div>`).join('')
+          : '<span class="sl-muted">No plans</span>'],
+        ['Cloud storage', x => mark(x, x.m.storageTb, maxSto, `${x.m.storageTb} TB`) + sub(x.m.googleSlotCount > 1 ? 'Split across Google accounts' : '')],
+        ['Flow video credits', x => mark(x, x.m.flowCredits, maxFlow, `${x.m.flowCredits.toLocaleString()}/mo`) + sub(x.m.hasVeoLiteFree ? 'Plus Veo 3.1 Lite at 0 credits' : '')],
+        ['Family seats', x => mark(x, x.m.maxFamilySeats, maxSeats, x.m.maxFamilySeats > 1 ? `Up to ${x.m.maxFamilySeats}` : '1')],
+        ['Context window', x => mark(x, x.m.maxContextTokens, maxCtx, ctxLabel(x.m.maxContextTokens))],
+        ['YouTube', x => {
+          if (x.m.includeYt) return x.m.ytFamilyInPl ? 'PL Family <span class="sl-cell-sub">Also in Google AI Ultra (PL)</span>' : 'PL Family';
+          if (x.m.ytBest === 'yt_premium_family_6p') return 'Family, from Google plan';
+          if (x.m.ytBest === 'yt_premium_lite_1p') return 'Lite (1 person), from Google plan';
+          return '<span class="sl-muted">None</span>';
+        }],
+        ['ChatGPT Go (Revolut)', x => ({
+          active_free: `Active · ${fmtEur(REVOLUT_GO.eurValue)} value`,
+          superseded: '<span class="sl-muted">Replaced by paid OpenAI plan</span>',
+          excluded: '<span class="sl-muted">Not counted</span>'
+        }[x.m.revolutGoStatus])]
+      ]],
+      ['Coding', [
+        ['Coding agents', x => {
+          const names = [['Anthropic', 'Claude Code'], ['OpenAI', 'Codex'], ['Google', 'Antigravity']]
+            .filter(([co]) => x.m.brandBestTier[co]).map(([, n]) => n);
+          return mark(x, x.m.codingCovered, maxCod, `${x.m.codingCovered} of 3`) + sub(names.join(', '));
+        }],
+        ['Background agents', x => [x.m.hasClaudeDuet ? 'Claude Duet' : '', x.m.hasChatgptDots ? 'ChatGPT Dots' : ''].filter(Boolean).join(', ') || '<span class="sl-muted">None</span>']
+      ]],
+      ['Billing', [
+        ['Tax', x => {
           const tc = x.m.taxCounts;
           const bits = [];
-          if (tc.inc) bits.push(`<span class="badge b-inc">${tc.inc} Tax Incl.</span>`);
-          if (tc.exc) bits.push(`<span class="badge b-exc">${tc.exc} Tax Excl.</span>`);
-          if (tc.state) bits.push(`<span class="badge b-exc">${tc.state} State Tax</span>`);
-          if (tc.unk) bits.push(`<span class="badge b-unk">${tc.unk} Unknown</span>`);
-          if (x.m.channelSavings >= 0.5) bits.push(`<span class="badge b-Medium">Save ${fmtEur(x.m.channelSavings)} via Web/iOS</span>`);
-          return `<div style="display:flex;flex-wrap:wrap;gap:4px;">${bits.join('') || '<span class="muted">—</span>'}</div>`;
-        }
-      },
-      {
-        label: 'Perks & Synergy Checklist',
-        render: x => `<div class="chk-grid">${SYNERGY_VOCAB.map(tag => {
-          const on = x.m.synergyTags.has(tag);
-          return `<span class="chk-pill ${on ? 'on' : ''}">${on ? '✓' : '—'} ${esc(TAG_LABELS[tag] || tag)}</span>`;
-        }).join('')}</div>`
-      }
+          if (tc.inc) bits.push(`${tc.inc} included`);
+          if (tc.exc) bits.push(`<span class="sl-worse">${tc.exc} not included</span>`);
+          if (tc.state) bits.push(`<span class="sl-worse">${tc.state} by state</span>`);
+          if (tc.unk) bits.push(`${tc.unk} unknown`);
+          return bits.join(' · ') || '<span class="sl-muted">—</span>';
+        }],
+        ['Cheaper store', x => x.m.channelSavings >= 0.5 ? `Save ${fmtEur(x.m.channelSavings)}/mo` : '<span class="sl-muted">—</span>']
+      ]]
     ];
 
-    tbody.innerHTML = rows.map(row => `
-      <tr>
-        <td><strong>${esc(row.label)}</strong></td>
-        ${active.map(x => `<td class="${row.cls ? row.cls(x) : ''}">${row.render(x)}</td>`).join('')}
-      </tr>
-    `).join('');
+    const fullLists = ['Full lists', [
+      ['Models', x => `<div class="sl-long">${x.m.modelsList.length ? esc(x.m.modelsList.join(', ')) : '—'}</div>`],
+      ['Coding tools', x => `<div class="sl-long">${x.m.codingToolsList.length ? esc(x.m.codingToolsList.join(', ')) : '—'}</div>`],
+      ['Features', x => `<div class="sl-long">${x.m.productFeaturesList.length ? esc(x.m.productFeaturesList.join(' · ')) : '—'}</div>`],
+      ['Perks', x => `<div class="sl-long">${esc(SYNERGY_VOCAB.filter(t => x.m.synergyTags.has(t)).map(t => TAG_LABELS[t] || t).join(', ')) || '—'}</div>`]
+    ]];
+
+    const cols = active.length + 1;
+    const groupHtml = ([title, rows]) => `
+      <tr class="sl-group"><td colspan="${cols}">${esc(title)}</td></tr>
+      ${rows.map(([label, render]) => `<tr><td>${esc(label)}</td>${active.map(x => `<td class="num">${render(x)}</td>`).join('')}</tr>`).join('')}`;
+
+    document.querySelector('#stackMatrixTable thead').innerHTML = `<tr><th scope="col"><span class="sl-muted" style="font-weight:500;">Stack</span></th>${active.map(x =>
+      `<th scope="col"><span class="sl-letter sl-letter-${x.stack.id}" aria-hidden="true">${x.stack.id}</span>${esc(x.stack.name)}</th>`).join('')}</tr>`;
+    document.querySelector('#stackMatrixTable tbody').innerHTML =
+      groups.map(groupHtml).join('') +
+      `<tr class="sl-more"><td colspan="${cols}"><button class="sl-btn" data-action="toggle-lists" aria-expanded="${state.showFullLists}">${state.showFullLists ? 'Hide full lists' : 'Show full lists (models, tools, features, perks)'}</button></td></tr>` +
+      (state.showFullLists ? groupHtml(fullLists) : '');
   }
 
-  function renderBaselineNote() {
-    const el = document.getElementById('stackBaselineNote');
+  function renderAssumptions() {
+    const el = document.getElementById('stackAssumptionsBody');
     if (!el) return;
-    const vis = visibleStacks();
-    const ytOn = vis.filter(ytIncluded).map(s => s.id);
-    const ytOff = vis.filter(s => !ytIncluded(s)).map(s => s.id);
-    let ytBadge;
-    if (!ytOff.length) ytBadge = `<span class="badge b-inc">In all stacks (+${fmtEur(STANDING_YT.eurEquivalent)}/mo cost)</span>`;
-    else if (!ytOn.length) ytBadge = `<span class="badge b-unk">Removed from all stacks</span>`;
-    else ytBadge = `<span class="badge b-inc">In ${ytOn.join(', ')} (+${fmtEur(STANDING_YT.eurEquivalent)}/mo)</span> <span class="badge b-unk">Removed from ${ytOff.join(', ')}</span>`;
-    const rgBadge = state.includeRevolutGo
-      ? `<span class="badge b-inc">Active (${fmtEur(REVOLUT_GO.eurValue)}/mo value · €0 extra cost)</span>`
-      : `<span class="badge b-unk">Excluded (toggle OFF)</span>`;
     el.innerHTML = `
-      <div class="stack-baseline-item">
-        <div>
-          <strong>Standing Baseline:</strong> YouTube Premium Family (PL ·
-          <span class="num"><strong>${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo cost</strong></span>)
-          <span class="muted">— ${STANDING_YT.familySlots} seats · add or remove it in each stack card · ${esc(STANDING_YT.reason)}</span>
-        </div>
-        <div>${ytBadge}</div>
-      </div>
-      <div class="stack-baseline-item">
-        <div>
-          <strong>Fixed Revolut Perk:</strong> ChatGPT Go via Revolut Ultra
-          (<span class="num"><strong>${fmtEur(REVOLUT_GO.eurValue)}/mo value · €0 cost</strong></span>)
-          <span class="muted">— ${REVOLUT_GO.promoDurationMonths}-mo Ultra + ${REVOLUT_GO.guestPassMonths}-mo Buddy pass · covers everyday GPT-6 if no paid OpenAI slot; superseded with ${fmtEur(REVOLUT_GO.eurValue)} overlap if Plus/Pro is in stack</span>
-        </div>
-        <div>${rgBadge}</div>
-      </div>
-    `;
+      <p><strong>YouTube Premium Family (Poland):</strong> ${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo, ${STANDING_YT.familySlots} seats. ${esc(STANDING_YT.reason)}</p>
+      <p><strong>ChatGPT Go via Revolut Ultra:</strong> ${fmtEur(REVOLUT_GO.eurValue)}/mo value at €0 cost (${REVOLUT_GO.promoDurationMonths}-month offer). A paid OpenAI plan in the stack replaces it.</p>
+      <p><strong>Prices:</strong> verified Web and Apple iOS list prices, converted to EUR at Revolut Ultra rates (0% fee). Google plans can be shared by up to 6 family members; the cost per user divides by that number.</p>
+      <p><strong>Credits:</strong> Google Cloud and AI API credits show as EUR per month equivalents. They are not cash and do not reduce the bill.</p>`;
   }
 
   function renderGlossary() {
@@ -3268,80 +2939,97 @@ renderAudit();
     }).join('');
   }
 
-  function renderAll(skipColumns = false) {
-    syncYtMasterToggle();
-    renderBaselineNote();
-    const metricsList = state.stacks.map(computeStackMetrics);
-    if (!skipColumns) renderStackColumns(metricsList);
-    renderSvgCharts(metricsList);
-    renderMatrix(metricsList);
+  // Keep keyboard focus on the same control after a re-render (Apple HIG: preserve context).
+  function focusSelector(el) {
+    if (!el || !el.dataset) return null;
+    const d = el.dataset;
+    if (d.sfield) return `[data-sfield="${d.sfield}"][data-stack="${d.stack}"][data-slot="${d.slot}"]`;
+    if (d.ytSwitch) return `[data-yt-switch="${d.ytSwitch}"]`;
+    if (d.stackMenu) return `[data-stack-menu="${d.stackMenu}"]`;
+    if (d.action === 'toggle-row') return `[data-action="toggle-row"][data-stack="${d.stack}"][data-slot="${d.slot}"]`;
+    if (d.action === 'toggle-lists') return '[data-action="toggle-lists"]';
+    return null;
   }
 
-  // Preset buttons
-  document.getElementById('stackPresetChips').innerHTML = PRESETS.map(p =>
-    `<button class="chip" data-preset-id="${p.id}" title="${esc(p.label)}">${esc(p.short)}</button>`
-  ).join('');
+  function syncControls() {
+    syncYtMasterToggle();
+    const showC = document.getElementById('stackShowC');
+    if (showC) showC.checked = state.showC;
+    const rg = document.getElementById('stackRevolutGoToggle');
+    if (rg) rg.checked = state.includeRevolutGo;
+    const dl = document.getElementById('stackDeltaToggle');
+    if (dl) dl.checked = state.showDelta;
+  }
 
-  document.getElementById('stackPresetChips').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-preset-id]');
-    if (!btn) return;
-    const preset = presetById(btn.dataset.presetId);
-    const targetIdx = state.presetTarget;
-    if (targetIdx === 2 && !state.showC) {
-      state.showC = true;
-      document.getElementById('stackToggleC').textContent = 'Hide Stack C';
+  function renderAll(skipColumns = false) {
+    const sel = focusSelector(document.activeElement);
+    syncControls();
+    renderAssumptions();
+    const metricsList = state.stacks.map(computeStackMetrics);
+    if (!skipColumns) renderStackColumns(metricsList);
+    renderComparison(metricsList);
+    if (sel && !skipColumns) {
+      const again = document.querySelector(`#tab-stacks ${sel}`);
+      if (again) again.focus({ preventScroll: true });
     }
-    state.stacks[targetIdx].name = preset.short;
-    state.stacks[targetIdx].slots = cloneSlots(preset.slots);
-    renderAll();
-  });
+  }
 
-  document.querySelectorAll('[data-preset-target]').forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll('[data-preset-target]').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      state.presetTarget = Number(b.dataset.presetTarget);
-    };
-  });
+  // Undo for bulk and destructive actions (Apple HIG: help people recover from mistakes).
+  const toastEl = document.getElementById('stackToast');
+  const toastMsgEl = document.getElementById('stackToastMsg');
+  let undoSnap = null;
+  let toastTimer = null;
+  function hideToast() {
+    toastEl.classList.remove('show');
+    undoSnap = null;
+  }
+  function withUndo(message, fn) {
+    const snap = JSON.stringify({ stacks: state.stacks, showC: state.showC, includeRevolutGo: state.includeRevolutGo });
+    fn();
+    state.openRows.clear();
+    renderAll();
+    undoSnap = snap;
+    toastMsgEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 8000);
+  }
+  document.getElementById('stackToastUndo').onclick = () => {
+    if (!undoSnap) return;
+    const s = JSON.parse(undoSnap);
+    state.stacks = s.stacks;
+    state.showC = s.showC;
+    state.includeRevolutGo = s.includeRevolutGo;
+    state.openRows.clear();
+    clearTimeout(toastTimer);
+    hideToast();
+    renderAll();
+  };
 
   document.getElementById('stackStandingYtToggle').onchange = (e) => {
     for (const st of state.stacks) st.includeYt = e.target.checked;
     renderAll();
   };
-
-  const rgToggleEl = document.getElementById('stackRevolutGoToggle');
-  if (rgToggleEl) {
-    rgToggleEl.checked = state.includeRevolutGo;
-    rgToggleEl.onchange = (e) => {
-      state.includeRevolutGo = e.target.checked;
-      renderAll();
-    };
-  }
-
+  document.getElementById('stackRevolutGoToggle').onchange = (e) => {
+    state.includeRevolutGo = e.target.checked;
+    renderAll();
+  };
   document.getElementById('stackDeltaToggle').onchange = (e) => {
     state.showDelta = e.target.checked;
     renderAll();
   };
-
-  document.getElementById('stackToggleC').onclick = (e) => {
-    state.showC = !state.showC;
-    e.target.textContent = state.showC ? 'Hide Stack C' : '+ Show Stack C (3-Way)';
-    if (!state.showC && state.presetTarget === 2) {
-      state.presetTarget = 0;
-      document.querySelectorAll('[data-preset-target]').forEach(x => x.classList.toggle('active', x.dataset.presetTarget === '0'));
-    }
+  document.getElementById('stackShowC').onchange = (e) => {
+    state.showC = e.target.checked;
     renderAll();
   };
-
   document.getElementById('stackResetBtn').onclick = () => {
-    state.showC = true;
-    state.includeRevolutGo = REVOLUT_GO.enabledByDefault;
-    if (rgToggleEl) rgToggleEl.checked = state.includeRevolutGo;
-    document.getElementById('stackToggleC').textContent = 'Hide Stack C';
-    state.stacks[0] = { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots), includeYt: true };
-    state.stacks[1] = { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots), includeYt: true };
-    state.stacks[2] = { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots), includeYt: true };
-    renderAll();
+    withUndo('Stacks reset to the examples.', () => {
+      state.showC = true;
+      state.includeRevolutGo = REVOLUT_GO.enabledByDefault;
+      state.stacks[0] = { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots), includeYt: true };
+      state.stacks[1] = { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots), includeYt: true };
+      state.stacks[2] = { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots), includeYt: true };
+    });
   };
 
   // Glossary controls
@@ -3394,12 +3082,58 @@ renderAudit();
   colsEl.addEventListener('input', (e) => {
     const inp = e.target.closest('[data-stack-name]');
     if (!inp) return;
-    const idx = Number(inp.dataset.stackName);
-    state.stacks[idx].name = inp.value;
+    state.stacks[Number(inp.dataset.stackName)].name = inp.value;
     renderAll(true);
   });
 
+  // Remember which note lists are open ('toggle' does not bubble, so listen in the capture phase).
+  colsEl.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!d.matches || !d.matches('[data-notes]')) return;
+    const idx = Number(d.dataset.notes);
+    if (d.open) state.openNotes.add(idx); else state.openNotes.delete(idx);
+  }, true);
+
   colsEl.addEventListener('change', (e) => {
+    const yt = e.target.closest('[data-yt-switch]');
+    if (yt) {
+      state.stacks[Number(yt.dataset.ytSwitch)].includeYt = yt.checked;
+      renderAll();
+      return;
+    }
+
+    const menu = e.target.closest('[data-stack-menu]');
+    if (menu) {
+      const idx = Number(menu.dataset.stackMenu);
+      const st = state.stacks[idx];
+      const [act, arg] = menu.value.split(':');
+      menu.value = '';
+      if (act === 'preset') {
+        const preset = presetById(arg);
+        withUndo(`Stack ${st.id} now uses “${preset.short}”.`, () => {
+          st.name = preset.short;
+          st.slots = cloneSlots(preset.slots);
+        });
+      } else if (act === 'copy') {
+        const to = state.stacks[Number(arg)];
+        withUndo(`Stack ${st.id} copied to Stack ${to.id}.`, () => {
+          to.name = st.name + ' (copy)';
+          to.slots = cloneSlots(st.slots);
+          to.includeYt = ytIncluded(st);
+        });
+      } else if (act === 'optimize') {
+        withUndo(`Stack ${st.id} now uses the cheapest countries.`, () => {
+          for (const slot of st.slots) {
+            const best = findCheapestGlobal(slot.co, slot.tier, slot.cy);
+            if (best) { slot.iso2 = best.i; slot.ch = best.ch; slot.cy = best.cy; }
+          }
+        });
+      } else if (act === 'clear') {
+        withUndo(`All plans removed from Stack ${st.id}.`, () => { st.slots = []; });
+      }
+      return;
+    }
+
     const sel = e.target.closest('[data-sfield]');
     if (!sel) return;
     const stIdx = Number(sel.dataset.stack);
@@ -3412,12 +3146,8 @@ renderAudit();
       if (slot.co !== 'Google') slot.split = 1;
       const validTiers = getTiersForBrand(slot.co);
       if (!validTiers.includes(slot.tier)) slot.tier = 'Pro';
-      const curRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|${slot.ch}|${slot.cy}`);
-      if (!curRec || curRec.st !== 'VERIFIED') {
-        const fb = findBestVerifiedInCountry(slot.co, slot.tier, slot.iso2, slot.cy);
-        if (fb) { slot.ch = fb.ch; slot.cy = fb.cy; }
-      }
-    } else if (field === 'tier') {
+    }
+    if (field === 'co' || field === 'tier') {
       const curRec = recMap.get(`${slot.co}|${slot.tier}|${slot.iso2}|${slot.ch}|${slot.cy}`);
       if (!curRec || curRec.st !== 'VERIFIED') {
         const fb = findBestVerifiedInCountry(slot.co, slot.tier, slot.iso2, slot.cy);
@@ -3431,14 +3161,19 @@ renderAudit();
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const act = btn.dataset.action;
+    const stIdx = Number(btn.dataset.stack);
+    const slIdx = Number(btn.dataset.slot);
+    const stack = state.stacks[stIdx];
 
-    if (act === 'add-slot') {
-      const stIdx = Number(btn.dataset.stack);
-      const cur = state.stacks[stIdx].slots;
-      const present = new Set(cur.map(s => s.co));
+    if (act === 'toggle-row') {
+      const key = `${stIdx}:${slIdx}`;
+      if (state.openRows.has(key)) state.openRows.delete(key); else state.openRows.add(key);
+      renderAll();
+    } else if (act === 'add-slot') {
+      const present = new Set(stack.slots.map(s => s.co));
       const nextCo = ['Google', 'OpenAI', 'Anthropic'].find(c => !present.has(c)) || 'Anthropic';
       const best = findCheapestGlobal(nextCo, 'Pro', 'monthly');
-      cur.push({
+      stack.slots.push({
         co: nextCo,
         tier: 'Pro',
         iso2: best ? best.i : 'BR',
@@ -3446,61 +3181,33 @@ renderAudit();
         cy: best ? best.cy : 'monthly',
         split: 1
       });
+      state.openRows.add(`${stIdx}:${stack.slots.length - 1}`);
       renderAll();
     } else if (act === 'remove-slot') {
-      const stIdx = Number(btn.dataset.stack);
-      const slIdx = Number(btn.dataset.slot);
-      state.stacks[stIdx].slots.splice(slIdx, 1);
-      renderAll();
+      const name = planName(stack.slots[slIdx].co, stack.slots[slIdx].tier);
+      withUndo(`${name} removed from Stack ${stack.id}.`, () => { stack.slots.splice(slIdx, 1); });
     } else if (act === 'cheapest-slot') {
-      const stIdx = Number(btn.dataset.stack);
-      const slIdx = Number(btn.dataset.slot);
-      const slot = state.stacks[stIdx].slots[slIdx];
+      const slot = stack.slots[slIdx];
       const best = findCheapestGlobal(slot.co, slot.tier, slot.cy);
-      if (best) {
-        slot.iso2 = best.i;
-        slot.ch = best.ch;
-        slot.cy = best.cy;
-      }
+      if (best) { slot.iso2 = best.i; slot.ch = best.ch; slot.cy = best.cy; }
       renderAll();
     } else if (act === 'use-alt-ch') {
-      const stIdx = Number(btn.dataset.stack);
-      const slIdx = Number(btn.dataset.slot);
-      state.stacks[stIdx].slots[slIdx].ch = btn.dataset.ch;
+      stack.slots[slIdx].ch = btn.dataset.ch;
       renderAll();
     } else if (act === 'fix-slot') {
-      const stIdx = Number(btn.dataset.stack);
-      const slIdx = Number(btn.dataset.slot);
-      state.stacks[stIdx].slots[slIdx].ch = btn.dataset.ch;
-      state.stacks[stIdx].slots[slIdx].cy = btn.dataset.cy;
-      renderAll();
-    } else if (act === 'optimize-stack') {
-      const stIdx = Number(btn.dataset.stack);
-      for (const slot of state.stacks[stIdx].slots) {
-        const best = findCheapestGlobal(slot.co, slot.tier, slot.cy);
-        if (best) {
-          slot.iso2 = best.i;
-          slot.ch = best.ch;
-          slot.cy = best.cy;
-        }
-      }
-      renderAll();
-    } else if (act === 'clone-stack') {
-      const from = Number(btn.dataset.from);
-      const to = Number(btn.dataset.to);
-      state.stacks[to].name = state.stacks[from].name + ' (Copy)';
-      state.stacks[to].slots = cloneSlots(state.stacks[from].slots);
-      state.stacks[to].includeYt = ytIncluded(state.stacks[from]);
-      renderAll();
-    } else if (act === 'toggle-yt') {
-      const stIdx = Number(btn.dataset.stack);
-      state.stacks[stIdx].includeYt = !ytIncluded(state.stacks[stIdx]);
-      renderAll();
-    } else if (act === 'clear-stack') {
-      const stIdx = Number(btn.dataset.stack);
-      state.stacks[stIdx].slots = [];
+      stack.slots[slIdx].ch = btn.dataset.ch;
+      stack.slots[slIdx].cy = btn.dataset.cy;
       renderAll();
     }
+  });
+
+  document.getElementById('stackMatrixTable').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action="toggle-lists"]');
+    if (!btn) return;
+    state.showFullLists = !state.showFullLists;
+    renderAll(true);
+    const again = document.querySelector('#stackMatrixTable [data-action="toggle-lists"]');
+    if (again) again.focus({ preventScroll: true });
   });
 
   renderAll();
