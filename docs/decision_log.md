@@ -93,3 +93,15 @@ Consolidated `scope_google.json`, `scope_openai.json`, and `scope_anthropic.json
 - **Rebuild Verified:** Re-ran `scripts/build_dashboard.py` producing byte-identical `reports/dashboard.html` and `index.html` (`2,284,237` bytes, `diff -q` exit `0`, extracted JS `node --check` exit `0`).
 
 
+
+---
+
+## 2026-12-14 — Stack & Combo Lab v1.3 Update (Per-Stack PL YouTube Premium Family)
+
+### Decision 13: Make the PL YouTube Premium Family a Per-Stack Setting
+- **User request:** Add or remove the PL YouTube Premium Family for one stack only. The use case is a stack with Google AI Ultra billed in Poland, which includes YouTube Premium Family. The YouTube price was not researched again.
+- **State (`scripts/tab_stack_builder.py`):** Removed the global `state.includeStandingYt`. Each stack now has `includeYt` (default `true`). `computeStackMetrics(stack)` adds `€13.49/mo` only when `includeYt` is `true`, and returns `includeYt` and `ytFamilyInPl`.
+- **Controls:** Each stack card has a `toggle-yt` button ("✕ Remove PL YT Family" or "+ Add PL YT Family (€13.49)"). The top checkbox `#stackStandingYtToggle` now sets all stacks at once. It shows a mixed (indeterminate) state when the stacks differ.
+- **Alerts:** A stack with a Google AI Ultra slot billed in `PL` and the YT Family still included gets a "YouTube Paid Twice (PL)" warning, and its button is highlighted. After removal it gets a "PL YT Family Replaced" synergy. A removal without such a slot gets a "Removed Without Replacement" warning.
+- **Other changes:** Clone copies `includeYt`. Reset sets all stacks to `true`. The banner, matrix rows and slot perk tags show the per-stack state. `data/plan_perks.json` `standing_baseline.removable` is now `true`, with an updated `reason`.
+- **Rebuild verified:** `python3 scripts/build_dashboard.py` built identical `reports/dashboard.html` and `index.html` (`2,288,613` bytes). A browser test on `localhost:8765` passed with no console errors.

@@ -17,7 +17,7 @@
       "workspace_ai",
       "desktop_cowork"
     ],
-    "notes": "Verified late-2026 consumer AI subscription perks catalog aligned with global_ai_pricing.json (company, tier_group) keys. Google Cloud / Developer Program credits are stored in numeric `gcp_credits_usd` (with `api_credits_usd: 0` to prevent double-counting), while OpenAI/Anthropic Console API credits are stored in numeric `api_credits_usd` (with `gcp_credits_usd: 0`); UI layers sum both and convert USD to EUR via DATA.meta.eur_per_usd. Includes `standing_baseline` (non-removable Poland YouTube Premium Family) and `glossary`."
+    "notes": "Verified late-2026 consumer AI subscription perks catalog aligned with global_ai_pricing.json (company, tier_group) keys. Google Cloud / Developer Program credits are stored in numeric `gcp_credits_usd` (with `api_credits_usd: 0` to prevent double-counting), while OpenAI/Anthropic Console API credits are stored in numeric `api_credits_usd` (with `gcp_credits_usd: 0`); UI layers sum both and convert USD to EUR via DATA.meta.eur_per_usd. Includes `standing_baseline` (Poland YouTube Premium Family, added or removed per stack in the Stack & Combo Lab) and `glossary`."
   },
   "standing_baseline": {
     "service": "YouTube Premium Family (Poland)",
@@ -29,8 +29,8 @@
     "fx_eur_per_usd": 0.919055,
     "eur_equivalent": 13.49,
     "family_slots": 6,
-    "removable": false,
-    "reason": "Shared with family in Poland; Google One's YouTube Premium Lite Individual is redundant ('already receiving full benefits from another YouTube membership') and separate-country Google accounts cannot replace a Poland family group."
+    "removable": true,
+    "reason": "Shared with family in Poland; Google One's YouTube Premium Lite Individual is redundant ('already receiving full benefits from another YouTube membership') and separate-country Google accounts cannot replace a Poland family group. Only a Google AI Ultra plan billed in Poland (YouTube Premium Family included) can replace it, so it is removable per stack."
   },
   "fixed_perks": {
     "revolut_chatgpt_go": {

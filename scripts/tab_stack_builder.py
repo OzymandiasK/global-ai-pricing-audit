@@ -59,6 +59,14 @@ TAB_STACK_CSS = r"""
     gap: 8px;
     flex-wrap: wrap;
   }
+  .stack-yt-toggle {
+    margin-top: 6px;
+  }
+  .btn-xs.btn-suggest {
+    border-color: var(--warn);
+    color: var(--warn);
+    font-weight: 700;
+  }
   .stack-head-left {
     display: flex;
     align-items: center;
@@ -494,9 +502,9 @@ TAB_STACK_HTML = r"""
           <button class="seg-btn" data-preset-target="2" id="presetTargetC">Stack C</button>
         </div>
         <div class="control-group">
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Automatically include non-removable Poland YouTube Premium Family (PLN 59.99/mo = €13.49/mo) in stack totals">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Add or remove the Poland YouTube Premium Family (PLN 59.99/mo = €13.49/mo) in all stacks at once. To change one stack only, use the PL YT Family button in that stack card.">
             <input type="checkbox" id="stackStandingYtToggle" checked />
-            Include Standing YT Family (PL · €13.49/mo)
+            PL YT Family in all stacks (€13.49/mo)
           </label>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;" title="Automatically account for fixed Revolut Ultra ChatGPT Go perk (€8.00/mo value at €0 extra cost; superseded if stack includes a paid OpenAI plan)">
             <input type="checkbox" id="stackRevolutGoToggle" checked />
@@ -751,14 +759,24 @@ TAB_STACK_JS = r"""
     presetTarget: 0,
     showDelta: true,
     showC: true,
-    includeStandingYt: true,
     includeRevolutGo: REVOLUT_GO.enabledByDefault,
     stacks: [
-      { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots) },
-      { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots) },
-      { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots) }
+      { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots), includeYt: true },
+      { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots), includeYt: true },
+      { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots), includeYt: true }
     ]
   };
+  // PL YT Family is a per-stack setting. A stack without the flag includes it (default ON).
+  const ytIncluded = (stack) => stack.includeYt !== false;
+  const visibleStacks = () => state.stacks.filter((s, i) => i < 2 || state.showC);
+  function syncYtMasterToggle() {
+    const el = document.getElementById('stackStandingYtToggle');
+    if (!el) return;
+    const vis = visibleStacks();
+    const on = vis.filter(ytIncluded).length;
+    el.checked = on === vis.length;
+    el.indeterminate = on > 0 && on < vis.length;
+  }
   const glossaryState = {
     query: '',
     provider: 'all',
@@ -830,6 +848,7 @@ TAB_STACK_JS = r"""
     const apiBreakdown = { Google: 0, OpenAI: 0, Anthropic: 0 };
     let ytBest = 'none';
     let ytSlotCount = 0;
+    const ytFamilyIsos = new Set();
     let googleSlotCount = 0;
     let maxFamilySeats = 1;
     let maxContextTokens = 0;
@@ -887,6 +906,7 @@ TAB_STACK_JS = r"""
         if (perk.youtube_benefit && perk.youtube_benefit !== 'none') {
           ytSlotCount += 1;
           if (YT_RANK[perk.youtube_benefit] > YT_RANK[ytBest]) ytBest = perk.youtube_benefit;
+          if (perk.youtube_benefit === 'yt_premium_family_6p') ytFamilyIsos.add(slot.iso2);
         }
         if ((perk.family_slots || 1) > maxFamilySeats) maxFamilySeats = perk.family_slots;
         if ((perk.context_window_tokens || 0) > maxContextTokens) maxContextTokens = perk.context_window_tokens;
@@ -901,7 +921,9 @@ TAB_STACK_JS = r"""
     aiEffMonthlyEur = +aiEffMonthlyEur.toFixed(2);
     const aiEffAnnualEur = +(aiEffMonthlyEur * 12).toFixed(2);
     const baselineFullEur = +STANDING_YT.eurEquivalent.toFixed(2);
-    const baselineAppliedEur = state.includeStandingYt ? baselineFullEur : 0;
+    const includeYt = ytIncluded(stack);
+    const ytFamilyInPl = ytFamilyIsos.has(STANDING_YT.iso2);
+    const baselineAppliedEur = includeYt ? baselineFullEur : 0;
     const rawMonthlyEur = +(aiRawMonthlyEur + baselineAppliedEur).toFixed(2);
     const effMonthlyEur = +(aiEffMonthlyEur + baselineAppliedEur).toFixed(2);
     const rawAnnualEur = +(rawMonthlyEur * 12).toFixed(2);
@@ -978,9 +1000,18 @@ TAB_STACK_JS = r"""
       synergies.push(`Cloud Storage & Flow Bundle: ${storageTb} TB shared Google One storage + ${flowCredits.toLocaleString()} Flow credits/mo${hasVeoLiteFree ? ' + 0-credit Veo 3.1 Lite' : ''}.`);
     }
 
-    if (ytBest !== 'none') {
-      const planYtName = ytBest === 'yt_premium_family_6p' ? 'Google AI Ultra (YT Premium Family)' : 'Google AI Pro (YT Premium Lite Individual)';
-      warnings.push(`YouTube Already Covered (PL Family): ${planYtName} yields €0 incremental YouTube savings — your standing ${STANDING_YT.service} (${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo) cannot be cancelled or merged across countries.`);
+    const ytCostStr = `${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo`;
+    if (includeYt) {
+      if (ytFamilyInPl) {
+        warnings.push(`YouTube Paid Twice (${STANDING_YT.iso2}): Google AI Ultra billed in ${STANDING_YT.country} includes YouTube Premium Family (${STANDING_YT.familySlots}p) and can replace your ${STANDING_YT.service} (${ytCostStr}). Click "Remove PL YT Family" in this stack to drop it.`);
+      } else if (ytBest !== 'none') {
+        const planYtName = ytBest === 'yt_premium_family_6p' ? 'Google AI Ultra (YT Premium Family, billed outside PL)' : 'Google AI Pro (YT Premium Lite Individual)';
+        warnings.push(`YouTube Already Covered (PL Family): ${planYtName} yields €0 incremental YouTube savings — your ${STANDING_YT.service} (${ytCostStr}) stays, because only a YT Family plan billed in ${STANDING_YT.country} can replace the PL family group.`);
+      }
+    } else if (ytFamilyInPl) {
+      synergies.push(`PL YT Family Replaced: Google AI Ultra billed in ${STANDING_YT.country} includes YouTube Premium Family (${STANDING_YT.familySlots}p), so this stack drops the ${STANDING_YT.service} (${ytCostStr}).`);
+    } else {
+      warnings.push(`PL YT Family Removed Without Replacement: This stack excludes the ${STANDING_YT.service} (${ytCostStr}), but no Google AI Ultra slot billed in ${STANDING_YT.country} gives the PL family group YouTube Premium Family.`);
     }
     if (revolutGoStatus === 'superseded') {
       warnings.push(`Revolut Ultra ChatGPT Go Overlap (${fmtEur(REVOLUT_GO.eurValue)}/mo): Your paid OpenAI plan supersedes the ${fmtEur(REVOLUT_GO.eurValue)}/mo ChatGPT Go perk included in Revolut Ultra (OpenAI does not discount Plus/Pro by €8 at checkout).`);
@@ -1020,6 +1051,8 @@ TAB_STACK_JS = r"""
       aiEffAnnualEur,
       baselineFullEur,
       baselineAppliedEur,
+      includeYt,
+      ytFamilyInPl,
       rawMonthlyEur,
       effMonthlyEur,
       rawAnnualEur,
@@ -1063,15 +1096,20 @@ TAB_STACK_JS = r"""
     };
   }
 
-  function ytDisplay(ytBest, ytSlotCount) {
-    const baseBadge = state.includeStandingYt
+  function ytDisplay(m) {
+    const { ytBest, ytSlotCount, includeYt } = m;
+    const baseBadge = includeYt
       ? `<span class="badge b-inc" title="${esc(STANDING_YT.reason)}">PL YT Family (${fmtEur(STANDING_YT.eurEquivalent)}/mo)</span>`
-      : `<span class="badge b-unk" title="Standing baseline toggle is currently OFF">PL YT Family (excluded)</span>`;
+      : `<span class="badge b-unk" title="PL YT Family is removed from this stack only">PL YT Family (removed)</span>`;
     let planNote = '';
     if (ytBest === 'yt_premium_family_6p') {
-      planNote = ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Family: €0 extra</span>';
+      planNote = includeYt
+        ? ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Family: €0 extra</span>'
+        : ` <span class="badge b-inc" title="The Google AI Ultra plan in this stack provides YouTube Premium Family">Plan YT Family${m.ytFamilyInPl ? ' (PL)' : ''}: active</span>`;
     } else if (ytBest === 'yt_premium_lite_1p') {
-      planNote = ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Lite: €0 extra</span>';
+      planNote = includeYt
+        ? ' <span class="badge b-exc" title="Already covered by standing Poland YT Premium Family — €0 incremental YT savings">Plan YT Lite: €0 extra</span>'
+        : ' <span class="badge b-unk" title="YouTube Premium Lite Individual covers 1 person only">Plan YT Lite (1p only)</span>';
     }
     const dup = ytSlotCount > 1 ? ' <span class="badge b-exc">Multi-Google Overlap</span>' : '';
     return baseBadge + planNote + dup;
@@ -1121,8 +1159,13 @@ TAB_STACK_JS = r"""
       if ((perk.coding_tools || []).includes('ChatGPT Dots')) {
         perkTags.push({ label: 'ChatGPT Dots', cls: 'perk-proactive', title: 'Always-on background cloud agents' });
       }
-      if (perk.youtube_benefit === 'yt_premium_family_6p') {
+      const stackYtOn = ytIncluded(state.stacks[stackIdx]);
+      if (perk.youtube_benefit === 'yt_premium_family_6p' && !stackYtOn) {
+        perkTags.push({ label: slot.iso2 === STANDING_YT.iso2 ? 'YT Family (replaces PL YT)' : 'YT Family (active)', cls: '', title: 'PL YT Family is removed from this stack. This plan provides YouTube Premium Family.' });
+      } else if (perk.youtube_benefit === 'yt_premium_family_6p') {
         perkTags.push({ label: 'YT Family (€0 extra)', cls: 'perk-redundant', title: 'Already covered by standing Poland YT Premium Family — €0 incremental YT savings' });
+      } else if (perk.youtube_benefit === 'yt_premium_lite_1p' && !stackYtOn) {
+        perkTags.push({ label: 'YT Lite (1p)', cls: '', title: 'PL YT Family is removed from this stack. This plan provides YouTube Premium Lite for 1 person only.' });
       } else if (perk.youtube_benefit === 'yt_premium_lite_1p') {
         perkTags.push({ label: 'YT Lite (€0 extra)', cls: 'perk-redundant', title: 'Already covered by standing Poland YT Premium Family — €0 incremental YT savings' });
       }
@@ -1261,11 +1304,14 @@ TAB_STACK_JS = r"""
         ...m.warnings.map(w => `<div class="stack-alert warn">⚠ ${esc(w)}</div>`)
       ].join('');
 
-      const kpiCostLabel = state.includeStandingYt ? 'Total Out-of-Pocket (Eff./User)' : 'AI Plans Subtotal (Eff./User)';
-      const kpiCostSub = state.includeStandingYt
+      const kpiCostLabel = m.includeYt ? 'Total Out-of-Pocket (Eff./User)' : 'AI Plans Subtotal (Eff./User)';
+      const ytToggleBtn = m.includeYt
+        ? `<button class="btn-xs stack-yt-btn${m.ytFamilyInPl ? ' btn-suggest' : ''}" data-action="toggle-yt" data-stack="${idx}" title="Remove the PL YouTube Premium Family cost from Stack ${stack.id} only">✕ Remove PL YT Family</button>`
+        : `<button class="btn-xs stack-yt-btn" data-action="toggle-yt" data-stack="${idx}" title="Add the PL YouTube Premium Family cost to Stack ${stack.id} only">+ Add PL YT Family (${fmtEur(m.baselineFullEur)})</button>`;
+      const kpiCostSub = m.includeYt
         ? `<div class="stack-cost-breakdown num"><span>AI ${fmtEur(m.aiEffMonthlyEur)}</span><span>+</span><span>YT PL ${fmtEur(m.baselineAppliedEur)}</span><span>=</span><strong>${fmtEur(m.effMonthlyEur)}/mo</strong></div>
            <div class="stack-kpi-sub num">${fmtEur(m.effAnnualEur)}/yr · Raw unsplit ${fmtEur(m.rawMonthlyEur)}/mo</div>`
-        : `<div class="stack-kpi-sub num">${fmtEur(m.aiEffAnnualEur)}/yr · Raw ${fmtEur(m.aiRawMonthlyEur)}/mo (PL YT ${fmtEur(m.baselineFullEur)} excluded)</div>`;
+        : `<div class="stack-kpi-sub num">${fmtEur(m.aiEffAnnualEur)}/yr · Raw ${fmtEur(m.aiRawMonthlyEur)}/mo (PL YT ${fmtEur(m.baselineFullEur)} removed)</div>`;
 
       return `
         <div class="stack-card stack-${stack.id}">
@@ -1286,6 +1332,7 @@ TAB_STACK_JS = r"""
               <div class="stack-kpi-label">${kpiCostLabel}</div>
               <div class="stack-kpi-val num"><span>${fmtEur(m.effMonthlyEur)}</span><span class="muted" style="font-size:11px;font-weight:600">/mo</span>${deltaHtml}</div>
               ${kpiCostSub}
+              <div class="stack-yt-toggle">${ytToggleBtn}</div>
             </div>
             <div class="stack-kpi-box">
               <div class="stack-kpi-label">Dev &amp; Cloud Credits</div>
@@ -1300,10 +1347,10 @@ TAB_STACK_JS = r"""
             <div class="stack-kpi-box">
               <div class="stack-kpi-label">YouTube &amp; Revolut Perks</div>
               <div class="stack-kpi-val" style="font-size:12.5px;gap:4px;">
-                <div class="stack-perk-line">${ytDisplay(m.ytBest, m.ytSlotCount)}</div>
+                <div class="stack-perk-line">${ytDisplay(m)}</div>
                 <div class="stack-perk-line">${revolutGoDisplay(m, true)}</div>
               </div>
-              <div class="stack-kpi-sub">${m.ytBest !== 'none' ? 'YT covered by PL Family' : `PL YT (${STANDING_YT.familySlots}p) standing`} · ${m.revolutGoStatus === 'active_free' ? 'ChatGPT Go €0 cost' : (m.revolutGoStatus === 'superseded' ? 'Paid OpenAI supersedes Go' : 'Revolut Go OFF')} · ${m.maxFamilySeats > 1 ? `Up to ${m.maxFamilySeats} Google seats` : '1 seat/sub'}</div>
+              <div class="stack-kpi-sub">${m.includeYt ? (m.ytBest !== 'none' ? 'YT covered by PL Family' : `PL YT (${STANDING_YT.familySlots}p) included`) : (m.ytBest === 'yt_premium_family_6p' ? 'YT Family via Google plan' : 'No YT Family in stack')} · ${m.revolutGoStatus === 'active_free' ? 'ChatGPT Go €0 cost' : (m.revolutGoStatus === 'superseded' ? 'Paid OpenAI supersedes Go' : 'Revolut Go OFF')} · ${m.maxFamilySeats > 1 ? `Up to ${m.maxFamilySeats} Google seats` : '1 seat/sub'}</div>
             </div>
           </div>
 
@@ -1506,17 +1553,17 @@ TAB_STACK_JS = r"""
       },
       {
         label: `Standing YT Premium Family (${STANDING_YT.iso2} · ${STANDING_YT.localCurrency} ${STANDING_YT.localPrice.toFixed(2)}/mo)`,
-        render: x => state.includeStandingYt
-          ? `<strong class="num" style="color:var(--warn)">+ ${fmtEur(x.m.baselineAppliedEur)}</strong> <span class="muted">/ mo (6p · non-removable)</span>`
-          : `<span class="muted">Excluded (${fmtEur(x.m.baselineFullEur)}/mo hidden)</span>`
+        render: x => x.m.includeYt
+          ? `<strong class="num" style="color:var(--warn)">+ ${fmtEur(x.m.baselineAppliedEur)}</strong> <span class="muted">/ mo (${STANDING_YT.familySlots}p)</span>`
+          : `<span class="muted">Removed from this stack (${fmtEur(x.m.baselineFullEur)}/mo)</span>`
       },
       {
         label: 'Total Out-of-Pocket (Effective / User)',
         cls: x => (x.m.verifiedCount > 0 && x.m.effMonthlyEur === minEff && active.length > 1) ? 'matrix-best' : '',
         render: x => {
-          const formula = state.includeStandingYt
+          const formula = x.m.includeYt
             ? `<div class="muted" style="font-size:11px;">${fmtEur(x.m.aiEffMonthlyEur)} AI + ${fmtEur(x.m.baselineAppliedEur)} YT PL (Raw ${fmtEur(x.m.rawMonthlyEur)}/mo)</div>`
-            : `<div class="muted" style="font-size:11px;">AI-only mode (Raw ${fmtEur(x.m.aiRawMonthlyEur)}/mo)</div>`;
+            : `<div class="muted" style="font-size:11px;">AI only · PL YT removed (Raw ${fmtEur(x.m.aiRawMonthlyEur)}/mo)</div>`;
           return `<strong class="num" style="font-size:14.5px;color:var(--ok)">${fmtEur(x.m.effMonthlyEur)}</strong> <span class="muted">/ mo</span>${x.idx > 0 ? ' ' + deltaBadgeHtml(x.m.effMonthlyEur, mA.effMonthlyEur, false) : ''}${formula}`;
         }
       },
@@ -1552,7 +1599,7 @@ TAB_STACK_JS = r"""
       },
       {
         label: 'YouTube Premium Status',
-        render: x => ytDisplay(x.m.ytBest, x.m.ytSlotCount)
+        render: x => ytDisplay(x.m)
       },
       {
         label: 'Revolut Ultra Perk (ChatGPT Go)',
@@ -1641,9 +1688,13 @@ TAB_STACK_JS = r"""
   function renderBaselineNote() {
     const el = document.getElementById('stackBaselineNote');
     if (!el) return;
-    const ytBadge = state.includeStandingYt
-      ? `<span class="badge b-inc">Active (+${fmtEur(STANDING_YT.eurEquivalent)}/mo cost)</span>`
-      : `<span class="badge b-unk">Excluded (AI-only view)</span>`;
+    const vis = visibleStacks();
+    const ytOn = vis.filter(ytIncluded).map(s => s.id);
+    const ytOff = vis.filter(s => !ytIncluded(s)).map(s => s.id);
+    let ytBadge;
+    if (!ytOff.length) ytBadge = `<span class="badge b-inc">In all stacks (+${fmtEur(STANDING_YT.eurEquivalent)}/mo cost)</span>`;
+    else if (!ytOn.length) ytBadge = `<span class="badge b-unk">Removed from all stacks</span>`;
+    else ytBadge = `<span class="badge b-inc">In ${ytOn.join(', ')} (+${fmtEur(STANDING_YT.eurEquivalent)}/mo)</span> <span class="badge b-unk">Removed from ${ytOff.join(', ')}</span>`;
     const rgBadge = state.includeRevolutGo
       ? `<span class="badge b-inc">Active (${fmtEur(REVOLUT_GO.eurValue)}/mo value · €0 extra cost)</span>`
       : `<span class="badge b-unk">Excluded (toggle OFF)</span>`;
@@ -1652,7 +1703,7 @@ TAB_STACK_JS = r"""
         <div>
           <strong>Standing Baseline:</strong> YouTube Premium Family (PL ·
           <span class="num"><strong>${esc(STANDING_YT.localCurrency)} ${STANDING_YT.localPrice.toFixed(2)}/mo = ${fmtEur(STANDING_YT.eurEquivalent)}/mo cost</strong></span>)
-          <span class="muted">— ${STANDING_YT.familySlots} seats · non-removable · ${esc(STANDING_YT.reason)}</span>
+          <span class="muted">— ${STANDING_YT.familySlots} seats · add or remove it in each stack card · ${esc(STANDING_YT.reason)}</span>
         </div>
         <div>${ytBadge}</div>
       </div>
@@ -1717,6 +1768,7 @@ TAB_STACK_JS = r"""
   }
 
   function renderAll(skipColumns = false) {
+    syncYtMasterToggle();
     renderBaselineNote();
     const metricsList = state.stacks.map(computeStackMetrics);
     if (!skipColumns) renderStackColumns(metricsList);
@@ -1752,7 +1804,7 @@ TAB_STACK_JS = r"""
   });
 
   document.getElementById('stackStandingYtToggle').onchange = (e) => {
-    state.includeStandingYt = e.target.checked;
+    for (const st of state.stacks) st.includeYt = e.target.checked;
     renderAll();
   };
 
@@ -1782,14 +1834,12 @@ TAB_STACK_JS = r"""
 
   document.getElementById('stackResetBtn').onclick = () => {
     state.showC = true;
-    state.includeStandingYt = true;
     state.includeRevolutGo = REVOLUT_GO.enabledByDefault;
-    document.getElementById('stackStandingYtToggle').checked = true;
     if (rgToggleEl) rgToggleEl.checked = state.includeRevolutGo;
     document.getElementById('stackToggleC').textContent = 'Hide Stack C';
-    state.stacks[0] = { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots) };
-    state.stacks[1] = { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots) };
-    state.stacks[2] = { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots) };
+    state.stacks[0] = { id: 'A', name: 'BR Polyglot Dev', slots: cloneSlots(presetById('br_polyglot').slots), includeYt: true };
+    state.stacks[1] = { id: 'B', name: '6-Way Family + Solo Coder', slots: cloneSlots(presetById('family_coder').slots), includeYt: true };
+    state.stacks[2] = { id: 'C', name: 'EU Home Baseline (FR)', slots: cloneSlots(presetById('eu_baseline').slots), includeYt: true };
     renderAll();
   };
 
@@ -1939,6 +1989,11 @@ TAB_STACK_JS = r"""
       const to = Number(btn.dataset.to);
       state.stacks[to].name = state.stacks[from].name + ' (Copy)';
       state.stacks[to].slots = cloneSlots(state.stacks[from].slots);
+      state.stacks[to].includeYt = ytIncluded(state.stacks[from]);
+      renderAll();
+    } else if (act === 'toggle-yt') {
+      const stIdx = Number(btn.dataset.stack);
+      state.stacks[stIdx].includeYt = !ytIncluded(state.stacks[stIdx]);
       renderAll();
     } else if (act === 'clear-stack') {
       const stIdx = Number(btn.dataset.stack);
